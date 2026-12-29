@@ -1,5 +1,5 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "throughEvent": "Character creation",
   "nations": [
     {
@@ -31,7 +31,7 @@
               "id": "ward-2",
               "name": "Charter Square",
               "site": "Adventurers’ Guildhall",
-              "desc": "The Adventurers' Guildhall occupies the old royal mint. Fresh offers are read in private booths. Public announcements need permission."
+              "desc": "The Adventurers' Guildhall occupies the old royal mint. New adventurers can discuss their Status with a clerk in a private booth. Public announcements need permission."
             },
             {
               "id": "ward-3",

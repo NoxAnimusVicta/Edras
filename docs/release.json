@@ -1,24 +1,24 @@
 {
-  "version": "1.0.3",
-  "characterVersion": "1.0.3",
+  "version": "1.0.4",
+  "characterVersion": "1.0.4",
   "throughEvent": "Character creation",
   "rulesRevision": "2014 · Gluttony 10",
-  "builtUtc": "2026-12-29T07:34:34.330485+00:00",
+  "builtUtc": "2026-12-29T07:43:56.822025+00:00",
   "publicFiles": {
-    "app.js": "64279c012d953d22d980451bdb3ddd51d197cfea4dd89510871b11567e984045",
+    "app.js": "69481ab89af9cca6987f9a717f67e0b344786ef3d081c838cd15203a09003e43",
     "art/crest.webp": "d94307bbb11548ea4870c4f78daeafa79ae27a00f4b0eecdb9ea8deac9fc52ab",
     "art/nox.jpg": "df2ac2788bc8cf534d64ca4aab5f93abf6c583fcece244e2efab35559c46694f",
-    "character.json": "fb080b13a6ec9005e8597810959ef29491e5558d714ae48f047b697937744ed9",
-    "class-reference.json": "a429261e3cd0b18b58a6a0d99ab62a1f2014c978069429497a273c5bfd81cadb",
+    "character.json": "d001466928047cc3646fc5dfa4855f585aca79e591c7f08dd6ecaa5eb7547072",
+    "class-reference.json": "d9e73fe0efddabe1c7530c416d05c3f97d433455ba6745240d25b4c24713c37f",
     "icons.js": "091a2caa36f4420b9e964c1c1681c51ef2ae601afed9843a155cd3b76a05f074",
     "icons/edras-180.png": "08bc218dadb5b63eff68349bd096cb1c1cdf34f5e9ead42f4d952a36458d8a1c",
     "icons/edras-192.png": "40e0d962cd1edf3c32f37be96226c345ab3d88a457fcb462a6b95ac42e80649c",
     "icons/edras-512.png": "75c6a15bc1498ae73017349c874e970c302534ff16392f0f20961b861b27fe11",
-    "index.html": "d1f11fbfccae8b12d2d0d730ece74004678f66ed53451b78efaa25dd03245593",
+    "index.html": "09c437f0a8cb6c209845b095421c866c8533555ede11157a0637c71222dee3f0",
     "LUCIDE-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "manifest.webmanifest": "6d634c0056278ce65cf412534ee9541786fadb6dffa9fd9d7ecd040a32a23d61",
-    "styles.css": "7c2c64e579062cea2f193b9a9dcb7f6edc49a45c81fed0e4c66d9c2797914b60",
-    "world.json": "4c45002f2e4457f4856c1e107a6727312a157f1bcee0962f674d41bdb3544ff1",
-    "sw.js": "b132a6a4bc9b3e9a26589aa8b987c1ec690761d70e6cb2f8a07417420f0a66c7"
+    "styles.css": "39e3d956e964636ed689009844d9902f4d73011938b11b8a2856ada306515e24",
+    "world.json": "9658add90975dd4799604c04097949f4ec1e6643a7c09de1f1573de1c5cae2b7",
+    "sw.js": "dc4f15e487007ea6b9ff3394bd38e3661853fda2fe15ad04b00d050f40708405"
   }
 }

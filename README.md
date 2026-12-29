@@ -18,13 +18,15 @@ Nox begins with 10 hit points and unarmoured AC 10, wearing a shirt and tracksui
 
 ## Rules
 
+First awakening is automatic. The System announces “You are an adventurer.” The class is already active. Choosing a profession, joining a guild and accepting quests remain voluntary.
+
 A class rank measures potential. An adventurer’s badge records recognised deeds. An SSS class grants no automatic claim to a badge.
 
 Combat and System quests award numerical experience. The Second Meal grants a further quarter of Nox’s personal combat XP for a defeated entity after consuming more than half its body, rounded down once per entity. Quest XP is excluded.
 
 [Drink the Blow](https://noxanimusvicta.github.io/Edras/#abilities/spells/spell-drink-the-blow) feeds Nox whenever it prevents damage from an enemy or hazard. From Gluttony level 2, any type of damage consumed can supply a temporary Resistance. Each type takes one adaptation and protects against subsequent damage.
 
-## Companion 1.0.3
+## Companion 1.0.4
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 

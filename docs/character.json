@@ -1,5 +1,5 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -91,10 +91,19 @@
           "A Dungeon entrance can look as ordinary as the apple tree at Bellwick. Beyond it lies the Hundred-Mile Stair, with countries of its own. Guilds organise expeditions, take contracts and buy the materials adventurers bring back. A guild badge records your reputation. Class rank measures potential."
         ],
         [
-          "The Call",
-          "After you wake, the System offers you a class. You can decline. If you accept, you begin at level 1. Think of the word Status to see your sheet. Open Abilities to check how a power works. Use Party to share information with companions. The Journal records quests and commitments. Combat and System quests earn experience. Use Advance when you gain a level."
+          "Awakening",
+          "You wake as a level 1 adventurer. The System has already assigned your class. A private window shows you its name, rank and level. You can use your powers immediately. You decide whether to seek work, join a guild or earn a living some other way."
+        ],
+        [
+          "Using the System",
+          "Think of the word Status to see your sheet. Open Abilities to check how a power works. Use Party to share information with companions. The Journal records quests and commitments. Combat and System quests earn experience. Use Advance when you gain a level."
         ]
       ]
+    },
+    "awakening": {
+      "cls": "Sin of Gluttony",
+      "rank": "SSS",
+      "level": 1
     },
     "pb": 2,
     "maxHp": 10,

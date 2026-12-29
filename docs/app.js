@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.3', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.4', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -78,6 +78,7 @@ function journal(){
  row(v.id,v.name,'Divine vision · '+v.source,'',P(v.intro)+
  v.scenes.map(([topic,body])=>'<h3>'+esc(topic)+'</h3>'+P(body)).join('')+
  link('world/places','Explore the atlas','Globe'),'BookOpen')+
+ '<button type="button" id="awakening" class="awakening" aria-haspopup="dialog">'+ico('Sparkles')+'<span><small>System notice</small>You are an adventurer.</span>'+ico('Maximize2')+'</button>'+
  hint('Character creation · No sessions recorded.')
 }
 function render(tab,view){
@@ -95,6 +96,7 @@ function buildIndex(){
  const push=(name,context,path)=>searchIndex.push([name,context,path])
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
  push('Languages',pc.languages.join(' · '),'character/training/proficiency')
+ push('First awakening','System notice · You are an adventurer','journal/origin/awakening')
  push(pc.vision.name,'Journal · '+pc.vision.source+' · Crossing from Earth','journal/origin/'+pc.vision.id)
  for(const [v] of pc.actions)push(v,'Actions','abilities/actions/action-'+slug(v))
  for(const [v] of pc.features)push(v,'Features','abilities/features/feature-'+slug(v))
@@ -154,6 +156,11 @@ function jump(back=false){
  }
  if(target&&!back){target.scrollIntoView({block:'start'});target.querySelector('summary')?.focus({preventScroll:true})}
  else scrollTo(0,prev?.y||0)
+ if($('awakening'))$('awakening').onclick=()=>{
+  const a=pc.awakening
+  show('System notice','<div class="notice"><div class="eyebrow">First awakening</div><h3>You are an adventurer.</h3>'+line('Class',a.cls)+line('Class rank',a.rank)+line('Level',a.level)+'</div>')
+ }
+ if(target?.id==='awakening'&&!back)target.click()
  if($('art'))$('art').onclick=()=>show(pc.name,'<img src="'+esc(pc.portrait)+'" alt="Nox standing barefoot on a forest path, wearing a black T-shirt and tracksuit pants">')
  if($('emblem'))$('emblem').onclick=()=>show('Sin of Gluttony','<img src="./art/crest.webp" alt="Crowned maw in violet on a black banner">')
 }
