@@ -1,5 +1,5 @@
 {
-  "version": "1.0.15",
+  "version": "1.0.16",
   "throughEvent": "Character creation",
   "encounters": {
     "people": [],
@@ -10,7 +10,7 @@
     "maps": [
       {
         "key": "nations",
-        "title": "The twelve nations",
+        "title": "The Twelve Nations",
         "w": 5400,
         "h": 3780,
         "note": "Political boundaries, roads and settlements."

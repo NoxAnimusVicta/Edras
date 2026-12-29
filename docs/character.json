@@ -1,5 +1,5 @@
 {
-  "version": "1.0.15",
+  "version": "1.0.16",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -83,7 +83,7 @@
           "The fighting threatened Earth. Hercules carried the war away and used its power to create a new universe. It cost him much of his strength. Edras, the Dungeons and the System have existed together for more than a thousand years."
         ],
         [
-          "The twelve nations",
+          "The Twelve Nations",
           "Hercules shows you the lands and peoples of Edras. In Rosamund, the Greywater runs through Ravenport. Beyond the eastern road lie the dwarven foundries of Keld. Elves, dwarves and other peoples hold territories of their own. In many human settlements, ancestry affects where you can live and who will hire you."
         ],
         [

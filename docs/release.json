@@ -1,24 +1,24 @@
 {
-  "version": "1.0.15",
-  "characterVersion": "1.0.15",
+  "version": "1.0.16",
+  "characterVersion": "1.0.16",
   "throughEvent": "Character creation",
   "rulesRevision": "2014 · Gluttony 16 · System map",
-  "builtUtc": "2026-12-29T14:50:45.156321+00:00",
+  "builtUtc": "2026-12-29T15:17:15.057398+00:00",
   "publicFiles": {
-    "app.js": "b4022c586c95e5ed45357f684ffd4a111306f69b665c6c9a2479f87ba2ab034c",
+    "app.js": "b6c7f12d1df4ff2f18233b63c5f72bad0950fd7f6c5b1d92c168a25b050acb45",
     "art/crest.webp": "d94307bbb11548ea4870c4f78daeafa79ae27a00f4b0eecdb9ea8deac9fc52ab",
     "art/nox.jpg": "df2ac2788bc8cf534d64ca4aab5f93abf6c583fcece244e2efab35559c46694f",
-    "character.json": "c4e136dfb2288f908674bb9d4bcd501906b99a04200bafceaba0adfed10bcc1b",
-    "class-reference.json": "5e7ed3851ec67a4747fcb867a9ffb515031fa6271dca9dc205b41264148ced52",
+    "character.json": "d6eeda3992316eccf5c1b4b45b3d74646839c947964120870681ec925d0ad49f",
+    "class-reference.json": "a3b51d1ef971bf37c4aa62b01c73d094dc90383ee6a5f640da54af23a22b16f7",
     "icons.js": "091a2caa36f4420b9e964c1c1681c51ef2ae601afed9843a155cd3b76a05f074",
     "icons/edras-180.png": "08bc218dadb5b63eff68349bd096cb1c1cdf34f5e9ead42f4d952a36458d8a1c",
     "icons/edras-192.png": "40e0d962cd1edf3c32f37be96226c345ab3d88a457fcb462a6b95ac42e80649c",
     "icons/edras-512.png": "75c6a15bc1498ae73017349c874e970c302534ff16392f0f20961b861b27fe11",
-    "index.html": "e5ba4e8f80820ea9c1e80f0159767e5cb122f4c42f48e230c474b61b1c28f48f",
+    "index.html": "540f7098fc5a19aec9e487f319e60cef357a5913f03ff5a02a6451f5778e42a8",
     "LUCIDE-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "manifest.webmanifest": "6d634c0056278ce65cf412534ee9541786fadb6dffa9fd9d7ecd040a32a23d61",
     "styles.css": "85f0e35c289c846054dd6b9c9bd2471a7ae521c3368e68036db4b683f4170458",
-    "world.json": "150699491c782ed8e127821a7ef3335dc614f63c22ac1ffc0ea119bc24f9c5a4",
+    "world.json": "20dc0d75e18bf149b7b2de25fd7b58cfa84beb7782de573e8491660679a6de39",
     "maps/edras.webp": "89e18c977adcea8a49bce840b0d3da5797a5cb62e641b86521b5504b540c89da",
     "maps/nations.webp": "277dffac09bf7a3d4db814ff62bee31e8cefa089b1114d630702aa7f6d4fa509",
     "maps/passages.webp": "681326d4854f5c384fad6d3790dc69cd8fdf880e9ac9072a2c502b8c59ea6fb2",
@@ -36,6 +36,6 @@
     "maps/region-12.webp": "33d515b45f5742deb80e4f59b79854daa23add8f691a73a3ab0096771c212fea",
     "maps/relief.webp": "0647baa0fb0802652ba7620d1a8e643a6721241e1159d91f3dac551b9fb8b267",
     "maps/rosamund.webp": "178fa1d54c0cf762d8e7312528dc05a3f3ce918235fcbb2fb6658a3aa4e2814d",
-    "sw.js": "9280862cb90b88a4b93e04b57a4b3a89be6999fd1b820136eba004e4790264d1"
+    "sw.js": "440b48daf17db769a4906cced8201e58badddc1c6dcc72ecb91031958aaf0362"
   }
 }
