@@ -2,6 +2,7 @@
 const ASSETS = [
   "app.js",
   "art/crest.webp",
+  "art/nox.jpg",
   "character.json",
   "class-reference.json",
   "icons.js",
@@ -16,7 +17,7 @@ const ASSETS = [
 ]
 const BASE = new URL('./', self.location.href)
 const PREFIX = 'edras-companion-' + BASE.pathname + '-'
-const VERSION = PREFIX + '1.0.0'
+const VERSION = PREFIX + '1.0.1'
 const INDEX = new URL('index.html', BASE).href
 const urls = new Set(ASSETS.map(file => new URL(file, BASE).href))
 self.addEventListener('install', event => {

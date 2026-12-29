@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.0', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.1', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -28,7 +28,7 @@ function character(){
  const symbols=['BicepsFlexed','Wind','HeartPulse','Brain','Eye','MessageCircle']
  const rows=names.map((n,i)=>'<tr class="'+(i===3?'best':'')+'"><td>'+ico(symbols[i])+n+'</td><td>'+pc.scores[i]+'</td><td>'+sign(pc.modifiers[i])+'</td><td class="'+([2,3].includes(i)?'prof':'')+'">'+sign(pc.saveBonuses[i])+'</td></tr>').join('')
  const skills=pc.checks.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(o=>line(o.name+' · '+o.ability,sign(o.bonus)+(pc.skills.includes(o.name)?' ◆':''))).join('')
- return '<section class="hero"><button class="art" id="art" aria-label="View the Gluttony crest"><img src="./art/crest.webp" alt="Violet crowned maw, the emblem of Gluttony">'+ico('Maximize2')+'</button><div class="copy"><div class="eyebrow">'+pc.race+'　·　Level '+pc.level+'</div><h1>'+esc(pc.name)+'</h1><div class="classline">'+pc.cls+'<span class="rank">'+pc.rank+'</span></div><div class="levels">'+meter('Heart','Hit points',pc.hp,pc.maxHp)+meter('Star','Experience',pc.xp,pc.nextXP)+'</div></div></section>'+
+ return '<section class="hero"><button class="art" id="art" aria-label="View full portrait of Nox" aria-haspopup="dialog"><img src="'+esc(pc.portrait)+'" alt="Nox on a sunlit forest path" fetchpriority="high">'+ico('Maximize2')+'</button><div class="copy"><div class="eyebrow">'+pc.race+'　·　Level '+pc.level+'</div><h1>'+esc(pc.name)+'</h1><div class="classline">'+pc.cls+'<span class="rank">'+pc.rank+'</span></div><div class="levels">'+meter('Heart','Hit points',pc.hp,pc.maxHp)+meter('Star','Experience',pc.xp,pc.nextXP)+'</div></div></section>'+
  '<div class="stats">'+stat('Shield','Armour class',pc.ac)+stat('Footprints','Speed',pc.speed+' ft')+stat('Zap','Initiative',sign(pc.initiative))+stat('Dices','Proficiency',sign(pc.pb))+'</div>'+
  '<div class="cols"><section>'+H('Ability scores')+'<table aria-label="Abilities and saving throws"><thead><tr><th>Ability</th><th>Score</th><th>Mod</th><th>Save</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note legend"><span class="prof">Proficient</span></p>'+
  row('skills','Skills',pc.skills.join(' · '),'',skills,'ScrollText')+
@@ -63,7 +63,7 @@ function worldView(view='people'){
  return head+hint(ppl?'Public register · Grouped by affiliation. Nox has no personal contacts recorded yet.':'Public atlas · 12 nations, 249 settlements and 120 Dungeons. Visits have yet to be recorded.')+search('filter',ppl?'Find a person or guild':'Find a settlement, district or Dungeon')+'<div id="results" hidden></div><div id="directory">'+(ppl?world.groups.map(group):world.nations.map(nation)).join('')+'</div>'
 }
 function ref(view='levels'){
- const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class reference · SSS')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
+ const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class reference · SSS','<button id="emblem" aria-label="View the Gluttony emblem" aria-haspopup="dialog"><img src="./icons/edras-192.png" alt=""></button>')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
  const blocks=(list,id)=>list.map((x,i)=>row(id+'-'+i,x.name,'','',x.html)).join('')
  if(view==='features')return head+blocks(rules.features,'book')
  if(view==='appetites')return head+rules.paths.map((x,i)=>H(x.name)+blocks(x.features,'path'+i)+row('grants-'+i,'Appetite spells','Always prepared once granted','',rules.grants.map(y=>line('Level '+y[0],y[2+i]+' · slot '+y[1])).join(''))).join('')
@@ -142,7 +142,8 @@ function jump(back=false){
  }
  if(target&&!back){target.scrollIntoView({block:'start'});target.querySelector('summary')?.focus({preventScroll:true})}
  else scrollTo(0,prev?.y||0)
- if($('art'))$('art').onclick=()=>show('Sin of Gluttony','<img src="./art/crest.webp" alt="Crowned maw in violet on a black banner">')
+ if($('art'))$('art').onclick=()=>show(pc.name,'<img src="'+esc(pc.portrait)+'" alt="Nox standing barefoot on a forest path, wearing a black T-shirt and tracksuit pants">')
+ if($('emblem'))$('emblem').onclick=()=>show('Sin of Gluttony','<img src="./art/crest.webp" alt="Crowned maw in violet on a black banner">')
 }
 function show(name,html){
  focusBefore=document.activeElement
@@ -154,7 +155,7 @@ function show(name,html){
 }
 function notify(s){clearTimeout(statusTimer);$('status').textContent=s;statusTimer=setTimeout(()=>$('status').textContent='',4300)}
 function about(){
- show('Edras Companion','<h3>Install on iPhone</h3>'+P('Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open the installed app online once to download its offline files.')+P('Refresh app checks for a new release. Your sheet follows the published campaign record.')+H('Current release')+line('App',version)+line('Sheet',sheet.version)+line('Through',sheet.throughEvent)+line('Rules','2014 fifth edition')+line('Class','Gluttony · Playtest 09')+P('The crest represents Gluttony. Nox’s portrait has not been added.')+'<a href="./LUCIDE-LICENSE.txt" class="link">Lucide icon credits</a>')
+ show('Edras Companion','<h3>Install on iPhone</h3>'+P('Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open the installed app online once to download its offline files.')+P('Refresh app checks for a new release. Your sheet follows the published campaign record.')+H('Current release')+line('App',version)+line('Sheet',sheet.version)+line('Through',sheet.throughEvent)+line('Rules','2014 fifth edition')+line('Class','Gluttony · Playtest 09')+'<a href="./LUCIDE-LICENSE.txt" class="link">Lucide icon credits</a>')
 }
 function exportSheet(){
  const u=URL.createObjectURL(new Blob([JSON.stringify(sheet,null,2)],{type:'application/json'}))

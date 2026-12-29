@@ -20,9 +20,9 @@ A class rank measures potential. An adventurer’s badge records recognised deed
 
 Combat and System quests award numerical experience. The Second Meal grants a further quarter of Nox’s personal combat XP for a defeated entity after consuming more than half its body, rounded down once per entity. Quest XP is excluded.
 
-## Companion 1.0.0
+## Companion 1.0.1
 
-The sheet covers character creation, before the first session. The crown and teeth are the emblem of Gluttony. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
+The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 
 To install on iPhone, open the companion in Safari, choose Share, then Add to Home Screen. Enable Open as Web App if offered. Open the installed app online once to download the files for offline use. Refresh app checks for a newer release. Export sheet downloads the current player record.
 

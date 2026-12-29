@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -395,7 +395,8 @@
         "ritual": false,
         "access": "Fixed"
       }
-    ]
+    ],
+    "portrait": "./art/nox.jpg"
   },
   "contacts": [],
   "assets": [],
