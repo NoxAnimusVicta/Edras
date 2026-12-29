@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -63,6 +63,7 @@
       "sp": 0,
       "cp": 0
     },
+    "portrait": "./art/nox.jpg",
     "pb": 2,
     "maxHp": 10,
     "ac": 10,
@@ -390,13 +391,12 @@
         "duration": "Instantaneous",
         "target": "You or one visible entity",
         "summary": "Prevent 2d10 + 3",
-        "description": "React when the target would take damage. Consume 2d10 + 3 damage, minimum 1, before resistance or vulnerability. Divide prevention between damage types as you choose. Preventing damage from a hazard or enemy counts as feeding.",
+        "description": "React when the target would take damage. Consume 2d10 + 3 damage, minimum 1, before resistance or vulnerability. Divide prevention between damage types as you choose. Preventing damage from an enemy or hazard counts as one feeding. At level 1, feeding gives no Temporary Hit Points or adaptations. From Gluttony level 2, you can gain temporary Resistance to any damage type you prevented, one type per adaptation. It applies after this instance of damage resolves.",
         "scaling": "Prevent another 1d10 per slot level above 1.",
         "ritual": false,
         "access": "Fixed"
       }
-    ],
-    "portrait": "./art/nox.jpg"
+    ]
   },
   "contacts": [],
   "assets": [],
