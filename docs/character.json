@@ -1,5 +1,5 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -20,7 +20,9 @@
     "skills": [
       "Arcana",
       "Investigation",
-      "Insight"
+      "Insight",
+      "History",
+      "Persuasion"
     ],
     "tool": "Herbalism Kit",
     "hp": 10,
@@ -66,7 +68,9 @@
     "portrait": "./art/nox.jpg",
     "languages": [
       "Common",
-      "Elvish"
+      "Elvish",
+      "Dwarvish",
+      "Draconic"
     ],
     "vision": {
       "id": "vision",
@@ -104,6 +108,19 @@
       "cls": "Sin of Gluttony",
       "rank": "SSS",
       "level": 1
+    },
+    "background": {
+      "name": "Educator",
+      "feature": "Researcher",
+      "skills": [
+        "History",
+        "Persuasion"
+      ],
+      "languages": [
+        "Dwarvish",
+        "Draconic"
+      ],
+      "description": "When you try to recall or learn something and the answer eludes you, you can often identify a person or place that could supply it. A scholar might know the answer, or an archive might hold the record. The DM decides whether the information exists and how difficult it is to reach."
     },
     "pb": 2,
     "maxHp": 10,
@@ -177,7 +194,7 @@
       {
         "name": "History",
         "ability": "INT",
-        "bonus": 3
+        "bonus": 5
       },
       {
         "name": "Investigation",
@@ -237,7 +254,7 @@
       {
         "name": "Persuasion",
         "ability": "CHA",
-        "bonus": 2
+        "bonus": 4
       }
     ],
     "actions": [
@@ -260,10 +277,10 @@
       [
         "Feed",
         "Action or Reflex",
-        "Free tendril",
+        "Mouth or free tendril",
         "Up to 1 lb",
         "15 ft",
-        "Consume loose nonmagical matter you touch, including metal, stone or remains. It must be unattended, yours to handle or freely offered. Break attached pieces free first. A willing donor can give a sample unharmed. A mouthful taken from a living entity never removes a functioning organ. Consumed material is destroyed. Poison and other hazards can still affect you."
+        "Eat exposed material within reach, including metal, stone, remains and magic items. Poison and curses can still affect you. If someone resists, Bite their gear against the higher of their AC and the object’s AC. Only the object takes damage. When it breaks, swallow up to 1 lb of pieces as part of the Bite. Use a Bite to break fixed material free.\n\nYou can digest larger objects in portions. Special destruction conditions still apply. At level 2 a whole enchantment can supply a temporary adaptation or a held portion. Digesting a magic item does not activate it."
       ],
       [
         "Unarmed strike",
@@ -288,7 +305,7 @@
       [
         "The Second Meal",
         "+25% personal combat XP",
-        "Consume more than half the defeated entity’s original body by mass, excluding equipment. Count portions eaten during combat. If you earned combat XP for defeating that individual, add a quarter of your share rounded down, once. A party kill qualifies. Bought kills, summoned fodder and quest XP do not. A 175 XP share becomes 218 XP.\n\nWhen your Bite kills an entity on your turn, spend a remaining eligible Reflex to consume the majority within reach immediately. Otherwise a free tendril takes 1 minute for Large or smaller, 10 minutes for Huge or 1 hour for Gargantuan. You may pause, resume and leave parts for salvage. The victim’s gear falls clear."
+        "Consume more than half the defeated entity’s original body by mass, excluding equipment. Count portions eaten during combat. If you earned combat XP for defeating that individual, add a quarter of your share rounded down, once. A party kill qualifies. Bought kills, summoned fodder and quest XP do not. A 175 XP share becomes 218 XP.\n\nWhen your Bite kills an entity on your turn, spend a remaining eligible Reflex to consume the majority within reach immediately. Otherwise a free tendril takes 1 minute for Large or smaller, 10 minutes for Huge or 1 hour for Gargantuan. You may pause, resume and leave parts for salvage. Your meal includes everything worn, held or carried, including magic items. Set aside salvage in advance or divert eligible items into an active Second Stomach if they fit. Gear contributes no body mass or extra feeding triggers."
       ],
       [
         "Spellcasting",
@@ -299,6 +316,11 @@
         "Human",
         "Standard human · Medium",
         "Your six ability scores already include the human increase of 1 each. Your walking speed is 30 feet. You speak, read and write Common and Elvish. The System chose Elvish as your additional human language because of your affinity for elves."
+      ],
+      [
+        "Researcher",
+        "Educator · Background feature",
+        "When you try to recall or learn something and the answer eludes you, you can often identify a person or place that could supply it. A scholar might know the answer, or an archive might hold the record. The DM decides whether the information exists and how difficult it is to reach."
       ]
     ],
     "spells": [

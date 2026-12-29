@@ -12,7 +12,7 @@ Nox is a human adventurer who awakened with the Sin of Gluttony. At first level,
 | --- | --- | --- | --- | --- | --- |
 | 13 | 11 | 14 | 16 | 11 | 14 |
 
-Nox speaks, reads and writes Common and Elvish. The System chose Elvish as his additional human language. [The vision between worlds](https://noxanimusvicta.github.io/Edras/#journal/origin/vision) records what Hercules shows people as they cross from Earth.
+Nox speaks, reads and writes Common, Elvish, Dwarvish and Draconic. The System chose Elvish as his additional human language. His [Educator background](https://noxanimusvicta.github.io/Edras/#character/training/background) grants Dwarvish and Draconic, proficiency in History and Persuasion, and the Researcher feature. Gluttony grants Arcana, Insight, Investigation and proficiency with a herbalism kit. [The vision between worlds](https://noxanimusvicta.github.io/Edras/#journal/origin/vision) records what Hercules shows people as they cross from Earth.
 
 Nox begins with 10 hit points and unarmoured AC 10, wearing a shirt and tracksuit pants. Gluttony uses Intelligence for spellcasting and grants proficiency in Constitution and Intelligence saving throws.
 
@@ -26,7 +26,9 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Drink the Blow](https://noxanimusvicta.github.io/Edras/#abilities/spells/spell-drink-the-blow) feeds Nox whenever it prevents damage from an enemy or hazard. From Gluttony level 2, any type of damage consumed can supply a temporary Resistance. Each type takes one adaptation and protects against subsequent damage.
 
-## Companion 1.0.4
+[Feed](https://noxanimusvicta.github.io/Edras/#abilities/actions/action-feed) can digest magic items. The Second Meal takes worn and carried gear with the body. Set aside anything worth keeping or divert it into an active Second Stomach if it fits. Only body mass counts towards the XP bonus.
+
+## Companion 1.0.5
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 

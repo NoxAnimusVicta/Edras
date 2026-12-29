@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.4', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.5', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -32,7 +32,8 @@ function character(){
  '<div class="stats">'+stat('Shield','Armour class',pc.ac)+stat('Footprints','Speed',pc.speed+' ft')+stat('Zap','Initiative',sign(pc.initiative))+stat('Dices','Proficiency',sign(pc.pb))+'</div>'+
  '<div class="cols"><section>'+H('Ability scores')+'<table aria-label="Abilities and saving throws"><thead><tr><th>Ability</th><th>Score</th><th>Mod</th><th>Save</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note legend"><span class="prof">Proficient</span></p>'+
  row('skills','Skills',pc.skills.join(' · '),'',skills,'ScrollText')+
- row('proficiency','Training & languages',pc.languages.join(' · '),'',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages',pc.languages.join(' · '))+line('Background','Unassigned'),'BookOpen')+
+ row('proficiency','Training & languages',pc.languages.join(' · '),'',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages',pc.languages.join(' · '))+line('Background',pc.background.name),'BookOpen')+
+ row('background',pc.background.name,'Background · '+pc.background.feature,'',line('Skills',pc.background.skills.join(' · '))+line('Languages',pc.background.languages.join(' · '))+P(pc.background.description),'BookOpen')+
  '</section><section>'+H('Gluttony')+line('Tendrils',pc.tendrils+' · '+pc.reach+' ft reach')+line('Feeding Reflex',pc.reflexes+' per turn')+line('Spell attack',sign(pc.spellAttack))+line('Spell save DC',pc.dc)+slotLine()+link('abilities','View actions & spells','Sparkles')+H('Condition')+line('Current state',pc.conditions.join(', ')||'Healthy')+line('Temporary HP',pc.temp)+line('Hit dice',pc.hd+' / 1d8')+line('Passive Perception',pc.passive)+line('Concentration',pc.concentration||'None')+'</section></div>'
 }
 function slotLine(){return '<div class="line"><span>Level 1 slots</span><b>'+[0,1].map(i=>'<i class="'+(pc.slots[0]>i?'on':'')+'"></i>').join('')+' '+pc.slots[0]+' / 2</b></div>'}
@@ -43,7 +44,7 @@ function abilities(view='actions'){
  const tops=title('Abilities','Sin of Gluttony',link('reference','Class book','BookOpenText'))+'<div class="info">'+slotLine()+line('Concentration',pc.concentration||'None')+line('Spell attack',sign(pc.spellAttack))+line('Save DC',pc.dc)+'</div>'
  return tops+chooser('abilities',[['actions','Actions'],['features','Features'],['spells','Spells']],view)+
  (view==='spells'?H('Cantrips')+pc.spells.filter(s=>!s.level).map(spell).join('')+H('Level 1 spells')+pc.spells.filter(s=>s.level).map(spell).join(''):
- view==='features'?H('Class & race')+pc.features.map(([n,s,d])=>row('feature-'+slug(n),n,s,'',P(d))).join(''):
+ view==='features'?H('Class, race & background')+pc.features.map(([n,s,d])=>row('feature-'+slug(n),n,s,'',P(d))).join(''):
  H('Attacks & actions')+hint('Four tendrils · One independent Reflex on your turn')+pc.actions.map(([n,t,b,d,r,e])=>row('action-'+slug(n),n,t+' · '+r,b+' · '+d,P(e),'Swords')).join('')+H('Reactions')+pc.spells.filter(s=>s.time==='Reaction').map(spell).join('')+link('abilities/spells','All nine spells','WandSparkles'))
 }
 function inventory(view='carried'){
@@ -95,6 +96,8 @@ function render(tab,view){
 function buildIndex(){
  const push=(name,context,path)=>searchIndex.push([name,context,path])
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
+ push(pc.background.name,'Background · '+pc.background.feature,'character/training/background')
+ for(const skill of pc.skills)push(skill,'Skill · '+(pc.background.skills.includes(skill)?pc.background.name:'Gluttony'),'character/training/skills')
  push('Languages',pc.languages.join(' · '),'character/training/proficiency')
  push('First awakening','System notice · You are an adventurer','journal/origin/awakening')
  push(pc.vision.name,'Journal · '+pc.vision.source+' · Crossing from Earth','journal/origin/'+pc.vision.id)
