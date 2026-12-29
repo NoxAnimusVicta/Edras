@@ -1,5 +1,5 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -295,12 +295,12 @@
       [
         "The Many Mouths",
         "Four tendrils · 15 ft",
-        "Extend or retract any number on your turn at no action cost. Each needs an unobstructed path. Retracting releases its grip. Tendrils share your senses, space and HP. They can hold items, operate a lever and support your weight within your normal carrying capacity. They cannot wield gear, perform fine work or provide somatic components. A mouth on your torso can eat anything you hold or touch."
+        "Extend or retract any number on your turn at no action cost. Each needs an unobstructed path. Retracting releases its grip. Tendrils share your senses, space and HP. They can hold items, operate a lever and support your weight within your normal carrying capacity. They can use equipment they can grip, and a free tendril can supply somatic components. Fine work needs suitable anatomy or tools. Wielded weapons use their normal reach from your space. A mouth on your torso can eat anything you hold or touch."
       ],
       [
         "Feeding Reflex",
         "1 Reflex each turn",
-        "On your turn, one free tendril can Bite, Grasp, Feed or pick up a loose object in reach without spending an action. It can be the tendril you attacked with, provided it remains free. You can cast a spell and Bite, or take the Attack action and Bite twice. Incapacitation prevents Reflexes."
+        "On your turn, one free tendril can Bite, Grasp, Feed or perform a simple object interaction in reach without spending an action. It can be the tendril you attacked with, provided it remains free. You can cast a spell and Bite, or take the Attack action and Bite twice. Incapacitation prevents Reflexes."
       ],
       [
         "The Second Meal",
