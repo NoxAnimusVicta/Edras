@@ -30,9 +30,9 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Second Stomach](https://noxanimusvicta.github.io/Edras/#reference/spells/original-3) takes willing passengers and extradimensional containers. To take a prisoner, choose Capture when casting [Swallow Whole](https://noxanimusvicta.github.io/Edras/#reference/spells/original-18). You need space for the target and its gear. Replenish each occupied chamber’s air every 12 hours and provide food and water as needed. Storage grants no feeding benefits.
 
-An adaptation uses the source’s own trait or action, including any Recharge roll. [A Place at the Table](https://noxanimusvicta.github.io/Edras/#reference/spells/original-4) can take a memory from an Incapacitated target. The [Court budget](https://noxanimusvicta.github.io/Edras/#reference/spells/original-12) covers adventurers and other entities together. Each servant keeps its full abilities.
+[Native adaptations](https://noxanimusvicta.github.io/Edras/#reference/features/book-4) use the strongest eligible version of the ability in the source’s lineage. Full strength unlocks when Gluttony level reaches the source’s CR, or at Gluttony 20 for any higher CR. An ancient red dragon’s Fire Breath develops at levels 4, 10, 17 and 20. [A Place at the Table](https://noxanimusvicta.github.io/Edras/#reference/spells/original-4) can take a memory from an Incapacitated target. The [Court budget](https://noxanimusvicta.github.io/Edras/#reference/spells/original-12) covers adventurers and other entities together. Each servant keeps its full abilities.
 
-## Companion 1.0.8
+## Companion 1.0.9
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 

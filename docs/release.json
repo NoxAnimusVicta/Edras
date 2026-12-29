@@ -1,24 +1,24 @@
 {
-  "version": "1.0.8",
-  "characterVersion": "1.0.8",
+  "version": "1.0.9",
+  "characterVersion": "1.0.9",
   "throughEvent": "Character creation",
-  "rulesRevision": "2014 · Gluttony 14",
-  "builtUtc": "2026-12-29T10:09:19.167218+00:00",
+  "rulesRevision": "2014 · Gluttony 15",
+  "builtUtc": "2026-12-29T10:25:49.974536+00:00",
   "publicFiles": {
-    "app.js": "4e7b90b7b06ab24764f7957139e2e184797803b18b194fa56501b379a9a4a455",
+    "app.js": "bea6dda2575876d685a6eff4ec5e08a04d66f9b1a071ce4546f893b0b794c36f",
     "art/crest.webp": "d94307bbb11548ea4870c4f78daeafa79ae27a00f4b0eecdb9ea8deac9fc52ab",
     "art/nox.jpg": "df2ac2788bc8cf534d64ca4aab5f93abf6c583fcece244e2efab35559c46694f",
-    "character.json": "c05a00f70d4b305cf0aeaa0452603203d574b335a4c56ea5132ae12d192a4d6e",
-    "class-reference.json": "deabcc7e9fb5309ddad1b91599fcad6122742dc4301799363002f952875e75c3",
+    "character.json": "df1f64c41c91326aac0278241fd134bc38e26cf84b0676e20dc1f7a6244861c9",
+    "class-reference.json": "6d947a3fdb7300e9c96f1897363b200800df2ab618242e9e17958abbf156958f",
     "icons.js": "091a2caa36f4420b9e964c1c1681c51ef2ae601afed9843a155cd3b76a05f074",
     "icons/edras-180.png": "08bc218dadb5b63eff68349bd096cb1c1cdf34f5e9ead42f4d952a36458d8a1c",
     "icons/edras-192.png": "40e0d962cd1edf3c32f37be96226c345ab3d88a457fcb462a6b95ac42e80649c",
     "icons/edras-512.png": "75c6a15bc1498ae73017349c874e970c302534ff16392f0f20961b861b27fe11",
-    "index.html": "2265e2574a442a22a6cbbe654a7995097b7bcd8214b934870f8cdb8d9119bc0d",
+    "index.html": "d50175865906bdd61f8fceb6494659cd5d8719b3784001a08d3d894904ab23d4",
     "LUCIDE-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "manifest.webmanifest": "6d634c0056278ce65cf412534ee9541786fadb6dffa9fd9d7ecd040a32a23d61",
     "styles.css": "39e3d956e964636ed689009844d9902f4d73011938b11b8a2856ada306515e24",
-    "world.json": "48e1d2813a5800d08bd4a4522681c240fd36e92e6923b8aca928cce2e38227df",
-    "sw.js": "dcae53136a64d99aa01a45576e55c73676061299855a95ede98197e348f61489"
+    "world.json": "2e667aeb442dcb85ddcc4b5cd3949e9bb8c2106df04ca5bd4d61a746037f27d9",
+    "sw.js": "4e0fe55c3851445e2e430ed85da00cbb5af5622da03371d0a856f078e693302b"
   }
 }
