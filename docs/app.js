@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.14', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.15', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -57,8 +57,156 @@ function encounter(x){
  const art=x.art?'<img loading="lazy" style="max-width:100%;height:auto" src="'+esc(x.art)+'" alt="'+esc(x.alt||x.name)+'">':''
  return row(x.id,x.name,x.firstSeen,'',art+paragraphs(x.desc))
 }
-function worldView(view='people'){
- const head=title('World','Nox’s record')+chooser('world',[['people','People'],['places','Places'],['ongoing','Ongoing']],view)
+let atlasCleanup
+function atlasView(){
+ const a=world.atlas
+ return '<div class="atlasTools"><label for="mapSheet" class="srMap">Chart</label><select id="mapSheet">'+a.maps.map(m=>'<option value="'+m.key+'">'+esc(m.title)+'</option>').join('')+'</select><div class="atlasFind">'+search('atlasQuery','Find a settlement or trade')+'<div id="atlasList" hidden></div></div></div>'+
+ '<div class="atlasFrame" id="viewportMap" tabindex="0" role="group" aria-label="Map of Edras. Use the arrow keys to pan, plus and minus to zoom."><img draggable="false" id="chart"><i id="atlasPin" hidden></i><span id="atlasWait" role="status">Loading chart…</span></div>'+
+ '<div class="atlasControls"><button id="fitMap">Whole chart</button><span id="atlasZoom"></span><button id="lessMap" aria-label="Zoom out">−</button><button id="moreMap" aria-label="Zoom in">+</button><button id="bigMap" aria-label="Expand map">'+ico('Maximize2')+'</button></div>'+
+ '<div id="atlasReadout" aria-live="polite"></div>'+
+ '<details id="atlasGuide"><summary><div><strong>How the System maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
+}
+function mountAtlas(id){
+ const a=world.atlas,box=$('viewportMap'),img=$('chart'),pin=$('atlasPin'),pick=$('mapSheet'),query=$('atlasQuery'),list=$('atlasList'),info=$('atlasReadout')
+ let selected=a.stops.find(t=>t.id===id),map,zoom=1,cx=.5,cy=.5,w,h,x,y,fit,items=[],coords=[],touch=new Map(),drag,dirty=false
+ const key=k=>a.maps.find(m=>m.key===k)
+ const norm=s=>s.toLowerCase().replaceAll('’',"'").trim()
+ function point(t){
+  if(!t)return
+  if(map.region)return map.region===t.region?[t.u/2420,t.v/1670]:null
+  if(map.key==='rosamund')return t.road?[(t.x-220)/450,(t.y-267)/315]:null
+  if(map.key==='passages'&&!t.sea)return null
+  return [t.x/1800,t.y/1260]
+ }
+ function paint(){
+  if(!map||!box.clientWidth)return
+  let W=box.clientWidth,H=box.clientHeight
+  fit=Math.min(W/map.w,H/map.h);w=map.w*fit*zoom;h=map.h*fit*zoom
+  const limit=(v,l,p)=>l<=p?.5:Math.min(1-p/(2*l),Math.max(p/(2*l),v))
+  cx=limit(cx,w,W);cy=limit(cy,h,H)
+  x=W/2-cx*w;y=H/2-cy*h
+  img.style.width=w+'px';img.style.height=h+'px';img.style.transform='translate('+x+'px,'+y+'px)'
+  const p=point(selected)
+  pin.hidden=!p
+  if(p){pin.style.left=x+p[0]*w+'px';pin.style.top=y+p[1]*h+'px'}
+  $('atlasZoom').textContent=Number(zoom.toFixed(1))+'×'
+  $('lessMap').disabled=zoom<=1;$('moreMap').disabled=zoom>=24
+ }
+ function readout(){
+  if(!selected){
+   info.innerHTML=hint(map.note+' Tap a settlement marker or search by name. Pinch to zoom and drag to move.')
+   return
+  }
+  const t=selected,r=a.maps.find(m=>m.region===t.region)
+  const known=world.encounters.places.find(p=>p.id===t.id||p.mapId===t.id)
+  info.innerHTML='<div class="atlasPlace"><div><div class="eyebrow">'+esc(t.kind)+' · '+esc(r.title)+'</div><h2>'+esc(t.name)+'</h2><p>'+esc(t.trade)+'</p></div><button id="dismissPin" aria-label="Clear selection">×</button></div><div class="atlasLinks"><button id="centrePin">Centre</button><button id="regionPin">'+(map.region?'World chart':'Regional chart')+'</button>'+(known?'<a href="#world/places/'+esc(known.id)+'">Visit notes</a>':'')+'</div>'
+  $('centrePin').onclick=focusPin
+  $('regionPin').onclick=()=>loadChart(map.region?'nations':r.key)
+  $('dismissPin').onclick=()=>{selected=null;paint();readout()}
+ }
+ function focusPin(){
+  const p=point(selected)
+  if(!p)return
+  cx=p[0];cy=p[1]
+  const scale=map.region?1560:map.key==='rosamund'?2100:4400
+  zoom=Math.max(1,Math.min(24,scale/(map.w*Math.min(box.clientWidth/map.w,box.clientHeight/map.h))))
+  paint()
+ }
+ function loadChart(k){
+  map=key(k)||a.maps[0];pick.value=map.key;touch.clear()
+  if(!point(selected))selected=null
+  items=a.stops.filter(t=>point(t));coords=items.map(point)
+  $('atlasWait').hidden=false;$('atlasWait').textContent='Loading chart…'
+  img.alt=map.title+' · '+map.note
+  img.onload=()=>{$('atlasWait').hidden=true}
+  img.onerror=()=>{$('atlasWait').textContent='Chart unavailable. Reopen the app online to refresh the maps.'}
+  img.src='./maps/'+map.key+'.webp'
+  if(img.complete&&img.naturalWidth)$('atlasWait').hidden=true
+  zoom=1;cx=cy=.5;paint();focusPin();readout()
+ }
+ function locate(t){
+  selected=t;query.value='';list.hidden=true;query.blur()
+  if(!point(t))loadChart(a.maps.find(m=>m.region===t.region).key)
+  else{focusPin();readout()}
+ }
+ function change(z,ax=box.clientWidth/2,ay=box.clientHeight/2,dx=0,dy=0){
+  const u=(ax-x)/w,v=(ay-y)/h
+  zoom=Math.max(1,Math.min(24,z))
+  cx=u-(ax+dx-box.clientWidth/2)/(map.w*fit*zoom)
+  cy=v-(ay+dy-box.clientHeight/2)/(map.h*fit*zoom)
+  paint()
+ }
+ query.oninput=()=>{
+  const q=norm(query.value)
+  list.hidden=!q
+  if(!q)return
+  const found=a.stops.filter(t=>norm(t.name+' '+t.trade).includes(q)).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name))
+  list.replaceChildren()
+  for(const t of found){
+   const b=document.createElement('button')
+   b.innerHTML=esc(t.name)+'<small>'+esc(a.maps.find(m=>m.region===t.region).title)+' · '+esc(t.trade)+'</small>'
+   b.onclick=()=>locate(t);list.append(b)
+  }
+  if(!found.length)list.textContent='No surveyed settlement matches.'
+ }
+ query.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click();if(e.key==='Escape')list.hidden=true}
+ query.onfocus=()=>query.oninput()
+ const outside=e=>{if(!e.target.closest('.atlasFind'))list.hidden=true}
+ document.addEventListener('pointerdown',outside)
+ pick.onchange=()=>loadChart(pick.value)
+ $('moreMap').onclick=()=>change(zoom*1.65);$('lessMap').onclick=()=>change(zoom/1.65)
+ $('fitMap').onclick=()=>{zoom=1;cx=cy=.5;paint()}
+ const expand=()=>{
+  const on=main.classList.toggle('atlasExpanded')
+  $('bigMap').setAttribute('aria-label',on?'Close expanded map':'Expand map')
+  $('bigMap').innerHTML=on?'×':ico('Maximize2')
+  document.body.classList.toggle('mapOpen',on);paint()
+ }
+ $('bigMap').onclick=expand
+ const escape=e=>{if(e.key==='Escape'&&main.classList.contains('atlasExpanded'))expand()}
+ document.addEventListener('keydown',escape)
+ box.onkeydown=e=>{
+  const vec={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
+  if(vec){cx-=vec[0]*64/w;cy-=vec[1]*64/h;paint()}
+  else if(['+','=','-'].includes(e.key))change(zoom*(e.key==='-'?1/1.5:1.5))
+  else return
+  e.preventDefault()
+ }
+ const loc=e=>{const r=box.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+ function gesture(){
+  const [p,q]=[...touch.values()]
+  return q?[(p[0]+q[0])/2,(p[1]+q[1])/2,Math.max(1,Math.hypot(p[0]-q[0],p[1]-q[1]))]:[...p,1]
+ }
+ box.onpointerdown=e=>{
+  if(e.button!==0)return
+  box.setPointerCapture(e.pointerId);touch.set(e.pointerId,loc(e))
+  dirty=touch.size>1;drag=gesture()
+ }
+ box.onpointermove=e=>{
+  if(!touch.has(e.pointerId))return
+  touch.set(e.pointerId,loc(e));const g=gesture(),dx=g[0]-drag[0],dy=g[1]-drag[1]
+  if(!dirty&&Math.hypot(dx,dy)<4)return
+  dirty=true;change(zoom*g[2]/drag[2],drag[0],drag[1],dx,dy);drag=g
+ }
+ box.onpointerup=box.onpointercancel=box.onlostpointercapture=e=>{
+  if(!touch.delete(e.pointerId))return
+  if(touch.size){dirty=true;drag=gesture();return}
+  if(dirty||e.type!=='pointerup')return
+  const [u,v]=loc(e)
+  let near,dist=20
+  coords.forEach(([tx,ty],i)=>{const d=Math.hypot(tx*w+x-u,ty*h+y-v);if(d<dist){dist=d;near=items[i]}})
+  if(near)locate(near)
+  else change(zoom*1.8,u,v)
+ }
+ box.onwheel=e=>{e.preventDefault();change(zoom*Math.exp(-e.deltaY*.002),...loc(e))}
+ const observer=new ResizeObserver(paint);observer.observe(box)
+ atlasCleanup=()=>{observer.disconnect();document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);main.classList.remove('atlasExpanded');document.body.classList.remove('mapOpen')}
+ loadChart(key(id)?id:'nations')
+}
+
+function worldView(view='atlas'){
+ const head=title('World',view==='atlas'?'System map · '+world.atlas.date:'Nox’s record')+chooser('world',[['atlas','Map'],['people','People'],['places','Places'],['ongoing','Ongoing']],view)
+ if(view==='atlas')return head+atlasView()
  if(view==='ongoing')return head+empty('ScrollText','No active commitments','No contracts, promises or System quests have been recorded.')
  const people=view==='people'
  const entries=world.encounters[view].map(encounter)
@@ -81,7 +229,7 @@ function journal(){
  return title('Journal','Campaign record')+H('Before the first session')+
  row(v.id,v.name,'Divine vision · '+v.source,'',P(v.intro)+
  v.scenes.map(([topic,body])=>'<h3>'+esc(topic)+'</h3>'+P(body)).join('')+
- link('world/places','Places visited','MapPin'),'BookOpen')+
+ link('world/atlas','System map','Globe')+link('world/places','Places visited','MapPin'),'BookOpen')+
  '<button type="button" id="awakening" class="awakening" aria-haspopup="dialog">'+ico('Sparkles')+'<span><small>System notice</small>You are an adventurer.</span>'+ico('Maximize2')+'</button>'+
  hint('Character creation · No sessions recorded.')
 }
@@ -98,6 +246,8 @@ function render(tab,view){
 }
 function buildIndex(){
  const push=(name,context,path,detail='')=>searchIndex.push([name,context,path,detail])
+ for(const m of world.atlas.maps)push(m.title,'System map · Chart','world/atlas/'+m.key)
+ for(const p of world.atlas.stops)push(p.name,'System map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade)
  for(const [kind,items] of Object.entries(world.encounters))for(const x of items)push(x.name,'Nox · '+x.firstSeen,'world/'+kind+'/'+x.id,x.desc)
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
  push(pc.background.name,'Background · '+pc.background.feature,'character/training/background')
@@ -132,15 +282,17 @@ function jump(back=false){
  if(!pc)return
  if(modal.open)modal.close()
  remember()
+ if(atlasCleanup){atlasCleanup();atlasCleanup=null}
  here=route()
  let [tab,view,id]=here.split('/')
- if(tab==='world'&&!['people','places','ongoing'].includes(view))view=view==='atlas'?'places':'people'
+ if(tab==='world'&&!['atlas','people','places','ongoing'].includes(view))view='atlas'
  if(tab==='main')tab='character'
  let current=tab==='reference'?'abilities':tab
  if(!Object.hasOwn(tabs,current))current='character'
  document.title=label(current)+' · Nox · Edras'
  $('tabs').innerHTML=Object.entries(tabs).map(([key,s])=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+ico(s)+label(key)+'</a>').join('')
  main.innerHTML=tab==='character'?character():'<section class="narrow">'+render(tab,view)+'</section>'
+ if(tab==='world'&&view==='atlas')mountAtlas(id)
  const prev=saved[here]
  prev?.open?.forEach(k=>{if($(k)?.tagName==='DETAILS')$(k).open=true})
  if($('filter')){

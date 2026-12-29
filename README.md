@@ -1,6 +1,6 @@
 # Edras
 
-[Open the Edras Companion](https://noxanimusvicta.github.io/Edras/#character) · [Spells](https://noxanimusvicta.github.io/Edras/#abilities/spells) · [Places visited](https://noxanimusvicta.github.io/Edras/#world/places)
+[Open the Edras Companion](https://noxanimusvicta.github.io/Edras/#character) · [Spells](https://noxanimusvicta.github.io/Edras/#abilities/spells) · [System map](https://noxanimusvicta.github.io/Edras/#world/atlas) · [Places visited](https://noxanimusvicta.github.io/Edras/#world/places)
 
 Edras is a tabletop fantasy setting built around the 2014 fifth edition rules. Its twelve nations share a world of inhabited Dungeons, competing adventuring guilds and gods who still walk among mortals.
 
@@ -32,11 +32,13 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Native adaptations](https://noxanimusvicta.github.io/Edras/#reference/features/book-4) use the strongest eligible version of the ability in the source’s lineage. Full strength unlocks when Gluttony level reaches the source’s CR, or at Gluttony 20 for any higher CR. An ancient red dragon’s Fire Breath develops at levels 4, 10, 17 and 20. [A Place at the Table](https://noxanimusvicta.github.io/Edras/#reference/spells/original-4) can take a memory from an Incapacitated target. The [Court budget](https://noxanimusvicta.github.io/Edras/#reference/spells/original-12) covers adventurers and other entities together. Each servant keeps its full abilities.
 
-## Companion 1.0.14
+## Companion 1.0.15
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon.
 
-World lists people Nox has met and places he has visited. Both start empty. His introductory vision remains in the Journal. Hearing about a place does not count as visiting it.
+World opens the System map. Its 17 charts include world, trade and regional views. Search 249 named stops or tap a marker, then pinch or use the zoom controls. The survey reflects observations by adventurers in Edras. The app uses bundled maps and does not collect sensor or location data from your device.
+
+People and Places list only people Nox has met and places he has visited. Both start empty. His introductory vision remains in the Journal. Hearing about a place does not count as visiting it.
 
 The public site is a read-only edition. GitHub Pages serves the docs directory on main. Character state lives in character.json, the Gluttony rules in class-reference.json and the people and places encountered in play in world.json. The release manifest lists the current files and their checksums.
 

@@ -13,11 +13,28 @@ const ASSETS = [
   "LUCIDE-LICENSE.txt",
   "manifest.webmanifest",
   "styles.css",
-  "world.json"
+  "world.json",
+  "maps/edras.webp",
+  "maps/nations.webp",
+  "maps/passages.webp",
+  "maps/region-01.webp",
+  "maps/region-02.webp",
+  "maps/region-03.webp",
+  "maps/region-04.webp",
+  "maps/region-05.webp",
+  "maps/region-06.webp",
+  "maps/region-07.webp",
+  "maps/region-08.webp",
+  "maps/region-09.webp",
+  "maps/region-10.webp",
+  "maps/region-11.webp",
+  "maps/region-12.webp",
+  "maps/relief.webp",
+  "maps/rosamund.webp"
 ]
 const BASE = new URL('./', self.location.href)
 const PREFIX = 'edras-companion-' + BASE.pathname + '-'
-const VERSION = PREFIX + '1.0.14'
+const VERSION = PREFIX + '1.0.15'
 const INDEX = new URL('index.html', BASE).href
 const urls = new Set(ASSETS.map(file => new URL(file, BASE).href))
 self.addEventListener('install', event => {
