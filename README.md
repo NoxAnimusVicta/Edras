@@ -1,5 +1,7 @@
 # Edras
 
+[Open the Edras Companion](https://noxanimusvicta.github.io/Edras/#character) · [Spells](https://noxanimusvicta.github.io/Edras/#abilities/spells) · [Atlas](https://noxanimusvicta.github.io/Edras/#world/places)
+
 Edras is a tabletop fantasy setting built around the 2014 fifth edition rules. Its twelve nations share a world of inhabited Dungeons, competing adventuring guilds and gods who still walk among mortals.
 
 ## Nox
@@ -17,3 +19,13 @@ Nox begins with 10 hit points and unarmoured AC 10, wearing a shirt and tracksui
 A class rank measures potential. An adventurer’s badge records recognised deeds. An SSS class grants no automatic claim to a badge.
 
 Combat and System quests award numerical experience. The Second Meal grants a further quarter of Nox’s personal combat XP for a defeated entity after consuming more than half its body, rounded down once per entity. Quest XP is excluded.
+
+## Companion 1.0.0
+
+The sheet covers character creation, before the first session. The crown and teeth are the emblem of Gluttony. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
+
+To install on iPhone, open the companion in Safari, choose Share, then Add to Home Screen. Enable Open as Web App if offered. Open the installed app online once to download the files for offline use. Refresh app checks for a newer release. Export sheet downloads the current player record.
+
+The public site is a read-only edition. GitHub Pages serves the docs directory on main. Character state lives in character.json, the Gluttony rules in class-reference.json and the public directory in world.json. The release manifest lists the current files and their checksums.
+
+To preview locally, serve docs through a static web server. There are no runtime dependencies. The 2014 Player’s Handbook is the base rules reference. Edras uses its own class rules and components. Spell summaries are written for the campaign. Lucide icons are distributed under the [included licence](docs/LUCIDE-LICENSE.txt).

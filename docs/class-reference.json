@@ -1,0 +1,820 @@
+{
+  "version": "1.0.0",
+  "throughEvent": "Character creation",
+  "progress": [
+    [
+      "1",
+      "+2",
+      "The Many Mouths, Feeding Reflex, The Second Meal, Spellcasting",
+      "4",
+      "1",
+      "15 ft",
+      "1d12",
+      "3",
+      "4"
+    ],
+    [
+      "2",
+      "+2",
+      "Digestion, Assimilation",
+      "4",
+      "1",
+      "15 ft",
+      "1d12",
+      "3",
+      "5"
+    ],
+    [
+      "3",
+      "+2",
+      "Appetite",
+      "4",
+      "1",
+      "15 ft",
+      "1d12",
+      "3",
+      "6"
+    ],
+    [
+      "4",
+      "+2",
+      "Ability Score Improvement",
+      "4",
+      "1",
+      "15 ft",
+      "1d12",
+      "4",
+      "7"
+    ],
+    [
+      "5",
+      "+3",
+      "Draw In",
+      "4",
+      "2",
+      "20 ft",
+      "2d8",
+      "4",
+      "9"
+    ],
+    [
+      "6",
+      "+3",
+      "Appetite feature",
+      "4",
+      "2",
+      "20 ft",
+      "2d8",
+      "4",
+      "10"
+    ],
+    [
+      "7",
+      "+3",
+      "Arcane Metabolism",
+      "4",
+      "2",
+      "20 ft",
+      "2d8",
+      "4",
+      "11"
+    ],
+    [
+      "8",
+      "+3",
+      "Ability Score Improvement",
+      "4",
+      "2",
+      "20 ft",
+      "2d8",
+      "4",
+      "12"
+    ],
+    [
+      "9",
+      "+4",
+      "A Mouth for Every Threat",
+      "6",
+      "3",
+      "25 ft",
+      "2d10",
+      "4",
+      "14"
+    ],
+    [
+      "10",
+      "+4",
+      "Appetite feature",
+      "6",
+      "3",
+      "25 ft",
+      "2d10",
+      "5",
+      "15"
+    ],
+    [
+      "11",
+      "+4",
+      "Divided Mind",
+      "6",
+      "3",
+      "25 ft",
+      "2d10",
+      "5",
+      "16"
+    ],
+    [
+      "12",
+      "+4",
+      "Ability Score Improvement",
+      "6",
+      "3",
+      "25 ft",
+      "2d10",
+      "5",
+      "16"
+    ],
+    [
+      "13",
+      "+5",
+      "The Deep Appetite",
+      "6",
+      "4",
+      "30 ft",
+      "3d8",
+      "5",
+      "17"
+    ],
+    [
+      "14",
+      "+5",
+      "Appetite feature",
+      "6",
+      "4",
+      "30 ft",
+      "3d8",
+      "5",
+      "18"
+    ],
+    [
+      "15",
+      "+5",
+      "An Acquired Taste",
+      "6",
+      "4",
+      "30 ft",
+      "3d8",
+      "5",
+      "19"
+    ],
+    [
+      "16",
+      "+5",
+      "Ability Score Improvement",
+      "6",
+      "4",
+      "30 ft",
+      "3d8",
+      "5",
+      "21"
+    ],
+    [
+      "17",
+      "+6",
+      "The Open Abyss, Assimilate Calamity",
+      "8",
+      "5",
+      "40 ft",
+      "3d10",
+      "5",
+      "22"
+    ],
+    [
+      "18",
+      "+6",
+      "Never Sated",
+      "8",
+      "5",
+      "40 ft",
+      "3d10",
+      "5",
+      "23"
+    ],
+    [
+      "19",
+      "+6",
+      "Ability Score Improvement",
+      "8",
+      "5",
+      "40 ft",
+      "3d10",
+      "5",
+      "24"
+    ],
+    [
+      "20",
+      "+6",
+      "The First Hunger",
+      "8",
+      "5",
+      "40 ft",
+      "3d10",
+      "5",
+      "25"
+    ]
+  ],
+  "slots": [
+    [
+      "1",
+      "2",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "2",
+      "3",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "3",
+      "4",
+      "2",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "4",
+      "4",
+      "3",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "5",
+      "4",
+      "3",
+      "2",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "6",
+      "4",
+      "3",
+      "3",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "7",
+      "4",
+      "3",
+      "3",
+      "1",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "8",
+      "4",
+      "3",
+      "3",
+      "2",
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "9",
+      "4",
+      "3",
+      "3",
+      "3",
+      "1",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "10",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "11",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "12",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "—",
+      "—",
+      "—"
+    ],
+    [
+      "13",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "1",
+      "—",
+      "—"
+    ],
+    [
+      "14",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "1",
+      "—",
+      "—"
+    ],
+    [
+      "15",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "1",
+      "1",
+      "—"
+    ],
+    [
+      "16",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "1",
+      "1",
+      "—"
+    ],
+    [
+      "17",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "18",
+      "4",
+      "3",
+      "3",
+      "3",
+      "3",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "19",
+      "4",
+      "3",
+      "3",
+      "3",
+      "3",
+      "2",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "20",
+      "4",
+      "3",
+      "3",
+      "3",
+      "3",
+      "2",
+      "2",
+      "1",
+      "1"
+    ]
+  ],
+  "features": [
+    {
+      "name": "Level 1 · The Many Mouths",
+      "html": "<p>You have four retractable tendrils. They are physical parts of your body. You can extend or retract any of them on your turn without an action, including through your clothing or armour. They need an unobstructed path to whatever they touch. Retracting one releases its grip. They share your space, senses and Hit Points. You can speak, breathe and cast while they feed.</p>\n<p><strong>Bite.</strong> Each tendril is a simple melee weapon with the reach and damage dice in the table. Use Strength or Intelligence for its attack and damage rolls. On a hit it deals Piercing damage, or Bludgeoning damage if you strike with the closed jaw. You can use it with the Attack action and for Opportunity Attacks.</p>\n<p><strong>Grasp.</strong> In place of a Bite you make with the Attack action or a Reflex, try to grapple one entity within reach, up to one size larger than you. It chooses a Strength or Dexterity save against your spell save DC. On a failure it is Grappled by that tendril, with the same escape DC. You can hold the same entity with several tendrils. Each requires its own Grasp, but the target can use its action to make a Strength (Athletics) or Dexterity (Acrobatics) check against your spell save DC. A success frees it from all your grips. The grapple ends if the entity moves beyond reach or you become Incapacitated. A tendril holding anything is occupied until it releases its hold. You can release it at any time.</p>\n<p><strong>Feed.</strong> A biting tendril can swallow a mouthful of whatever it damages. As an action, or in place of a Bite by reflex, a mouth can consume up to 1 pound of exposed nonmagical material it can touch, including stone, metal or remains. Use a free tendril for a Reflex. The material must be loose and unattended, held by you or freely offered. A willing entity can give you a sample without suffering a Bite. Break attached pieces free first. Swallowing a mouthful from a living target never removes a functioning body part. The portion eaten is destroyed. Feed cannot digest magic items. You need permission to eat gear worn or carried by another entity. Use <em>Second Stomach</em> to store an item intact. From Gluttony 3, <em>The Living Foundry</em> lets you craft with the materials inside. From Gluttony 5, <em>A Hunger of Its Own</em> lets you feed magic to a finished object. You can digest inedible matter, though poisons and other hazards still affect you.</p>\n<p><strong>Handling.</strong> A tendril can hold an object, support your weight, pull a lever or perform a simple object interaction in place of a hand. Use your ordinary carrying limits for the combined load. A tendril cannot wield equipment, supply Somatic components or do fine work. A mouth on your torso can eat what you hold or touch. Only the tendrils extend your reach.</p>\n"
+    },
+    {
+      "name": "Level 1 · Feeding Reflex",
+      "html": "<p>While you aren’t Incapacitated, your tendrils can act independently on your turn without using an action. Use up to the number of Reflexes shown in the table, at any points on the turn. Each requires a different free tendril, which can Bite, Grasp, Feed or pick up one loose object within reach. Choose each target yourself. A tendril you used for an ordinary attack can also act by reflex if it is free.</p>\n<p>You can cast a spell and let a tendril strike. You can also take the Attack action and bite twice at level 1, once with the action and once by reflex.</p>\n"
+    },
+    {
+      "name": "Level 1 · The Second Meal",
+      "html": "<p>Consume <strong>more than half of one defeated entity’s body</strong> to gain <strong>25% of your personal combat XP for that entity</strong>, rounded down. Use its whole body at the start of the fight, excluding equipment. If the division is close, judge by mass. A vanished or entirely incorporeal enemy leaves no meal. Exactly half is insufficient.</p>\n<p>A feeding during combat gives its usual benefits. A few mouthfuls, an organ or a severed head alone earn no bonus unless they account for the majority. Count what you actually swallowed, including pieces taken during the fight. Regrowth, extra heads and dividing a body into portions never increase the original award.</p>\n<p><strong>Finishing a kill.</strong> When a Bite kills an entity on your turn, you can immediately spend one remaining Reflex with an eligible tendril to consume the majority of its body within reach. An entity that dies inside <em>Swallow Whole</em> can be consumed there without spending a Reflex. You can leave the body intact in either case. Reducing a living entity to 0 HP without killing it does not permit either finish.</p>\n<p><strong>After combat.</strong> With a free tendril, you can devour the majority of an accessible corpse within reach in 1 minute for a Large or smaller entity, 10 minutes for a Huge one or 1 hour for a Gargantuan one. You can pause and resume. These rates replace the ordinary Feed limit. Choose which accessible parts you leave for salvage. Clothing and equipment fall clear. Consumed remains are destroyed.</p>\n<p><strong>Credit.</strong> You must have earned combat XP for defeating that entity as a Gluttony adventurer. Apply the bonus once, when both conditions are met. Another person’s kill can qualify if you shared the combat award. Bought kills, summoned fodder and repeated feeding on the same victim grant no bonus XP. Quest rewards never enter the calculation. At total level 20 you can still finish the meal and learn its adaptations.</p>\n<p>A party of four defeats a basilisk worth 700 XP. Each earns 175 XP. Eating an eye can give you a useful adaptation. Eating most of the basilisk gives you another 43 XP, bringing your share to 218.</p>\n"
+    },
+    {
+      "name": "Level 1 · Spellcasting",
+      "html": "<p>Choose the indicated cantrips and prepared spells from the Gluttony spellbook. You also know <em>Swallow Flame</em> and always have the fixed spells prepared from the levels shown there. Your Appetite adds further spells. All grants are Gluttony spells and cost no preparation choices. Replace a duplicated choice immediately.</p>\n<p><strong>Intelligence</strong> governs your spells. Your spell attack modifier is your proficiency bonus plus your Intelligence modifier. Your save DC is 8 plus that total.</p>\n<p>Choose new spells as the table increases. You can exchange one chosen cantrip each time you gain a Gluttony level. After a Long Rest regain your slots and choose your prepared spells again, using only spell levels available to your Gluttony level. You can cast a prepared Ritual as a Ritual.</p>\n"
+    },
+    {
+      "name": "Level 2 · Digestion",
+      "html": "<p>You <strong>feed</strong> when you swallow part of an enemy with a damaging Bite in combat, finish a Second Meal, or use a spell or feature that says you feed. Once per turn when you feed, you can gain Temporary Hit Points equal to your Gluttony level + your Intelligence modifier (minimum 1). You can feed without replacing existing Temporary Hit Points.</p>\n<p><strong>Changing shape.</strong> You can open or close extra mouths anywhere on your body at will. You can eat, speak or breathe through one, even if your face is covered, provided the new mouth has access to food or air. A mouth can form through your own clothing or armour. It grants no additional attack, reach, action or spell component. An effect that prevents speech still applies.</p>\n<p><strong>Learning a form.</strong> When you feed, you can immediately manifest one adaptation supported by what you consumed. An intact organ or a suitable material eaten with Feed can also supply a form outside combat. This alone grants no extra XP or Temporary Hit Points. The form counts against your active capacity. Without a permanent record it lasts until replaced, dismissed or the end of your next Long Rest.</p>\n<p><strong>New adaptations.</strong> Identify a function of the source and what you consumed that made it possible. Decide with the GM how your body can perform it. Record the required anatomy or property, earliest Gluttony level, effect, conditions and any cost. Preserve the capabilities that distinguish this specimen. If the full power requires more experience, record when it becomes available and what you can do in the meantime. See Building an adaptation.</p>\n<p><strong>Holding a portion.</strong> When you consume something through Feed or an effect that says you feed, you may set aside one quality of the meal for <em>A Hunger of Its Own</em> instead of taking a temporary adaptation from it. You can also do this when a Gluttony spell explicitly consumes something, such as sound or distance. Keep one such portion until you use it, replace it or finish a Long Rest. This choice alone grants no feeding benefits.</p>\n<p>If a spell or feature already holds the source, use its own capacity, expiry and costs instead. A single portion can supply only one transfer. Using it leaves your knowledge of the source intact. A permanent record, an already spent source and something merely stored in <em>Second Stomach</em> supply no fresh portion.</p>\n<p><strong>Permanent record.</strong> Once a real entity is dead and you have consumed more than half its body by mass, record the individual, its natural form, size, CR if any, and which organs you ate. You can use the same consumption times for a corpse found outside combat. A record requires neither a combat award nor a part in the death. The same rule applies to a murdered stranger, a fallen companion and a hunted animal. Consent has no effect on what you can assimilate. Summons, duplicates, temporary transformations and regrown portions cannot supply new records. The record is part of your class. A duplicate of you cannot inherit it.</p>\n<p>The record preserves the functions of what you ate, including a property distributed throughout the body. Use Assimilation for an adventurer’s class powers. You can develop an adaptation from it later, even for a property you had yet to discover at the time of the meal. You retain this record permanently. An adaptation with a higher level requirement becomes available when you reach that Gluttony level. You can begin recording bodies at level 1 and manifest adaptations at level 2. You can also record a missing organ from that same body if you consume it later.</p>\n<p><strong>Active forms.</strong> You can sustain one adaptation at a time, two at level 7 and three at level 13. Assimilate Calamity can raise this to four. When you finish a Long Rest, you can fill your capacity from your record. As a Bonus Action you can grow, replace or retract one recorded adaptation, or dismiss any temporary one. You can place organs on your torso, head or limbs. An eye on a tendril can look around a corner within reach. It changes where you can see from, while range, cover and the clear path for a spell still start at your normal casting point.</p>\n<p><strong>Capacity.</strong> One function occupies one adaptation, including all the parts necessary to perform it. Independent functions take separate spaces. Several parts can contribute to a single action. Use the best value for overlapping benefits. Changing anatomy never restores spent uses. Physical changes persist in antimagic.</p>\n<p><strong>Using a form.</strong> A physical adaptation describes what your body can do. It uses the normal action for the task. A new natural weapon can replace an attack in your Attack action. It uses your proficiency bonus and Strength or Intelligence for attack and damage rolls. It can replace a Reflex Bite only if it is itself a Bite made by an eligible tendril.</p>\n<p>A supernatural technique granted by an adaptation is a Gluttony spell. The adaptation includes the spell, which is always prepared while the necessary anatomy is active. Use Intelligence, your slots and the agreed spell entry in place of a monster’s Recharge roll. Use your spell save DC for any adaptation that calls for a save.</p>\n<p><strong>Reading an appetite.</strong> After observing someone eat, bargain, gamble or compete for at least a minute, you have Advantage on your next Wisdom (Insight) check within the hour to judge what they want from the exchange.</p>\n<p><strong>Spells from your record.</strong> At Gluttony level 5 you always have <em>The Ravenous Court</em> prepared. At level 7 you also always have <em>Assume the Quarry</em> prepared. You need at least one suitable record to use either spell.</p>\n"
+    },
+    {
+      "name": "Level 2 · Assimilation",
+      "html": "<p>When you record an adventurer, add the class and subclass features they possessed at death, their known cantrips and their known or prepared spells to their permanent record. This includes bodies recorded at level 1. Your own sheet lists the powers you can manifest. It gives you no access to the other person’s System or discarded classes. You can learn from a companion who died of old age as readily as from someone you killed yourself.</p>\n<p><strong>Manifesting a power.</strong> Each feature or spell takes one active adaptation. You change powers just as you change organs. You can combine powers from different entities and use them in your own body. You need neither the adventurer’s memories nor their appearance.</p>\n<p><strong>Spells.</strong> A manifested spell counts as a Gluttony spell you always have prepared, or a cantrip you know. Use Intelligence and your own spell slots. Your Gluttony level must grant slots of the spell’s level. System abilities follow the same rules as spells. Unprepared spellbook entries and powers supplied by equipment stay out of the record.</p>\n<p><strong>Features.</strong> Use the lower of your Gluttony level and the adventurer’s level in the relevant class. The feature must be available at that level. Use your own statistics and proficiency bonus, and the feature’s usual dice for that class level. Keep its action, trigger, costs and equipment requirements. If it requires another feature, you must have that too. Each additional attack granted by Extra Attack and its improvements takes one adaptation. Use the best single Extra Attack progression available to you. It applies only to the Attack action.</p>\n<p><strong>Uses.</strong> Track uses spent by name across all sources, including your own classes. Subtract them from the current feature’s allowance until its normal recovery time, even if you change powers. If a feature costs a resource such as ki points, you must also have a feature supplying it. Use the highest applicable pool of each kind and track spending the same way.</p>\n<p>When you stop manifesting a feature, its ongoing benefits end. Spells already cast follow their normal duration. You cannot acquire levels, ranks, ability score improvements, feats, spell slot progressions, extra adaptation capacity, another entity’s records, possessions, personal bonds, divine offices or legendary actions through Assimilation.</p>\n<p>For an unfamiliar class, use the feature as written on the adventurer’s sheet. Identify what it actually spends and any training or other features it depends on. If it needs a choice such as a fighting style, keep the one the adventurer made. The following are examples.</p>\n<table>\n<thead>\n<tr>\n<th>Adventurer consumed</th>\n<th>Powers available</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Fighter 9</td>\n<td>From Gluttony 2, Action Surge can give you another Attack action. Its additional action can also cast a spell under the 2014 rules. It grants no further Reflexes. From Gluttony 5, you can also manifest Extra Attack. Together they take two adaptations.</td>\n</tr>\n<tr>\n<td>Rogue 7</td>\n<td>Cunning Action lets you Dash, Disengage or Hide as a Bonus Action. Sneak Attack still requires a suitable weapon. Your tendrils lack Finesse.</td>\n</tr>\n<tr>\n<td>Wizard 11</td>\n<td>If the Wizard had <em>Contingency</em> prepared, you can manifest it from Gluttony 11, even if you consumed them years earlier.</td>\n</tr>\n<tr>\n<td>Monk 5</td>\n<td>From Gluttony 3, Deflect Missiles lets you use your Reaction when a ranged weapon attack hits you. Reduce the damage by 1d10 + your Dexterity modifier + the lower of 5 and your Gluttony level. If you reduce it to 0 and have a free hand, you can catch a missile small enough to hold. Spend 1 ki point to attack with it as part of the same Reaction (range 20/60 feet). Manifest Ki alongside Deflect Missiles if you lack a ki pool.</td>\n</tr>\n</tbody>\n</table>\n<p>All three Appetites gain these powers. Only a Lotus-Eater with A Life Remembered can retain the person’s memories. Returning the individual to life leaves both their powers and your record intact.</p>\n"
+    },
+    {
+      "name": "Level 3 · Appetite",
+      "html": "<p>Choose <strong>the Crown of Teeth</strong>, <strong>the Black Sun</strong> or <strong>the Lotus-Eater</strong>. Your Appetite grants features at levels 3, 6, 10 and 14 and the spells listed in the spellbook.</p>\n"
+    },
+    {
+      "name": "Levels 4, 8, 12 and 16 · Ability Score Improvement",
+      "html": "<p>Increase one ability score by 2 or two different scores by 1 each, to a maximum of 20. You can take a feat for which you qualify instead.</p>\n"
+    },
+    {
+      "name": "Level 5 · Draw In",
+      "html": "<p>Once on your turn when you hit an entity with a Bite, pull it up to 10 feet straight towards you if it is a size you can grapple. If it is larger, you may instead pull yourself up to 10 feet straight towards it. Stop at the first obstruction.</p>\n<p>With two tendrils free to grip the terrain you gain a Climb Speed equal to your Speed and can hang from a ceiling that will support you.</p>\n"
+    },
+    {
+      "name": "Level 7 · Arcane Metabolism",
+      "html": "<p>Your ordinary capacity rises to two. When you finish a Short Rest, you may end one active adaptation to recover spent spell slots with a combined level no higher than half your Gluttony level rounded up. The record remains intact. No recovered slot can exceed level 5. Once you recover slots in this way you must finish a Long Rest before doing so again.</p>\n"
+    },
+    {
+      "name": "Level 9 · A Mouth for Every Threat",
+      "html": "<p>You grow two more tendrils, for six in all. Your tendrils can grapple entities up to Huge regardless of your size. Your jaws can consume up to a cubic foot of eligible matter with each Feed. You may choose a smaller portion.</p>\n<p>Starting on your first turn in combat, you can take one additional Reaction between the starts of your turns, solely to cast <em>Drink the Blow</em>, <em>Counterspell</em> or <em>Eat the Spell</em>. You can take only one Reaction per turn.</p>\n"
+    },
+    {
+      "name": "Level 11 · Divided Mind",
+      "html": "<p>When you begin concentrating on a Gluttony spell cast using a slot of level 3 or lower, you can dedicate one free tendril to maintaining it. It stays extended and occupied. You can maintain one other Concentration effect yourself. The two must have different names. Only one tendril can concentrate at a time. Assign the tendril as you cast, before losing any existing Concentration.</p>\n<p>Make separate Concentration saves for the two effects. Losing one leaves the other intact. Incapacitation ends both. Retracting the dedicated tendril ends its spell. A new effect assigned to either replaces the one already there. You cannot move a spell between the two once cast.</p>\n"
+    },
+    {
+      "name": "Level 13 · The Deep Appetite",
+      "html": "<p>Your ordinary capacity rises to three. Your tendrils can grapple Gargantuan entities. You can Bite an entity you are gripping with the very tendril that holds it, including by reflex, without letting go. It remains occupied for every other purpose.</p>\n"
+    },
+    {
+      "name": "Level 15 · An Acquired Taste",
+      "html": "<p>When you finish a Long Rest, you may retain one temporary adaptation within your usual capacity. When you feed, you can now take two different adaptations supported by the meal. Setting aside a portion replaces one of these choices. Your functional wings now give you a Fly Speed of at least twice your Speed. Once during each of your turns you can change your entire set of active adaptations to any eligible combination in your record without an action.</p>\n"
+    },
+    {
+      "name": "Level 17 · The Open Abyss",
+      "html": "<p>You grow a final pair of tendrils, for eight in all. Divided Mind now accepts slots up to level 5. You always have <em>The World’s End</em> prepared.</p>\n"
+    },
+    {
+      "name": "Level 17 · Assimilate Calamity",
+      "html": "<p>When you fully digest a calamity with <em>The World’s End</em>, you permanently gain the power to produce and direct the phenomenon you consumed. Its nature and magnitude determine what you can do. These gifts occupy no active adaptations.</p>\n<p>Before you commit, agree with the GM on the source, its scale, how you can control it, the time required for digestion and the terms of use. See Designing a calamity. Record inherent changes as class features and supernatural techniques as always-prepared Gluttony spells.</p>\n<p>The first calamity you digest <strong>for yourself</strong> also increases your maximum HP by 20 and grants a fourth active adaptation. You gain these two benefits only once.</p>\n<p>You can instead give the power to an item through <em>A Hunger of Its Own</em>. An item claims the whole reward. Your first personal benefit remains available from a different calamity. Releasing a calamity, consuming a recurrence of the same source, manufacturing a disaster for the reward or swallowing a battle discharge grants no permanent gift.</p>\n"
+    },
+    {
+      "name": "Level 18 · Never Sated",
+      "html": "<p>The first time you feed on each of your turns, if you have half your maximum hit points or fewer, regain Hit Points equal to your Intelligence modifier plus half your Gluttony level in addition to the usual benefits. You must have at least 1 Hit Point. You can retain all active adaptations through a Long Rest. You may change individual adaptations, including manifested powers, at will on your turn without an action, including between attacks and during movement. The capacity limit applies at every instant. Having used a power, you cannot restore its uses, repeat a once-per-turn benefit or shed its costs by changing adaptations. An adaptation that supplies protection must be active when the threat occurs.</p>\n<p>For example, keep a basilisk’s eye, wings and scales as you fly over a wall. Land and replace the wings with a burrower’s claws. Cast <em>Petrifying Gaze</em> and bite with your tendrils. Replacing the eye before petrification resolves will end the spell.</p>\n"
+    },
+    {
+      "name": "Level 19 · Ability Score Improvement",
+      "html": "<p>Increase one ability score by 2 or two by 1, to a maximum of 20, or take a feat for which you qualify.</p>\n"
+    },
+    {
+      "name": "Level 20 · The First Hunger",
+      "html": "<p><strong>Once on your turn</strong>, immediately after you feed, you may expend one unused Reflex to cast a prepared Gluttony spell of levels 1–5 with a casting time of one action at its lowest level, without spending a slot or an action. You must still have a tendril eligible to take that Reflex. Your Intelligence modifier sets the total uses per Long Rest (minimum one). Further feedings on the same turn do not let you cast again.</p>\n<p>You now digest 30 days’ worth of a calamity in seven days. Apply this rate to any time remaining when you reach this level. While carrying one, you regain one spent use of The First Hunger whenever you finish a Short Rest.</p>\n"
+    }
+  ],
+  "paths": [
+    {
+      "name": "The Crown of Teeth",
+      "features": [
+        {
+          "name": "Level 3 · Red Coronation",
+          "html": "<p>Once on your turn when a Bite hits an entity, the jaws inside the first set close for an extra <strong>1d8 Piercing damage</strong>. This increases to 2d8 at level 6, 3d8 at level 10 and 4d8 at level 14.</p>\n<p>Once on your turn when you hit with a Bite as part of the Attack action, you can attempt a Grasp with a different free tendril immediately after the hit. This costs no Reflex.</p>\n"
+        },
+        {
+          "name": "Level 6 · Rend",
+          "html": "<p>When you hit an entity you have Grappled with a Bite, you can knock it Prone. Once on your turn, you can move an entity you have Grappled up to 15 feet to an unoccupied space within reach, along an unobstructed path and without moving yourself. Keep it within reach throughout. This costs no action.</p>\n"
+        },
+        {
+          "name": "Level 10 · The Struggle",
+          "html": "<p>You have Advantage on Bite attack rolls against entities you have Grappled. When an entity fails an attempt to escape your grapple, you can use your Reaction to Bite it with the holding tendril. You retain the grip.</p>\n"
+        },
+        {
+          "name": "Level 14 · Down the Gullet",
+          "html": "<p>You may cast <em>Swallow Whole</em> once without a slot per Long Rest. Whenever you cast it on a target held by at least two of your tendrils that has half its maximum hit points or fewer, the target has Disadvantage on the initial save.</p>\n<p>While you have an entity inside you, the mouths along your ribs deal an additional 2d8 Acid damage to it each time it takes the spell’s recurring damage. Each such instance counts as feeding.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "The Black Sun",
+      "features": [
+        {
+          "name": "Level 3 · A Taste for Sorcery",
+          "html": "<p>You recognise a spell as it is being cast if you can perceive its casting within 60 feet. You learn its name and level before deciding whether to react. You have Expertise in Arcana, gaining proficiency first if needed.</p>\n<p>When <em>Drink the Blow</em> prevents damage from an enemy spell, or your spell ends or interrupts an enemy spell of level 1 or higher, you can retain its heat. Keep one charge until you use it or finish a Long Rest. The next time you hit with a Bite or damage an entity with a Gluttony spell, you can discharge it into one damaged target for <strong>2d8 Force damage</strong>. This separate damage increases to 4d8 at level 6, 6d8 at level 10 and 8d8 at level 14. A single casting can yield only one charge. You can transfer that charge to an item with <em>A Hunger of Its Own</em>. A spell kept intact through <em>Eat the Spell</em> supplies no charge.</p>\n"
+        },
+        {
+          "name": "Level 6 · Eclipse",
+          "html": "<p>When you cast <em>Eat the Spell</em>, you can end one additional eligible spell on the same target. Resolve each separately. Add your proficiency bonus to the ability checks you make for <em>Eat the Spell</em> and <em>Dispel Magic</em>.</p>\n<p>When you fail the spellcasting ability check for your <em>Counterspell</em>, you can reroll that check and must use the new result. You can reroll this way a number of times equal to your Intelligence modifier (minimum once) per Long Rest.</p>\n"
+        },
+        {
+          "name": "Level 10 · The Hungry Corona",
+          "html": "<p>When you deal damage with a Gluttony spell, add your Intelligence modifier to one damage roll against one entity. You can do this once per casting. When you feed through a spell, you can take Resistance to Force damage as an adaptation.</p>\n<p>Once per turn when your Bite damages a concentrating entity, you can impose Disadvantage on the Concentration save caused by that hit.</p>\n"
+        },
+        {
+          "name": "Level 14 · Totality",
+          "html": "<p>When you use a Reaction to cast <em>Drink the Blow</em> or <em>Counterspell</em>, or an action to cast <em>Eat the Spell</em>, you may cast it at level 5 without a slot. You have three such castings per Long Rest.</p>\n<p>You can spend a stored charge from A Taste for Sorcery in place of one of these castings, even if you have none remaining. Declare this when you cast. A spell powered by that charge cannot produce another.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "The Lotus-Eater",
+      "features": [
+        {
+          "name": "Level 3 · The Private Feast",
+          "html": "<p>You gain Expertise in Insight, gaining proficiency first if needed. When you feed on another entity’s mind or emotion, you can speak, read and understand one language that entity knows until your next Long Rest. You choose from the languages it knows. A new choice replaces the previous one.</p>\n<p>Once per turn when an entity fails a save against one of your Gluttony Enchantment or Illusion spells, you can feed on its immediate desire. Learn in a few words what it most wants at that moment. You may deal an additional <strong>2d6 Psychic damage</strong> to that entity. The damage rises to 4d6 at level 6, 6d6 at level 10 and 8d6 at level 14. Resolve the spell first. Damage can wake a sleeper or break a charm.</p>\n"
+        },
+        {
+          "name": "Level 3 · Learned Habits",
+          "html": "<p>When you consume an entity’s memory, feed on its desire with The Private Feast or consume its brain as part of a recorded body, learn which skills and tools it was proficient with. Choose one. For 1 hour, gain proficiency with it or Expertise if you were already proficient. Use your own ability score and proficiency bonus. Existing Expertise instead grants Advantage on that check. Determine the benefit without counting Learned Habits itself. You can replace a choice when you feed again. This never removes the original’s skill.</p>\n<p>At level 6 you can retain two different choices at once, each with its own duration. At level 10 the benefits last until your next Long Rest. At level 14 you can retain three.</p>\n"
+        },
+        {
+          "name": "Level 6 · A Dream for Two",
+          "html": "<p>When you cast a Gluttony Enchantment or Illusion spell of levels 1–3 that targets only one entity, you can include a second eligible entity within range. The spell must be incapable of targeting more than one entity at the level cast and must have no area of effect. Make separate saves. You can do this a number of times equal to your Intelligence modifier (minimum once) per Long Rest.</p>\n"
+        },
+        {
+          "name": "Level 6 · A Life Remembered",
+          "html": "<p>You always have <em>Borrowed Flesh</em> prepared. If you recorded a thinking entity and consumed its brain or equivalent seat of memory, you retain its memories up to death. You can recall a particular event, face, route, conversation or password as an action. The memories include the subject’s mistakes and gaps. You can use them to answer questions even in your own body.</p>\n<p>While wearing that person’s shape through <em>Borrowed Flesh</em>, you recall these details as readily as your own. You know their languages, habits, handwriting and mannerisms. You can fill your Learned Habits choices from that person’s proficiencies when you assume the shape. You have Advantage on Deception and Performance checks to pass as them. Routine interactions require no roll. You gain no class levels, magical bonds or access to their System. Their memories cannot tell you what happened after death.</p>\n<p>At level 10, you can cast <em>Borrowed Flesh</em> on yourself without a slot at will. At level 14 you can change directly between identities eligible for <em>Borrowed Flesh</em> as a Bonus Action while it lasts.</p>\n"
+        },
+        {
+          "name": "Level 10 · A Willing Guest",
+          "html": "<p>The memory you consume with <em>A Place at the Table</em> can cover an hour. You can carry a number of memories equal to your Intelligence modifier (minimum one), each from a different person. You can return each separately. You can cast this spell as a Ritual. While you have a memory from an entity, you have Advantage on Insight checks concerning that entity.</p>\n<p>While you sustain an adaptation drawn from a thought, memory or emotion, you are also immune to the Charmed and Frightened conditions.</p>\n"
+        },
+        {
+          "name": "Level 14 · One More Night",
+          "html": "<p>Once on your turn when an enemy succeeds on a Wisdom, Intelligence or Charisma save against your Gluttony spell, you may expend one unused Reflex to make that entity reroll with Disadvantage. Use the new result. A free tendril must be within reach of the entity. This cannot reverse a Legendary Resistance.</p>\n<p>After using this feature, you must finish a Short or Long Rest to use it again. If you are carrying a memory from <em>A Place at the Table</em>, you can instead return one immediately to use this feature again. You cannot use that person’s memories to pay for it again until you finish a Long Rest.</p>\n"
+        }
+      ]
+    }
+  ],
+  "list": [
+    [
+      "0",
+      "Acid Splash, Chill Touch, Fire Bolt, Guidance, Light, Mage Hand, Message, Minor Illusion, Poison Spray, Prestidigitation, Ray of Frost, True Strike",
+      "Swallow Flame ★",
+      "1"
+    ],
+    [
+      "1",
+      "Bane, Bitter Cup ★, Burning Hands, Charm Person, Command, Comprehend Languages, Detect Magic, Disguise Self, False Life, Fog Cloud, Healing Word, Inflict Wounds, Jump, Longstrider, Shield, Second Stomach ★, Sleep, Thunderwave",
+      "Drink the Blow ★",
+      "1"
+    ],
+    [
+      "2",
+      "Alter Self, Blindness/Deafness, Borrowed Flesh ★, Eat the Trail ★, Darkness, Darkvision, Devour Sound ★, Detect Thoughts, Enhance Ability, Enlarge/Reduce, Hold Person, Invisibility, Lesser Restoration, Mirror Image, Misty Step, Scorching Ray, Silence, Suggestion, The Living Foundry ★, Web",
+      "A Place at the Table ★",
+      "3"
+    ],
+    [
+      "3",
+      "A Hunger of Its Own ★, Bestow Curse, Counterspell, Dispel Magic, Fear, Fireball, Fly, Gaseous Form, Haste, Hollow Skin ★, Hunger of Hadar, Hypnotic Pattern, Protection from Energy, Remove Curse, Slow, Speak with Dead, Vampiric Touch, Water Breathing",
+      "Eat the Spell ★",
+      "5"
+    ],
+    [
+      "4",
+      "Arcane Eye, Banishment, Blight, Confusion, Dimension Door, Evard’s Black Tentacles, Fire Shield, Freedom of Movement, Greater Invisibility, Polymorph, Stone Shape",
+      "The Red Feast ★",
+      "7"
+    ],
+    [
+      "5",
+      "Cone of Cold, Contagion, Dominate Person, Dream, Eat the Curse ★, Greater Restoration, Hold Monster, Modify Memory, Passwall, Scrying, Wall of Stone, Telekinesis, Wall of Force",
+      "Swallow the Road ★",
+      "9"
+    ],
+    [
+      "6",
+      "Chain Lightning, Disintegrate, Eyebite, Globe of Invulnerability, Harm, Heal, Mass Suggestion, True Seeing",
+      "A Hunger for Years ★",
+      "11"
+    ],
+    [
+      "7",
+      "Etherealness, Finger of Death, Forcecage, Plane Shift, Regenerate, Reverse Gravity, Teleport",
+      "Swallow Whole ★",
+      "13"
+    ],
+    [
+      "8",
+      "Antimagic Field, Demiplane, Dominate Monster, Earthquake, Maze, Mind Blank, Power Word Stun, Sunburst",
+      "The Quiet After ★",
+      "15"
+    ],
+    [
+      "9",
+      "Foresight, Gate, Mass Heal, Meteor Swarm, Power Word Kill, Shapechange, Time Stop, True Polymorph, Wish",
+      "The World’s End ★",
+      "17"
+    ]
+  ],
+  "grants": [
+    [
+      "3",
+      "1",
+      "Jump",
+      "Detect Magic",
+      "Sleep"
+    ],
+    [
+      "3",
+      "2",
+      "Enlarge/Reduce",
+      "Scorching Ray",
+      "Detect Thoughts"
+    ],
+    [
+      "5",
+      "3",
+      "Haste",
+      "Counterspell",
+      "Hypnotic Pattern"
+    ],
+    [
+      "7",
+      "4",
+      "Freedom of Movement",
+      "Fire Shield",
+      "Confusion"
+    ],
+    [
+      "9",
+      "5",
+      "Hold Monster",
+      "Wall of Force",
+      "Modify Memory"
+    ]
+  ],
+  "originals": [
+    {
+      "name": "Swallow Flame",
+      "html": "<p><em>Transmutation cantrip · Action · 15 feet · S · 8 hours</em></p>\n<p>Consume a nonmagical flame you can see that fits in a 5-foot Cube. The flame goes out. Its fuel remains. Consuming a dangerous fire this way counts as feeding and offers Fire Resistance. You can keep one flame inside you. Swallowing another digests the first.</p>\n<p>While carrying it you can use a Bonus Action to breathe it onto exposed tinder within 5 feet, lighting it, or exhale it in a 15-foot Cone. Each entity in the Cone makes a Dexterity save, taking <strong>2d6 Fire damage</strong> on a failure or half on a success. Either use ends the spell. Otherwise the flame is digested when the spell ends.</p>\n<p><strong>Cantrip upgrade.</strong> The damage increases to 3d6 at character level 5, 4d6 at 11 and 5d6 at 17.</p>\n"
+    },
+    {
+      "name": "Bitter Cup",
+      "html": "<p><em>Enchantment 1 · Bonus Action · 30 feet · V · Instantaneous</em></p>\n<p>Choose a willing entity you can see, including yourself. Remove the Frightened condition caused by one source. Other effects of that source remain. A new exposure can frighten it again. If the fear came from an enemy or a genuine hazard, you feed on it. Until the end of your next turn, your first Bite that hits the source of that fear deals <strong>2d6 extra Psychic damage</strong>.</p>\n<p><strong>Higher slots.</strong> Add 1d6 damage per level above 1.</p>\n"
+    },
+    {
+      "name": "Drink the Blow",
+      "html": "<p><em>Abjuration 1 · Reaction when you or an entity you see within 15 feet would take damage · 15 feet · S · Instantaneous</em></p>\n<p>A mouth opens along the path of the blow. Reduce the triggering damage to that entity by <strong>2d10 + your Intelligence modifier</strong> (minimum 1), before applying Resistance or Vulnerability. Choose how to divide the reduction among the damage types. If you prevented damage from an enemy or hazard, you feed on the portion consumed. Apply any resulting adaptation after resolving that instance of damage.</p>\n<p><strong>Higher slots.</strong> Reduce the damage by another 1d10 per level above 1.</p>\n"
+    },
+    {
+      "name": "Second Stomach",
+      "html": "<p><em>Conjuration 1 · Action · Self · V, S · Until dispelled</em></p>\n<p>Open a separate stomach for safekeeping. It holds <strong>100 lb per slot level</strong>. You can have one such stomach. Its contents add no weight to your body. Recasting changes its capacity without disturbing its contents. You cannot lower the capacity below the current load.</p>\n<p>On casting and as a Bonus Action on subsequent turns you may swallow or retrieve one object or filled container through a mouth anywhere on your body. It must fit through a 2-foot opening. You must hold it or have it within reach of a free tendril, unattended or freely offered. On retrieval put it in a free hand, a free tendril or an unoccupied space within 5 feet. Outside combat you can pack or unpack any number of eligible items in a minute.</p>\n<p>Inside, contents weigh nothing, time passes normally and equipment is inactive unless put to work by <em>The Living Foundry</em>. Nonliving objects, food, remains and magic items qualify. Count the weight of every item inside a container. Living entities and containers with extradimensional interiors cannot enter. Stored remains are intact. They confer no benefit from feeding until retrieved and eaten.</p>\n<p>The stomach is part of you. Antimagic blocks access. On loss of the class, death, dismissal as an action or dispelling, the contents emerge intact in the nearest available spaces. If suppressed, they emerge when suppression ends. A duplicate begins empty.</p>\n"
+    },
+    {
+      "name": "A Place at the Table",
+      "html": "<p><em>Enchantment 2 · 1 minute · Touch · V, S · Until dispelled</em></p>\n<p>A willing entity other than you describes one memory lasting up to 10 minutes and chooses the part to give you. You eat its recollection of that interval. You experience it from that entity’s perspective, including its mistakes. The entity remembers having given you something and can learn the facts again. You feed on the memory. You gain no proficiency, spell or class feature.</p>\n<p>Either of you can end the spell at any distance as an action. The spell also ends if either of you dies or you exceed your capacity of one memory, in which case the oldest returns. The donor regains the memory. You lose the borrowed experience but remember your own thoughts and actions. A spell cast on the donor to restore a lost memory also ends this spell.</p>\n"
+    },
+    {
+      "name": "Borrowed Flesh",
+      "html": "<p><em>Transmutation 2 · Action · Self · V, S · 8 hours</em></p>\n<p>Choose a recorded individual whose physical form fits the size limits below. You assume the appearance that individual had just before death, including height, build, voice, scent, scars, fingerprints and missing features. Injuries from the fatal encounter are absent unless you choose to show them. Your size changes to match, within Small or Medium. Inspection by touch finds real flesh. Your gear remains yours and must fit. You can dismiss the spell at will. This spell ends if you assume a different whole-body form.</p>\n<p>The spell changes your appearance and size only. Use adaptations for functional changes, including unusual movement and senses. Memories, languages, equipment, authority and class features require their own sources. Your soul, statistics apart from size, System sheet and magical bonds remain your own. An unfamiliar observer needs no check to accept your appearance. A guard may ask for papers and a friend may recognise behaviour out of character. An entity with Truesight sees your original shape. You can grow other adaptations or extend your tendrils, at the risk of giving yourself away.</p>\n"
+    },
+    {
+      "name": "Devour Sound",
+      "html": "<p><em>Illusion 2 · Action · 60 feet · S · Concentration, up to 10 minutes</em></p>\n<p>Choose one entity or one object no larger than a 5-foot Cube that you see. An unwilling entity makes a Charisma save. The bearer of a worn or carried object can make this save for it. On a success the spell ends. Otherwise you swallow every sound the target produces. You alone hear it. Affected entities cannot supply Verbal components and may repeat the save at the end of each of their turns.</p>\n<p>You can use a Bonus Action to end the spell early and speak up to six seconds of the sound you consumed, in the original voice and volume, from a mouth on your body. Instead of speaking the sound, you may keep those six seconds as your held portion through Digestion. Either choice ends the spell. The echo carries no magical effect. If you swallowed an enemy’s voice, you feed when you make that choice.</p>\n"
+    },
+    {
+      "name": "Eat the Trail",
+      "html": "<p><em>Divination 2 · Action · Touch · V, S · 1 hour</em></p>\n<p>Consume a physical trace left within the last day by an entity, such as a drop of blood, shed hair or a scale. While within 1 mile on the same plane, you know the direction of its most recent footprint or other trace within that distance and how long ago it was left. You have Advantage on Survival checks to follow it. If it leaves no trail you learn where its last trace ends. The sense cannot reach through a Dungeon entrance or reveal an entity protected against divination.</p>\n"
+    },
+    {
+      "name": "The Living Foundry",
+      "html": "<p><em>Transmutation 2 · 1 minute · Self · V, S · 1 hour</em></p>\n<p>Choose a crafting project inside <em>Second Stomach</em>. You must know how to make the item and be proficient with the tools it requires. The walls of the stomach grow the tools and fittings of your trade from things you have eaten. You can feel the work through them as precisely as if you held it in your hands.</p>\n<p><strong>Equipping the workshop.</strong> When you digest a material or a tool’s working part, you can permanently record its useful properties for this spell. Choose how you supply each necessary function from these properties, organs in your permanent record and any nonmagical tools stored in <em>Second Stomach</em>. Together they count as the required tools and workshop. The organs you grow here operate only inside the workshop and occupy no active adaptations.</p>\n<table>\n<thead>\n<tr>\n<th>Trade</th>\n<th>What you can use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Smithing</td>\n<td>An iron jaw strikes against a bed of swallowed granite. A recorded fire gland heats the metal. A second throat draws air through the coals.</td>\n</tr>\n<tr>\n<td>Leatherwork</td>\n<td>Teeth grown from a swallowed awl pierce the hide. Rows of small jaws stretch it and pull thread through the holes.</td>\n</tr>\n<tr>\n<td>Glassblowing</td>\n<td>A fire organ heats the crucible. A hollow bone serves as a blowpipe and a second pair of lungs controls the pressure.</td>\n</tr>\n<tr>\n<td>Weaving</td>\n<td>Ribs spread into a loom. A comb you ate separates the threads and a tongue carries the shuttle.</td>\n</tr>\n</tbody>\n</table>\n<p>For another trade, list the operations the work requires and match each to an available tool or a property you consumed. The source must be capable of the work. A fire-breathing organ can supply forge heat. Alternatively, expend a flame held by <em>Swallow Flame</em> to light charcoal stored for the job. Fire Resistance alone supplies no heat.</p>\n<p><strong>Stock.</strong> Set aside suitable materials inside <em>Second Stomach</em>. You can break down nonmagical objects for their usable parts, including melting down old blades. Count the value of the recovered stock once towards the normal material cost. You need enough of each actual substance. The spell can shape a needle, but the thread you sew into a coat must come from your stores.</p>\n<p><strong>Work.</strong> In one hour the workshop completes eight hours of your labour on one nonmagical project. It follows the instructions you gave when casting, even if a borrowed proficiency later expires. You can travel or fight as it works. You can run only one workshop at a time. Work pauses while you are unconscious or cannot access <em>Second Stomach</em>. The spell’s duration continues to elapse. Keep all progress and resume unfinished work with a later casting.</p>\n<p>The workpiece replaces the stock used. It must fit through the opening when finished. All unused stock and other contents remain safe. If <em>Second Stomach</em> ends, this spell ends and the workpiece emerges in its current state. Processing stock never counts as feeding.</p>\n"
+    },
+    {
+      "name": "Eat the Spell",
+      "html": "<p><em>Abjuration 3 · Action · 60 feet · V, S · Instantaneous</em></p>\n<p>Choose an entity, object or magical effect you can see. Select one ongoing spell on it. You may identify the effect by its visible consequence. A spell of level 3 or lower ends. For a higher spell, make an Intelligence check against DC 10 + the spell’s level. On a success it ends. A spell that expressly resists dispelling by <em>Dispel Magic</em> has the same protection here.</p>\n<p>If you end a spell cast by an enemy or sustaining a dangerous magical hazard, you feed. Gain <strong>1d8 Temporary Hit Points per level of the spell consumed</strong> as an alternative to Digestion’s usual amount. Roll before choosing. For an effect on multiple targets, remove it only from the chosen target unless you targeted the effect itself as a whole.</p>\n<p><strong>Keeping a spell.</strong> When you feed by ending an entire spell of levels 1–5, you can keep it intact instead of gaining Temporary Hit Points or a charge from A Taste for Sorcery. Record the spell and the level at which it was cast. You can hold one such spell until you finish a Long Rest. Replacing it digests the first. You can transfer it with <em>A Hunger of Its Own</em>. You cannot cast it directly.</p>\n<p><strong>Higher slots.</strong> The automatic threshold equals the slot level.</p>\n"
+    },
+    {
+      "name": "A Hunger of Its Own",
+      "html": "<p><em>Transmutation 3 · 1 minute · Self · V, S · Instantaneous</em></p>\n<p>Choose a finished nonmagical object inside <em>Second Stomach</em> and something you have consumed and still hold. The object can be anything from a bought sewing needle to a suit of armour you made in <em>The Living Foundry</em>.</p>\n<p><strong>Source.</strong> Use a portion set aside through Digestion or a source held by a spell or feature. If the source already has conditions for keeping, spending or returning it, they still apply. The object and source must remain available throughout the casting. When you finish, transfer the source to the item. A calamity takes longer to bind. The transfer grants no second feeding.</p>\n<p><strong>Design.</strong> Choose a quality of the source and decide with the GM how this object can express it. Agree on the effect, activation, strength, cost and any means of renewal before you cast. The slot must be at least level 3. For a new effect, set any higher requirement according to what the item can actually accomplish. Use Building an enchantment and the examples as guides.</p>\n<p><strong>Use.</strong> The item requires Attunement. It functions outside <em>Second Stomach</em> while the attuned bearer wears, holds or operates it as agreed. Record your spell attack bonus, save DC and Intelligence modifier at creation. The bearer maintains any required Concentration.</p>\n<p>A lasting property can function continuously while its conditions hold. A property that expends its source needs the agreed fuel to work again. Unless its terms specify otherwise, you can refill the item as an action by touching it and transferring a fresh matching portion. Reproducing a complete spell requires an intact casting.</p>\n<p>Your Proficiency Bonus limits the total number of ordinary items you can sustain, including lent or empty items. At the limit, end one earlier enchantment when the new one takes effect. Destroying an item frees its place. Losing Gluttony ends these enchantments. Calamity items are permanent and exempt from this limit.</p>\n<p><strong>Sources with their own rules.</strong> When you transfer a flame from <em>Swallow Flame</em>, that spell ends. Apply the following terms to the corresponding sources.</p>\n<p><strong>Spell.</strong> Transfer one spell retained through <em>Eat the Spell</em>. The slot you spend on <em>A Hunger of Its Own</em> must equal or exceed the captured spell’s level. The bearer can cast that spell once at its captured level without components or a spell slot. The bearer makes all choices, uses the normal casting time and maintains any required Concentration.</p>\n<p>While the item is empty, a willing caster touching it can expend a slot to cast the same spell into it at the recorded level. The item swallows the casting in place of its normal effect and holds one use again. Its casting statistics stay the same.</p>\n<p><strong>Sorcery.</strong> Transfer a charge from the Black Sun’s A Taste for Sorcery. When the bearer damages an entity with an attack or spell, they can expend the charge to deal the feature’s extra Force damage to one target damaged, using your Gluttony level at creation. You can refill the empty item by touching it and giving it another such charge as a Bonus Action.</p>\n<p><strong>Battle discharge.</strong> You can transfer the undigested mass from the Battle option of <em>The World’s End</em>. That spell ends safely. The item holds one discharge until you finish your next Long Rest. The bearer can expend it as an action using the range, area, save and damage of the original release. The enchantment ends on use or expiry.</p>\n<p><strong>Calamity.</strong> While carrying a calamity through <em>The World’s End</em>, you can bind its power to one object for the remainder of digestion. Use Designing a calamity to decide how the object channels that power. Its form can change how the bearer controls the phenomenon. The source determines the extent of the enchantment.</p>\n<p>Leave the object inside <em>Second Stomach</em>. Time already spent digesting counts. If the object leaves storage, is destroyed or gains another enchantment, personal digestion continues from the same point. Releasing the calamity cancels the binding.</p>\n<p>When digestion finishes, the attuned bearer gains access to the agreed power through the item. You gain no personal benefit from this calamity. The enchantment survives your death or loss of class.</p>\n"
+    },
+    {
+      "name": "Hollow Skin",
+      "html": "<p><em>Transmutation 3 · Bonus Action · Self · S · Concentration, up to 10 minutes</em></p>\n<p>Manifest one extra adaptation from your permanent record, including a spell or class feature, in addition to your usual capacity. You must meet its level requirement. Select it when you cast. It ends with the spell and cannot be digested for slot recovery.</p>\n"
+    },
+    {
+      "name": "The Ravenous Court",
+      "html": "<p><em>Conjuration 3 · Action · 60 feet · V, S · Concentration, up to 1 hour</em></p>\n<p>Summon one recorded adventurer or choose entities from your permanent record with a combined Challenge Rating (CR) no greater than your <strong>Gluttony level</strong>. A mouth opens in your shadow and their likenesses emerge in unoccupied spaces you can see within range. Each obeys you for the duration. The original souls are unaffected.</p>\n<p><strong>Choosing the court.</strong> Each servant requires a different recorded individual. Count CR 0 and CR 1/8 as 1/4 each. An individual’s CR cannot exceed twice the slot level. A level 9 slot removes this individual limit. You can field as many units as the slot level. A unit is one servant or a pack.</p>\n<p><strong>Packs.</strong> Up to four servants with the same stat block and CR below 1 can form one pack. Pay for every member. In combat they move and act together as one unit, one size larger than a member, to a maximum of Large. Use one member’s statistics and add their Hit Points together. Each time the pack loses a member’s worth of HP, one member disappears. With two or more members it has Advantage on attacks. At one member it returns to its normal size. An area effect damages the pack once. Outside combat the members can scout and work separately. If separated when Initiative is rolled, choose one to act for the pack. The others can only move to rejoin it and Dodge until reunited. Until then, use only the HP and member count of the group present. Track separated members individually.</p>\n<p><strong>Servants with a CR.</strong> Use each entity’s own stat block at full HP, including movement, senses, ordinary equipment, traits and actions. Omit spellcasting, Legendary Resistance, legendary and lair actions and mythic traits. A Recharge ability can be used once per casting.</p>\n<p><strong>An adventurer.</strong> Instead of spending CR, use the entire casting to summon one adventurer in your record. Their total level at death cannot exceed your Gluttony level or twice the slot level. A level 9 slot removes the second limit. Use their own character sheet at death, with full HP and mundane versions of their ordinary gear. They cannot access the original’s possessions or former classes. The GM uses the sheet to resolve their actions. The original’s private System remains inaccessible.</p>\n<p>The adventurer acts on the court’s turn using their own casting statistics, actions and Concentration. You supply any spell slots they spend, including for System abilities. Limited class resources are shared with your manifestations from that record. Track uses across castings and recover them when you take the appropriate rest. The servant cannot replenish your slots. Its Concentration ends when it disappears.</p>\n<p><strong>All servants.</strong> They cannot summon or create other entities, take control of them, feed for you or supply records. Equipment supplied by the spell vanishes when the servant disappears and can be used only by that servant.</p>\n<p><strong>Orders.</strong> The court acts immediately after your turn, in the order you choose. When you cast and on each of your turns, you can give separate mental orders to units within 120 feet without an action. They follow their last orders until complete. Otherwise they follow you and Dodge. They can report what they observe. A servant cannot cross a Dungeon entrance or planar boundary without you.</p>\n<p><strong>Service.</strong> Once on your turn you can cast an adaptation spell through a servant whose recorded anatomy supplies the necessary function. It must project the effect from its body, as with a breath or gaze. A spell that changes only your body or triggers on your own hit cannot be relayed. You need not manifest the adaptation yourself.</p>\n<p>You must see the servant within 120 feet. It must be able to act and gives up its next action. The spell originates from its space. Use your senses, casting time, components, slots, level requirements and Concentration. Losing the servant ends a relayed spell that requires Concentration. You need Divided Mind to maintain both the court and another Concentration spell.</p>\n<p>Each servant has its original appearance, voice and mannerisms. A Lotus-Eater can give it access to that individual’s memories retained through A Life Remembered. It otherwise has no personal memories.</p>\n<p>A servant vanishes at 0 HP or when the spell ends, dropping anything it acquired. It leaves no XP or remains. Lost servants cannot be replaced during the casting. Casting this spell again dismisses your previous court.</p>\n<p><strong>Example.</strong> At Gluttony 5 with a level 3 slot you have 5 CR and three units. You could summon two ogres and a pack of four wolves, three packs of four wolves, or one level 5 adventurer.</p>\n"
+    },
+    {
+      "name": "Assume the Quarry",
+      "html": "<p><em>Transmutation 4 · Bonus Action · Self · V, S · Concentration, up to 1 hour</em></p>\n<p>Take the physical shape of a recorded entity with its own stat block. Establish the minimum slot for that body when you first use it. Use the entity’s own stat block. For a recorded adventurer use <em>Borrowed Flesh</em> for identity and Assimilation for powers. Its CR cannot exceed the lower of your Gluttony level and twice the slot level. A level 9 slot instead uses your Gluttony level alone. You must have room to take the form. You may use a Bonus Action to switch to another eligible form during the spell. You can end the spell at will.</p>\n<p><strong>Body.</strong> Use its size, Strength, Dexterity, speeds and senses. Use its unarmoured AC if higher than your own unarmoured AC. A form’s equipment contributes nothing. Worn and carried items merge harmlessly into you and become inactive. When you revert they return. You gain Temporary Hit Points equal to five times the slot level once, on casting. Any remaining points from this spell vanish when it ends. Replacing those points does not end the spell.</p>\n<p><strong>Actions.</strong> As an action, use one of the form’s ordinary natural attacks, such as a claw, bite, sting or tail, with its printed attack bonus, reach, damage and physical riders. Alternatively use its Multiattack if it consists entirely of those attacks. Ignore any attack that casts a spell, expends a limited use, creates another entity or requires Recharge. On a turn you use Multiattack, you cannot use Reflexes, before or after it. Use the listed escape DCs. Any hold requiring a body part ends when that part disappears.</p>\n<p><strong>What you keep.</strong> Retain your other statistics, Hit Points, speech, class features and active adaptations. Your tendrils can still emerge and your mouths and tendrils can supply your own spell components in this form. Your ordinary Bite and Reflexes use your class rules. The assumed form’s bite is a separate attack. The form supplies no other traits, spellcasting, actions, resistances or immunities. Use adapted organs for powers such as a gaze or breath weapon. Taking another whole-body form ends this spell. Casting it ends <em>Borrowed Flesh</em>.</p>\n<p><strong>Choosing the slot.</strong> Start at level 4 for a familiar bodily arrangement. Compare an unusual body’s size, speeds, senses, natural armour and attacks with the forms already available at the proposed slot. Use level 6 for a substantial increase in those benefits and level 8 for an exceptional combination. Typical starting points are level 4 for most Beasts, Dragons, Giants and Monstrosities, 6 for Aberrations and Plants, and 8 for Fiends and Celestials. The individual body governs. The CR limit still applies. A change of shape during the spell must meet the same requirements.</p>\n"
+    },
+    {
+      "name": "The Red Feast",
+      "html": "<p><em>Transmutation 4 · Bonus Action · Self · V · Concentration, up to 1 minute</em></p>\n<p>The space behind your teeth fills with violet flame. Your Bites deal an extra <strong>2d8</strong> damage to entities on a hit. Choose Acid, Fire or Necrotic when casting. You may also convert the Bite’s weapon damage to that type.</p>\n<p>Each time you feed, you can change the chosen type for subsequent hits to one of the three types or to a damage type you currently resist through Digestion. When the spell ends, the mouths spit out the indigestible remains as fine ash.</p>\n<p><strong>Higher slots.</strong> Add 1d8 per level above 4.</p>\n"
+    },
+    {
+      "name": "Eat the Curse",
+      "html": "<p><em>Abjuration 5 · Action · Touch · V, S · Instantaneous</em></p>\n<p>Swallow one curse on a willing entity or one object. A curse that <em>Remove Curse</em> cannot end resists this spell as well. A cursed magic item retains its curse, but you can break its owner’s attunement. If you lift a hostile curse from an entity, you feed and it has Advantage on saves against curses for 24 hours.</p>\n"
+    },
+    {
+      "name": "Swallow the Road",
+      "html": "<p><em>Conjuration 5 · Action · 500 feet · V, S · Instantaneous</em></p>\n<p>Choose an unoccupied space you see on a surface within range. Your jaws close on the distance between you. Teleport there with up to eight willing entities within 15 feet of you. Each passenger appears on an unoccupied surface of your choice within 15 feet of you. An entity with no room stays behind. Each traveller takes what they wear or carry. The intervening ground remains intact.</p>\n<p>You can cross a chasm or an open battlefield. The destination requires a clear path from you. The spell cannot cross a sealed boundary, leave a floor, enter a Dungeon or bypass a gate.</p>\n<p><strong>Higher slots.</strong> Double the range for each level above 5.</p>\n"
+    },
+    {
+      "name": "A Hunger for Years",
+      "html": "<p><em>Necromancy 6 · Action · 60 feet · V, S · Instantaneous</em></p>\n<p>Choose one entity you see. Its possible futures pass across your tongue in an instant. It makes a Constitution save. On a failure it takes <strong>12d10 Necrotic damage</strong> and has Disadvantage on attack rolls and ability checks until the end of your next turn. On a success it takes half damage only.</p>\n<p>If you damage an enemy this way, you feed and regain Hit Points equal to half the damage dealt, rounded down. An entity’s actual age is unchanged.</p>\n<p><strong>Higher slots.</strong> Add 2d10 damage per level above 6.</p>\n"
+    },
+    {
+      "name": "Swallow Whole",
+      "html": "<p><em>Conjuration 7 · Action · 30 feet · V, S · Concentration, up to 1 minute</em></p>\n<p>One Huge or smaller entity you see makes a Dexterity save. On a success it takes <strong>6d8 Acid damage</strong>. On a failure the jaws in your chest swallow it and everything it wears or carries. Your grapples on it end.</p>\n<p>Inside, the target is Blinded and Restrained and has Total Cover against effects outside you. It can breathe. At the start of each of its turns it takes <strong>8d8 Acid damage</strong>. At the end of each of its turns it repeats the save, ending the spell on a success. It may attack you from within at a distance of 5 feet, ignoring the Disadvantage imposed by this spell for those attacks. Your AC and Concentration rules apply.</p>\n<p>If the target dies inside you, you feed. You can digest the majority of its body immediately for The Second Meal, leaving equipment and any uneaten remains to emerge. The spell then ends. When the spell ends for any reason the entity or its remains and possessions emerge Prone in the nearest unoccupied space that can hold them. Crossing a planar or dungeon boundary ends the spell before you cross. The occupant of a suppressed stomach emerges immediately and the spell ends.</p>\n<p><strong>Higher slots.</strong> A level 8 or 9 slot admits a Gargantuan entity. Each level above 7 adds 1d8 recurring damage.</p>\n"
+    },
+    {
+      "name": "The Quiet After",
+      "html": "<p><em>Enchantment 8 · Action · 120 feet · V, S · Concentration, up to 1 minute</em></p>\n<p>You eat the urge to finish what one has begun. Choose up to eight entities you see in a 30-foot-radius Sphere centred on a point within range. Each makes a Wisdom save. On a failure it is Incapacitated and its Speed is 0. On a success it loses its Reaction until the start of its next turn. An entity immune to being Charmed automatically succeeds.</p>\n<p>An affected entity repeats the save at the end of each of its turns and whenever it takes damage, ending the effect on itself on a success. The first time an enemy fails its save during this casting, you feed on the impulse you swallowed. You cannot feed twice on the same failed save.</p>\n"
+    },
+    {
+      "name": "The World’s End",
+      "html": "<p><em>Abjuration 9 · Action or 1 minute, as below · 300 feet · V, S · Until dispelled</em></p>\n<p>You can carry a single disaster. Choose one mode. You cannot cast this spell again while carrying one. The spell fails if you try to swallow divine authority, an Artifact, an entity, a permanent feature of a plane, the System or a Dungeon and its laws.</p>\n<p><strong>Battle · One action.</strong> Choose a point you see. You consume hostile magic in a 60-foot-radius Sphere there. Choose any number of ongoing spells of level 8 or lower with exposed effects in the Sphere. Consume an entire area spell only if the area fits inside. For spells on entities or objects, remove the spells from those targets inside. The protections described in <em>Eat the Spell</em> apply. If you consume none, the spell ends. Otherwise you feed once. The spells end permanently, leaving a mass of undigested power inside you.</p>\n<p><strong>Calamity · One minute.</strong> Remain within range of the visible source of a self-sustaining magical disaster throughout the casting. Identify what sustains it and agree on the terms of assimilation before you cast. The range measures your distance to the source. Its effects can extend much farther.</p>\n<p>For a distributed phenomenon, establish where you can reach the whole effect and what you must do to gain access. Independent sources remain separate. An active caster’s spell, an entity continuously producing the danger and physical damage already done are ineligible.</p>\n<p>You swallow the source and halt its ongoing effects. You feed once. Existing injuries and destruction remain. Swallowing a planar breach closes the connection and leaves the far plane intact.</p>\n<p><strong>Carrying the disaster.</strong> You cannot recover your level 9 slot while carrying a disaster. Track time spent digesting the calamity, including partial days. When the agreed time is complete, the spell ends safely and you resolve Assimilate Calamity or the binding from <em>A Hunger of Its Own</em>. A battle discharge instead digests when you finish a Long Rest, before recovering slots.</p>\n<p>As an action, you can release either at a point you see within 300 feet on your current plane and side of any Dungeon entrance. The spell ends and you forfeit any permanent reward.</p>\n<p><strong>Release.</strong> A calamity resumes around that point with the area, remaining duration and behaviour it had when swallowed. A battle discharge erupts in a 30-foot-radius Sphere. Each entity there makes a Dexterity save, taking <strong>12d10 Force damage</strong> on a failure or half as much on a success. If the spell ends early by any other means, including your death or loss of the class, release occurs centred on you. Antimagic suspends digestion and deliberate release. If a release is due during suppression, it occurs where suppression began as soon as magic works there again.</p>\n<p>Use these entries when the function fits. For another technique, write its own spell using the same fields. Digestion grants each spell while its organ is active. You must have the organ when you cast, unless you use Service through a servant with that organ. Retracting it ends any ongoing spell that requires Concentration. An instantaneous injury, poison or completed petrification remains. An organ on a tendril never extends the spell’s listed range.</p>\n"
+    },
+    {
+      "name": "Venom Sac",
+      "html": "<p><em>Necromancy 2 · Bonus Action immediately after your Bite damages an entity on your turn · Self · S · Instantaneous</em></p>\n<p>Inject venom through the teeth that hit. The target makes a Constitution save. On a failure it takes <strong>4d8 Poison damage</strong> and is Poisoned for 1 minute. It repeats the save at the end of each of its turns, ending the condition on a success. On an initial success it takes half damage only.</p>\n<p><strong>Higher slots.</strong> Add 1d8 per slot level above 2.</p>\n"
+    },
+    {
+      "name": "Petrifying Gaze",
+      "html": "<p><em>Transmutation 3 · Action · Self · S · Concentration, up to 1 minute</em></p>\n<p>Open the eye. Each entity in a 30-foot Cone that can see the eye makes a Constitution save. If you see the eye reflected in the Cone, make the save yourself. On a failure the entity is Restrained as its flesh hardens. On a success it is unaffected.</p>\n<p>At the end of its next turn, an entity still Restrained by this spell repeats the save. A success ends the effect on it. On a failure it becomes Petrified instead until the spell ends. Ending the restraint before the second save prevents petrification.</p>\n<p><strong>Higher slots.</strong> With a slot of level 6 or higher, an entity still Petrified after the full minute remains so until freed by <em>Greater Restoration</em> or another effect that ends petrification. Ending Concentration early releases all affected entities.</p>\n"
+    },
+    {
+      "name": "Breath of the Quarry",
+      "html": "<p><em>Evocation 3 · Action · Self · V · Instantaneous</em></p>\n<p>Exhale through the second throat. Choose a 30-foot Cone or a Line 60 feet long and 5 feet wide. Each entity in the area makes a Dexterity save. On a failure it takes <strong>8d6 damage</strong> of the organ’s type, or half on a success. Record a damage type that breath actually produced. For a breath whose defining effect is something other than damage, design a spell around that effect.</p>\n<p><strong>Higher slots.</strong> Add 1d6 per slot level above 3.</p>\n"
+    },
+    {
+      "name": "Regrowth",
+      "html": "<p><em>Transmutation 5 · Bonus Action · Self · V, S · Concentration, up to 1 minute</em></p>\n<p>Regain <strong>2d8 + your Intelligence modifier</strong> Hit Points now and <strong>1d8</strong> at the start of each of your turns while you have at least 1 Hit Point. If you took Acid or Fire damage since the end of your last turn, skip that turn’s healing. When the spell runs its full minute, regrow one missing finger, ear, eye or similarly small body part.</p>\n"
+    }
+  ]
+}

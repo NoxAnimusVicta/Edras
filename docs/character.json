@@ -1,0 +1,405 @@
+{
+  "version": "1.0.0",
+  "throughEvent": "Character creation",
+  "character": {
+    "id": "nox",
+    "name": "Nox",
+    "race": "Human",
+    "level": 1,
+    "cls": "Sin of Gluttony",
+    "rank": "SSS",
+    "xp": 0,
+    "scores": [
+      13,
+      11,
+      14,
+      16,
+      11,
+      14
+    ],
+    "skills": [
+      "Arcana",
+      "Investigation",
+      "Insight"
+    ],
+    "tool": "Herbalism Kit",
+    "hp": 10,
+    "temp": 0,
+    "hd": 1,
+    "conditions": [],
+    "concentration": null,
+    "slots": [
+      2
+    ],
+    "cantrips": [
+      "Ray of Frost",
+      "Mage Hand",
+      "Minor Illusion"
+    ],
+    "prepared": [
+      "Shield",
+      "Sleep",
+      "Healing Word",
+      "Detect Magic"
+    ],
+    "items": [
+      {
+        "id": "shirt",
+        "name": "Shirt",
+        "quantity": 1,
+        "location": "worn",
+        "category": "Clothing"
+      },
+      {
+        "id": "tracksuit-pants",
+        "name": "Tracksuit pants",
+        "quantity": 1,
+        "location": "worn",
+        "category": "Clothing"
+      }
+    ],
+    "coins": {
+      "gp": 0,
+      "sp": 0,
+      "cp": 0
+    },
+    "pb": 2,
+    "maxHp": 10,
+    "ac": 10,
+    "speed": 30,
+    "initiative": 0,
+    "nextXP": 300,
+    "spellAttack": 5,
+    "dc": 13,
+    "fixed": [
+      "Swallow Flame",
+      "Drink the Blow"
+    ],
+    "saves": [
+      "CON",
+      "INT"
+    ],
+    "modifiers": [
+      1,
+      0,
+      2,
+      3,
+      0,
+      2
+    ],
+    "saveBonuses": [
+      1,
+      0,
+      4,
+      5,
+      0,
+      2
+    ],
+    "passive": 10,
+    "reflexes": 1,
+    "reach": 15,
+    "tendrils": 4,
+    "proficiencies": [
+      "Simple weapons",
+      "Tendrils",
+      "Light armour",
+      "Medium armour",
+      "Herbalism Kit"
+    ],
+    "checks": [
+      {
+        "name": "Athletics",
+        "ability": "STR",
+        "bonus": 1
+      },
+      {
+        "name": "Acrobatics",
+        "ability": "DEX",
+        "bonus": 0
+      },
+      {
+        "name": "Sleight of Hand",
+        "ability": "DEX",
+        "bonus": 0
+      },
+      {
+        "name": "Stealth",
+        "ability": "DEX",
+        "bonus": 0
+      },
+      {
+        "name": "Arcana",
+        "ability": "INT",
+        "bonus": 5
+      },
+      {
+        "name": "History",
+        "ability": "INT",
+        "bonus": 3
+      },
+      {
+        "name": "Investigation",
+        "ability": "INT",
+        "bonus": 5
+      },
+      {
+        "name": "Nature",
+        "ability": "INT",
+        "bonus": 3
+      },
+      {
+        "name": "Religion",
+        "ability": "INT",
+        "bonus": 3
+      },
+      {
+        "name": "Animal Handling",
+        "ability": "WIS",
+        "bonus": 0
+      },
+      {
+        "name": "Insight",
+        "ability": "WIS",
+        "bonus": 2
+      },
+      {
+        "name": "Medicine",
+        "ability": "WIS",
+        "bonus": 0
+      },
+      {
+        "name": "Perception",
+        "ability": "WIS",
+        "bonus": 0
+      },
+      {
+        "name": "Survival",
+        "ability": "WIS",
+        "bonus": 0
+      },
+      {
+        "name": "Deception",
+        "ability": "CHA",
+        "bonus": 2
+      },
+      {
+        "name": "Intimidation",
+        "ability": "CHA",
+        "bonus": 2
+      },
+      {
+        "name": "Performance",
+        "ability": "CHA",
+        "bonus": 2
+      },
+      {
+        "name": "Persuasion",
+        "ability": "CHA",
+        "bonus": 2
+      }
+    ],
+    "actions": [
+      [
+        "Bite",
+        "Action or Reflex",
+        "+5 to hit",
+        "1d12 + 3",
+        "15 ft",
+        "Make a melee weapon attack against one target. Deal piercing damage, or bludgeoning with the jaw closed. A damaging Bite can swallow a mouthful. A free tendril can also make an opportunity attack using your reaction."
+      ],
+      [
+        "Grasp",
+        "Replaces a Bite",
+        "DC 13",
+        "STR or DEX",
+        "15 ft",
+        "Replace a Bite in your Attack action or a Reflex. A Large or smaller entity chooses a Strength or Dexterity save. On failure that tendril grapples it, reducing its speed to 0. Each extra grip takes a separate Grasp. The target can use its action for a DC 13 Athletics or Acrobatics check to escape all your grips. Release at will. Moving out of reach or incapacitating you ends the grip."
+      ],
+      [
+        "Feed",
+        "Action or Reflex",
+        "Free tendril",
+        "Up to 1 lb",
+        "15 ft",
+        "Consume loose nonmagical matter you touch, including metal, stone or remains. It must be unattended, yours to handle or freely offered. Break attached pieces free first. A willing donor can give a sample unharmed. A mouthful taken from a living entity never removes a functioning organ. Consumed material is destroyed. Poison and other hazards can still affect you."
+      ],
+      [
+        "Unarmed strike",
+        "Action",
+        "+3 to hit",
+        "2 bludgeoning",
+        "5 ft",
+        "One melee attack with a fist, foot or other part of your body. Strength supplies the attack and damage modifier."
+      ]
+    ],
+    "features": [
+      [
+        "The Many Mouths",
+        "Four tendrils · 15 ft",
+        "Extend or retract any number on your turn at no action cost. Each needs an unobstructed path. Retracting releases its grip. Tendrils share your senses, space and HP. They can hold items, operate a lever and support your weight within your normal carrying capacity. They cannot wield gear, perform fine work or provide somatic components. A mouth on your torso can eat anything you hold or touch."
+      ],
+      [
+        "Feeding Reflex",
+        "1 Reflex each turn",
+        "On your turn, one free tendril can Bite, Grasp, Feed or pick up a loose object in reach without spending an action. It can be the tendril you attacked with, provided it remains free. You can cast a spell and Bite, or take the Attack action and Bite twice. Incapacitation prevents Reflexes."
+      ],
+      [
+        "The Second Meal",
+        "+25% personal combat XP",
+        "Consume more than half the defeated entity’s original body by mass, excluding equipment. Count portions eaten during combat. If you earned combat XP for defeating that individual, add a quarter of your share rounded down, once. A party kill qualifies. Bought kills, summoned fodder and quest XP do not. A 175 XP share becomes 218 XP.\n\nWhen your Bite kills an entity on your turn, spend a remaining eligible Reflex to consume the majority within reach immediately. Otherwise a free tendril takes 1 minute for Large or smaller, 10 minutes for Huge or 1 hour for Gargantuan. You may pause, resume and leave parts for salvage. The victim’s gear falls clear."
+      ],
+      [
+        "Spellcasting",
+        "Intelligence · Full caster",
+        "After a long rest recover your slots and prepare four chosen first-level spells from the Gluttony list. Drink the Blow stays prepared. Swallow Flame is additional to your three chosen cantrips. Exchange one chosen cantrip when gaining a Gluttony level. Prepared rituals can be cast with 10 extra minutes and no slot. Edras uses verbal and somatic components only."
+      ],
+      [
+        "Human",
+        "Standard human · Medium",
+        "Your six ability scores already include the human increase of 1 each. Your walking speed is 30 feet. You speak, read and write Common. Your additional language is undecided."
+      ]
+    ],
+    "spells": [
+      {
+        "name": "Ray of Frost",
+        "level": 0,
+        "school": "Evocation",
+        "time": "Action",
+        "range": "60 ft",
+        "components": "V, S",
+        "duration": "Instantaneous",
+        "target": "One entity",
+        "summary": "+5 · 1d8 cold",
+        "description": "Make a ranged spell attack at +5. A hit deals 1d8 cold damage and reduces the target’s speed by 10 feet until the start of your next turn.",
+        "scaling": "Add 1d8 at character levels 5, 11 and 17.",
+        "ritual": false,
+        "access": "Known"
+      },
+      {
+        "name": "Mage Hand",
+        "level": 0,
+        "school": "Conjuration",
+        "time": "Action",
+        "range": "30 ft",
+        "components": "V, S",
+        "duration": "1 minute",
+        "target": "A point in range",
+        "summary": "Manipulate up to 10 lb",
+        "description": "Conjure a spectral hand. Use an action to move it up to 30 feet and manipulate objects, open an unlocked door or container, stow or retrieve an item in an open container, or pour a vial. It cannot attack, activate a magic item or lift more than 10 lb. It vanishes beyond range, when dismissed as an action or when cast again.",
+        "scaling": "",
+        "ritual": false,
+        "access": "Known"
+      },
+      {
+        "name": "Minor Illusion",
+        "level": 0,
+        "school": "Illusion",
+        "time": "Action",
+        "range": "30 ft",
+        "components": "S",
+        "duration": "1 minute",
+        "target": "One sound or one object image",
+        "summary": "Investigation DC 13",
+        "description": "Create sounds ranging from a whisper to a scream, continuously or at intervals. Alternatively create a silent image of an object within a 5-foot cube. It produces no light, smell or other sensation. Touch reveals the image. An entity can use an action to examine either illusion with Intelligence (Investigation) against DC 13. It becomes faint to anyone who sees through it. Dismiss as an action or end by recasting.",
+        "scaling": "",
+        "ritual": false,
+        "access": "Known"
+      },
+      {
+        "name": "Swallow Flame",
+        "level": 0,
+        "school": "Transmutation",
+        "time": "Action",
+        "range": "15 ft",
+        "components": "S",
+        "duration": "8 hours",
+        "target": "Visible nonmagical fire in a 5-foot cube",
+        "summary": "DEX 13 · 2d6 fire",
+        "description": "Extinguish and retain the flame, leaving the fuel intact. A dangerous fire counts as feeding. Hold one flame at a time. As a bonus action light exposed tinder within 5 feet or breathe a 15-foot cone. Each entity in the cone makes a Dexterity save against DC 13 for half damage. Either use ends the spell. A new flame replaces the old one.",
+        "scaling": "The cone gains 1d6 at character levels 5, 11 and 17.",
+        "ritual": false,
+        "access": "Fixed"
+      },
+      {
+        "name": "Shield",
+        "level": 1,
+        "school": "Abjuration",
+        "time": "Reaction",
+        "range": "Self",
+        "components": "V, S",
+        "duration": "1 round",
+        "target": "Yourself",
+        "summary": "AC 15 until your next turn",
+        "description": "React when an attack hits you or Magic Missile targets you. Add 5 to AC through the triggering attack and until the start of your next turn. You take no damage from Magic Missile during that time.",
+        "scaling": "",
+        "ritual": false,
+        "access": "Prepared"
+      },
+      {
+        "name": "Sleep",
+        "level": 1,
+        "school": "Enchantment",
+        "time": "Action",
+        "range": "90 ft",
+        "components": "V, S",
+        "duration": "1 minute",
+        "target": "20-foot radius around a point",
+        "summary": "5d8 HP · No save",
+        "description": "Roll 5d8. Starting with the lowest current HP, skip unconscious entities and subtract each affected entity’s current HP from the pool. A target falls unconscious if its full HP fits. It wakes when damaged, when shaken or slapped awake with an action, or when the spell ends. Undead and entities immune to charm are unaffected.",
+        "scaling": "Add 2d8 per slot level above 1.",
+        "ritual": false,
+        "access": "Prepared"
+      },
+      {
+        "name": "Healing Word",
+        "level": 1,
+        "school": "Evocation",
+        "time": "Bonus action",
+        "range": "60 ft",
+        "components": "V",
+        "duration": "Instantaneous",
+        "target": "One entity you can see",
+        "summary": "1d4 + 3 healing",
+        "description": "Restore 1d4 + 3 HP to a visible target in range. Undead and constructs gain no healing. Under the 2014 bonus action rule, the only other spell you may cast that turn is a cantrip with a casting time of one action.",
+        "scaling": "Add 1d4 per slot level above 1.",
+        "ritual": false,
+        "access": "Prepared"
+      },
+      {
+        "name": "Detect Magic",
+        "level": 1,
+        "school": "Divination",
+        "time": "Action",
+        "range": "Self",
+        "components": "V, S",
+        "duration": "Concentration, up to 10 minutes",
+        "target": "30-foot radius",
+        "summary": "Sense magic · Ritual",
+        "description": "Sense magic around you. While sensing magic, use an action to see an aura around visible magical entities and objects in range and identify any school of magic. A foot of stone, an inch of common metal, a thin layer of lead or three feet of wood or earth blocks detection.",
+        "scaling": "As a ritual, add 10 minutes to the casting time and spend no slot.",
+        "ritual": true,
+        "access": "Prepared"
+      },
+      {
+        "name": "Drink the Blow",
+        "level": 1,
+        "school": "Abjuration",
+        "time": "Reaction",
+        "range": "15 ft",
+        "components": "S",
+        "duration": "Instantaneous",
+        "target": "You or one visible entity",
+        "summary": "Prevent 2d10 + 3",
+        "description": "React when the target would take damage. Consume 2d10 + 3 damage, minimum 1, before resistance or vulnerability. Divide prevention between damage types as you choose. Preventing damage from a hazard or enemy counts as feeding.",
+        "scaling": "Prevent another 1d10 per slot level above 1.",
+        "ritual": false,
+        "access": "Fixed"
+      }
+    ]
+  },
+  "contacts": [],
+  "assets": [],
+  "journal": [],
+  "ongoing": [],
+  "storage": []
+}
