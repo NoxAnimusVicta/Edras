@@ -28,9 +28,9 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Feed](https://noxanimusvicta.github.io/Edras/#abilities/actions/action-feed) can digest magic items. During combat, separate an item from its bearer before eating it individually. The Second Meal earns bonus XP once you eat more than half the corpse by mass. Equipment never counts. Devouring the entire body takes the remaining gear with it.
 
-[Second Stomach](https://noxanimusvicta.github.io/Edras/#reference/spells/original-3) can carry living passengers and extradimensional containers. Storage preserves the contents and grants no feeding benefits.
+[Second Stomach](https://noxanimusvicta.github.io/Edras/#reference/spells/original-3) takes willing passengers and extradimensional containers. To take a prisoner, choose Capture when casting [Swallow Whole](https://noxanimusvicta.github.io/Edras/#reference/spells/original-18). You need space for the target and its gear. Replenish each occupied chamber’s air every 12 hours and provide food and water as needed. Storage grants no feeding benefits.
 
-## Companion 1.0.6
+## Companion 1.0.7
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 
