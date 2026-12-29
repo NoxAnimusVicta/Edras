@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.5', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.6', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -69,7 +69,7 @@ function ref(view='levels'){
  const blocks=(list,id)=>list.map((x,i)=>row(id+'-'+i,x.name,'','',x.html)).join('')
  if(view==='features')return head+blocks(rules.features,'book')
  if(view==='appetites')return head+rules.paths.map((x,i)=>H(x.name)+blocks(x.features,'path'+i)+row('grants-'+i,'Appetite spells','Always prepared once granted','',rules.grants.map(y=>line('Level '+y[0],y[2+i]+' · slot '+y[1])).join(''))).join('')
- if(view==='spells')return head+H('Spell list')+rules.list.map(x=>row('list-'+x[0],+x[0]?'Level '+x[0]:'Cantrips','Fixed · '+x[2],'',P(x[1]))).join('')+H('Original spells')+blocks(rules.originals,'original')
+ if(view==='spells')return head+H('Spell list')+P('Stars mark original spells exclusive to Gluttony. A feature that explicitly steals or reproduces one can cross ranks, subject to its own limits.')+rules.list.map(x=>row('list-'+x[0],+x[0]?'Level '+x[0]:'Cantrips','Fixed · '+x[2],'',P(x[1]))).join('')+H('Original spells')+blocks(rules.originals,'original')
  return head+'<table class="table" aria-label="Class progression"><thead><tr>'+['Level','PB','Jaws','Reflex','Reach','Bite'].map((x,i)=>'<th><button data-sort="'+[0,1,3,4,5,6][i]+'">'+x+'</button></th>').join('')+'</tr></thead><tbody id="values">'+tableRows(rules.progress)+'</tbody></table>'+H('Spells & slots')+rules.progress.map((v,i)=>row('level-'+v[0],'Level '+v[0],v[2],'',line('Cantrips',v[7])+line('Prepared',v[8])+rules.slots[i].slice(1).map((n,s)=>Number(n)?line('Level '+(s+1)+' slots',n):'').join(''))).join('')
 }
 function tableRows(rows){return rows.map(r=>'<tr>'+[0,1,3,4,5,6].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'</tr>').join('')}

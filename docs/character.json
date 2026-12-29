@@ -1,5 +1,5 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -280,7 +280,7 @@
         "Mouth or free tendril",
         "Up to 1 lb",
         "15 ft",
-        "Eat exposed material within reach, including metal, stone, remains and magic items. Poison and curses can still affect you. If someone resists, Bite their gear against the higher of their AC and the object’s AC. Only the object takes damage. When it breaks, swallow up to 1 lb of pieces as part of the Bite. Use a Bite to break fixed material free.\n\nYou can digest larger objects in portions. Special destruction conditions still apply. At level 2 a whole enchantment can supply a temporary adaptation or a held portion. Digesting a magic item does not activate it."
+        "Eat exposed material within reach, including metal, stone, remains and magic items. Poison and curses can still affect you. In combat, separate gear from its bearer before eating it individually. You can eat a disarmed weapon within reach. After combat you can eat accessible gear directly off a corpse. Break fixed material free first.\n\nYou can digest larger objects in portions. Special destruction conditions still apply. At level 2 a whole enchantment can supply a temporary adaptation or a held portion. Digesting a magic item does not activate it."
       ],
       [
         "Unarmed strike",
@@ -305,7 +305,7 @@
       [
         "The Second Meal",
         "+25% personal combat XP",
-        "Consume more than half the defeated entity’s original body by mass, excluding equipment. Count portions eaten during combat. If you earned combat XP for defeating that individual, add a quarter of your share rounded down, once. A party kill qualifies. Bought kills, summoned fodder and quest XP do not. A 175 XP share becomes 218 XP.\n\nWhen your Bite kills an entity on your turn, spend a remaining eligible Reflex to consume the majority within reach immediately. Otherwise a free tendril takes 1 minute for Large or smaller, 10 minutes for Huge or 1 hour for Gargantuan. You may pause, resume and leave parts for salvage. Your meal includes everything worn, held or carried, including magic items. Set aside salvage in advance or divert eligible items into an active Second Stomach if they fit. Gear contributes no body mass or extra feeding triggers."
+        "Consume more than half the corpse by mass. Use the body at the start of combat. Gear never counts towards either weight. Count portions eaten during combat. If you earned combat XP for defeating that individual, add a quarter of your share rounded down, once. A party kill qualifies. Bought kills, summoned fodder and quest XP do not. A 175 XP share becomes 218 XP.\n\nWhen your Bite kills an entity on your turn, spend a remaining eligible Reflex to devour part or all of the corpse within reach immediately. Otherwise a free tendril takes 1 minute for Large or smaller, 10 minutes for Huge or 1 hour for Gargantuan. You may pause, resume and leave parts for salvage. Eating part of the corpse leaves the gear behind. Devouring the entire corpse includes everything worn, held or carried, including magic items. Set salvage aside first or divert it into an active Second Stomach if it fits. Stored items grant no feeding benefits."
       ],
       [
         "Spellcasting",

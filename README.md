@@ -26,9 +26,11 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Drink the Blow](https://noxanimusvicta.github.io/Edras/#abilities/spells/spell-drink-the-blow) feeds Nox whenever it prevents damage from an enemy or hazard. From Gluttony level 2, any type of damage consumed can supply a temporary Resistance. Each type takes one adaptation and protects against subsequent damage.
 
-[Feed](https://noxanimusvicta.github.io/Edras/#abilities/actions/action-feed) can digest magic items. The Second Meal takes worn and carried gear with the body. Set aside anything worth keeping or divert it into an active Second Stomach if it fits. Only body mass counts towards the XP bonus.
+[Feed](https://noxanimusvicta.github.io/Edras/#abilities/actions/action-feed) can digest magic items. During combat, separate an item from its bearer before eating it individually. The Second Meal earns bonus XP once you eat more than half the corpse by mass. Equipment never counts. Devouring the entire body takes the remaining gear with it.
 
-## Companion 1.0.5
+[Second Stomach](https://noxanimusvicta.github.io/Edras/#reference/spells/original-3) can carry living passengers and extradimensional containers. Storage preserves the contents and grants no feeding benefits.
+
+## Companion 1.0.6
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 
