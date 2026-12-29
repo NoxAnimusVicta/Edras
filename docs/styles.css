@@ -218,3 +218,11 @@ body.mapOpen{overflow:hidden}main.limit.atlasExpanded{position:fixed;z-index:25;
 .atlasExpanded .atlasTools{margin:0 0 5px}.atlasExpanded .atlasControls{padding:4px 0}
 @media(max-width:620px){.atlasTools{flex-direction:column;align-items:stretch;gap:8px}.atlasTools select{width:100%}.atlasControls{gap:5px}.atlasControls button{padding:0 8px}.atlasFrame{max-height:none}.atlasFind .search input{min-width:0}.atlasExpanded #atlasList{max-height:46dvh}}
 @media(max-height:480px){.atlasExpanded .atlasTools{flex-direction:row;align-items:center}.atlasExpanded .atlasTools select{width:45%}.atlasExpanded #atlasReadout{display:none}}
+
+.atlasExpanded #publicRecords,.atlasExpanded .townEntry{display:none}
+#publicRecords{margin:26px 0}#publicRecords details,.townEntry details{scroll-margin-top:100px;min-width:0}
+#publicRecords h3{margin-top:20px}#publicRecords .detail .detail{padding-inline:9px}
+#publicRecords button,.townEntry button{width:100%;text-align:left;white-space:normal;display:block;min-height:44px;margin:6px 0;padding:11px 14px;border:1px solid #ac89ce4d;background:#9c79d513;color:inherit;border-radius:10px;font-weight:600}
+#publicRecords button small,.townEntry button small{display:block;color:#c1afcf;margin-top:3px}
+.townEntry{margin:0 0 20px;line-height:1.55}.townEntry dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}.townEntry dd{margin:0}.townEntry dt{color:#c8abd9}
+#publicRecords summary div,.townEntry summary div{min-width:0;overflow-wrap:anywhere}

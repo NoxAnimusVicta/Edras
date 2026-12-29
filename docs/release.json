@@ -1,24 +1,24 @@
 {
-  "version": "1.0.16",
-  "characterVersion": "1.0.16",
+  "version": "1.0.17",
+  "characterVersion": "1.0.17",
   "throughEvent": "Character creation",
-  "rulesRevision": "2014 · Gluttony 16 · System map",
-  "builtUtc": "2026-12-29T15:17:15.057398+00:00",
+  "rulesRevision": "2014 · Gluttony 16 · Public Register",
+  "builtUtc": "2026-12-29T15:28:02.150171+00:00",
   "publicFiles": {
-    "app.js": "b6c7f12d1df4ff2f18233b63c5f72bad0950fd7f6c5b1d92c168a25b050acb45",
+    "app.js": "97ceb58e0b7f37dc9874109217138ad3e8e6a01fc6b3a91f1d748f3097feca2c",
     "art/crest.webp": "d94307bbb11548ea4870c4f78daeafa79ae27a00f4b0eecdb9ea8deac9fc52ab",
     "art/nox.jpg": "df2ac2788bc8cf534d64ca4aab5f93abf6c583fcece244e2efab35559c46694f",
-    "character.json": "d6eeda3992316eccf5c1b4b45b3d74646839c947964120870681ec925d0ad49f",
-    "class-reference.json": "a3b51d1ef971bf37c4aa62b01c73d094dc90383ee6a5f640da54af23a22b16f7",
+    "character.json": "969c3cd4d8e018807fcf4c34d439031400dd228c661f257d46a5921b9e0125d6",
+    "class-reference.json": "f42b6a538bf00acbf92c2d28183947588f5bbb5939cb34d6d54350e8d645a7e4",
     "icons.js": "091a2caa36f4420b9e964c1c1681c51ef2ae601afed9843a155cd3b76a05f074",
     "icons/edras-180.png": "08bc218dadb5b63eff68349bd096cb1c1cdf34f5e9ead42f4d952a36458d8a1c",
     "icons/edras-192.png": "40e0d962cd1edf3c32f37be96226c345ab3d88a457fcb462a6b95ac42e80649c",
     "icons/edras-512.png": "75c6a15bc1498ae73017349c874e970c302534ff16392f0f20961b861b27fe11",
-    "index.html": "540f7098fc5a19aec9e487f319e60cef357a5913f03ff5a02a6451f5778e42a8",
+    "index.html": "642ba46429bb4e8e5f04e5f8ab1c82df6a1ac3a318d1cceddff537e4905b9edf",
     "LUCIDE-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "manifest.webmanifest": "6d634c0056278ce65cf412534ee9541786fadb6dffa9fd9d7ecd040a32a23d61",
-    "styles.css": "85f0e35c289c846054dd6b9c9bd2471a7ae521c3368e68036db4b683f4170458",
-    "world.json": "20dc0d75e18bf149b7b2de25fd7b58cfa84beb7782de573e8491660679a6de39",
+    "styles.css": "ca340bbc5f2c71b6d59a4249d6a3f44513beec60fe8bd866a22d993d6c6cc742",
+    "world.json": "98a1bfef9b499f5da94a3cdc4bbb03f9472aacb52a8e161e3ef377f89e8228a1",
     "maps/edras.webp": "89e18c977adcea8a49bce840b0d3da5797a5cb62e641b86521b5504b540c89da",
     "maps/nations.webp": "277dffac09bf7a3d4db814ff62bee31e8cefa089b1114d630702aa7f6d4fa509",
     "maps/passages.webp": "681326d4854f5c384fad6d3790dc69cd8fdf880e9ac9072a2c502b8c59ea6fb2",
@@ -36,6 +36,6 @@
     "maps/region-12.webp": "33d515b45f5742deb80e4f59b79854daa23add8f691a73a3ab0096771c212fea",
     "maps/relief.webp": "0647baa0fb0802652ba7620d1a8e643a6721241e1159d91f3dac551b9fb8b267",
     "maps/rosamund.webp": "178fa1d54c0cf762d8e7312528dc05a3f3ce918235fcbb2fb6658a3aa4e2814d",
-    "sw.js": "440b48daf17db769a4906cced8201e58badddc1c6dcc72ecb91031958aaf0362"
+    "sw.js": "be1601678a926663e3ab629474823e79ab77e4552dcdba8483200915407db21d"
   }
 }

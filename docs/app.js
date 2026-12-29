@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.16', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.17', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -63,7 +63,7 @@ function atlasView(){
  return '<div class="atlasTools"><label for="mapSheet" class="srMap">Chart</label><select id="mapSheet">'+a.maps.map(m=>'<option value="'+m.key+'">'+esc(m.title)+'</option>').join('')+'</select><div class="atlasFind">'+search('atlasQuery','Find a settlement or trade')+'<div id="atlasList" hidden></div></div></div>'+
  '<div class="atlasFrame" id="viewportMap" tabindex="0" role="group" aria-label="Map of Edras. Use the arrow keys to pan, plus and minus to zoom."><img draggable="false" id="chart"><i id="atlasPin" hidden></i><span id="atlasWait" role="status">Loading chart…</span></div>'+
  '<div class="atlasControls"><button id="fitMap">Whole chart</button><span id="atlasZoom"></span><button id="lessMap" aria-label="Zoom out">−</button><button id="moreMap" aria-label="Zoom in">+</button><button id="bigMap" aria-label="Expand map">'+ico('Maximize2')+'</button></div>'+
- '<div id="atlasReadout" aria-live="polite"></div>'+
+ '<div id="atlasReadout" aria-live="polite"></div><section id="publicRecords"></section>'+
  '<details id="atlasGuide"><summary><div><strong>How the System maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
 }
 function mountAtlas(id){
@@ -92,14 +92,61 @@ function mountAtlas(id){
   $('atlasZoom').textContent=Number(zoom.toFixed(1))+'×'
   $('lessMap').disabled=zoom<=1;$('moreMap').disabled=zoom>=24
  }
+function register(){
+  const profiles=$('publicRecords'),ci=selected?.region||map.region||0
+  const jump=(id,name,info='')=>'<button type="button" data-pin="'+id+'"><b>'+esc(name)+'</b><small>'+esc(info)+'</small></button>'
+  const summaries=xs=>xs.map(e=>P(e.date+' · '+e.text)).join('')
+  const notes=a.reports.slice().reverse()
+  const guild=g=>row('public-'+g.id,g.name,g.info,'',P(g.desc)+g.people.map(p=>row('public-'+p.id,p.name,p.role+' · '+p.info,'',P(p.detail)+(p.bio?P(p.bio):''))).join(''))
+  const country=(n,i)=>{
+   const group=a.groups.filter(g=>g.nation===n.short)
+   return row('public-'+n.id,n.name,n.info,'',
+    jump(n.capital,'Locate '+n.info.split(' · ')[0],'Capital')+summaries(notes.filter(e=>e.regions.includes(i+1)).slice(0,8))+
+    n.parts.map(([label,s])=>'<h3>'+esc(label)+'</h3>'+P(s)).join('')+H('Guilds & adventurers')+group.map(guild).join('')+
+    H('Dungeons')+n.dungeons.map(b=>jump(b.place,b.name,b.info+' · '+b.kind+' · '+b.rank)).join('')+
+    '<button data-region="'+(i+1)+'">Open regional map</button>')
+  }
+  const order=a.countries.map((n,i)=>i).sort((i,j)=>(j+1===ci)-(i+1===ci))
+  profiles.innerHTML='<div class="eyebrow">Public Register · '+esc(a.date)+'</div>'+
+    (notes.length?row('dispatches','Recent reports',notes[0].date,'',summaries(notes.slice(0,30))):'')+
+    H('The Twelve Nations')+order.map(i=>country(a.countries[i],i)).join('')
+  profiles.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return
+   if(b.dataset.pin)locate(a.stops.find(t=>t.id===b.dataset.pin))
+   if(b.dataset.region){selected=null;loadChart(a.maps[Number(b.dataset.region)+4].key)}
+   box.scrollIntoView({block:'center'})
+  }
+  if(selected){
+   const t=selected,n=a.countries[ci-1],ds=n.dungeons.filter(d=>d.place===t.id)
+   const wrap=document.createElement('div');wrap.className='townEntry'
+   wrap.innerHTML=P(t.desc)+P(t.access)+(t.residents?line('Residents',t.residents.toLocaleString('en-US')):'')+
+    '<dl><dt>Market area</dt><dd>'+esc(t.district)+'</dd><dt>Local trade</dt><dd>'+esc(t.supply)+'</dd><dt>In demand</dt><dd>'+esc(t.need)+'</dd></dl>'+
+    summaries(notes.filter(e=>e.stops.includes(t.id)))+
+    (t.near?jump(t.near,'Nearby market',a.stops.find(s=>s.id===t.near).name):'')+
+    (t.wards?row('wards','City wards','Ravenport','',paragraphs(t.extra)+t.wards.map(w=>P(w.name+' · '+w.desc)).join('')):'')+
+    (ds.length?row('local-dungeons','Dungeons',ds.length+' recorded','',ds.map(b=>line(b.name,b.kind+' · '+b.rank)).join('')):'')+
+    '<button id="profileNav">'+esc(n.name)+' · Public Register</button>'
+   info.append(wrap)
+   wrap.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.pin){locate(a.stops.find(s=>s.id===b.dataset.pin));box.scrollIntoView({block:'center'})}}
+   $('profileNav').onclick=()=>openRecord(n.id)
+  }
+ }
+ function openRecord(rid){
+  const el=$('public-'+rid)
+  if(!el)return
+  for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
+  requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
+ }
+
  function readout(){
   if(!selected){
    info.innerHTML=hint(map.note+' Tap a settlement marker or search by name. Pinch to zoom and drag to move.')
-   return
+   register();return
   }
   const t=selected,r=a.maps.find(m=>m.region===t.region)
   const known=world.encounters.places.find(p=>p.id===t.id||p.mapId===t.id)
   info.innerHTML='<div class="atlasPlace"><div><div class="eyebrow">'+esc(t.kind)+' · '+esc(r.title)+'</div><h2>'+esc(t.name)+'</h2><p>'+esc(t.trade)+'</p></div><button id="dismissPin" aria-label="Clear selection">×</button></div><div class="atlasLinks"><button id="centrePin">Centre</button><button id="regionPin">'+(map.region?'World chart':'Regional chart')+'</button>'+(known?'<a href="#world/places/'+esc(known.id)+'">Visit notes</a>':'')+'</div>'
+  register()
   $('centrePin').onclick=focusPin
   $('regionPin').onclick=()=>loadChart(map.region?'nations':r.key)
   $('dismissPin').onclick=()=>{selected=null;paint();readout()}
@@ -140,13 +187,14 @@ function mountAtlas(id){
   const q=norm(query.value)
   list.hidden=!q
   if(!q)return
-  const found=a.stops.filter(t=>norm(t.name+' '+t.trade).includes(q)).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name))
+  const found=a.stops.filter(t=>norm(t.name+' '+t.trade+' '+t.need+' '+t.district+' '+t.desc).includes(q)).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name))
   list.replaceChildren()
-  for(const t of found){
+  for(const t of found.slice(0,60)){
    const b=document.createElement('button')
    b.innerHTML=esc(t.name)+'<small>'+esc(a.maps.find(m=>m.region===t.region).title)+' · '+esc(t.trade)+'</small>'
    b.onclick=()=>locate(t);list.append(b)
   }
+  if(found.length>60)list.append('Showing 60 of '+found.length+'. Refine the search for more.')
   if(!found.length)list.textContent='No surveyed settlement matches.'
  }
  query.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click();if(e.key==='Escape')list.hidden=true}
@@ -202,6 +250,7 @@ function mountAtlas(id){
  const observer=new ResizeObserver(paint);observer.observe(box)
  atlasCleanup=()=>{observer.disconnect();document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);main.classList.remove('atlasExpanded');document.body.classList.remove('mapOpen')}
  loadChart(key(id)?id:'nations')
+ if(id&&!selected&&!key(id))openRecord(id)
 }
 
 function worldView(view='atlas'){
@@ -246,8 +295,16 @@ function render(tab,view){
 }
 function buildIndex(){
  const push=(name,context,path,detail='')=>searchIndex.push([name,context,path,detail])
+ for(const n of world.atlas.countries){
+  push(n.name,'Public Register · Nation','world/atlas/'+n.id,n.info)
+  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.place)
+ }
+ for(const g of world.atlas.groups){
+  push(g.name,'Public Register · '+g.nation,'world/atlas/'+g.id,g.info)
+  for(const p of g.people)push(p.name,p.role+' · '+g.name,'world/atlas/'+p.id)
+ }
  for(const m of world.atlas.maps)push(m.title,'System map · Chart','world/atlas/'+m.key)
- for(const p of world.atlas.stops)push(p.name,'System map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade)
+ for(const p of world.atlas.stops)push(p.name,'System map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade+' '+p.need+' '+p.district)
  for(const [kind,items] of Object.entries(world.encounters))for(const x of items)push(x.name,'Nox · '+x.firstSeen,'world/'+kind+'/'+x.id,x.desc)
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
  push(pc.background.name,'Background · '+pc.background.feature,'character/training/background')
@@ -270,8 +327,8 @@ function results(input,output,scope=''){
  if(scope){$('directory').hidden=!!q;output.hidden=!q}
  if(!q){output.innerHTML='';return}
  const rows=searchIndex.filter(([a,b,c,detail])=>c.startsWith(scope)&&norm(a+' '+b+' '+detail).includes(q))
- rows.sort((a,b)=>Number(norm(b[0]).includes(q))-Number(norm(a[0]).includes(q)))
- output.innerHTML=rows.length?rows.map(([a,b,c])=>'<a class="result" href="#'+c+'"><strong>'+esc(a)+'</strong><small>'+esc(b)+'</small></a>').join(''):hint('No matches found.')
+ rows.sort((a,b)=>Number(norm(b[0])===q)-Number(norm(a[0])===q)||Number(norm(b[0]).startsWith(q))-Number(norm(a[0]).startsWith(q)))
+ output.innerHTML=rows.length?rows.slice(0,80).map(([a,b,c])=>'<a class="result" href="#'+c+'"><strong>'+esc(a)+'</strong><small>'+esc(b)+'</small></a>').join(''):hint('No matches found.')
 }
 function remember(){
  if(!here||!pc)return
