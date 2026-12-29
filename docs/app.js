@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.9', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.10', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -34,14 +34,14 @@ function character(){
  row('skills','Skills',pc.skills.join(' · '),'',skills,'ScrollText')+
  row('proficiency','Training & languages',pc.languages.join(' · '),'',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages',pc.languages.join(' · '))+line('Background',pc.background.name),'BookOpen')+
  row('background',pc.background.name,'Background · '+pc.background.feature,'',line('Skills',pc.background.skills.join(' · '))+line('Languages',pc.background.languages.join(' · '))+P(pc.background.description),'BookOpen')+
- '</section><section>'+H('Gluttony')+line('Tendrils',pc.tendrils+' · '+pc.reach+' ft reach')+line('Feeding Reflex',pc.reflexes+' per turn')+line('Spell attack',sign(pc.spellAttack))+line('Spell save DC',pc.dc)+slotLine()+link('abilities','View actions & spells','Sparkles')+H('Condition')+line('Current state',pc.conditions.join(', ')||'Healthy')+line('Temporary HP',pc.temp)+line('Hit dice',pc.hd+' / 1d8')+line('Passive Perception',pc.passive)+line('Concentration',pc.concentration||'None')+'</section></div>'
+ '</section><section>'+H('Gluttony')+line('Tendrils',pc.tendrils+' · '+pc.reach+' ft reach')+line('Feeding Reflex',pc.reflexes+' per turn')+line('Adaptations',pc.level===1?'Record only':rules.progress[pc.level-1][5]+' spaces')+line('Spell attack',sign(pc.spellAttack))+line('Spell save DC',pc.dc)+slotLine()+link('abilities','View actions & spells','Sparkles')+H('Condition')+line('Current state',pc.conditions.join(', ')||'Healthy')+line('Temporary HP',pc.temp)+line('Hit dice',pc.hd+' / 1d8')+line('Passive Perception',pc.passive)+line('Concentration',pc.concentration||'None')+'</section></div>'
 }
 function slotLine(){return '<div class="line"><span>Level 1 slots</span><b>'+[0,1].map(i=>'<i class="'+(pc.slots[0]>i?'on':'')+'"></i>').join('')+' '+pc.slots[0]+' / 2</b></div>'}
 const digestionPath=()=> 'reference/features/book-'+rules.features.findIndex(x=>x.name.endsWith('· Digestion'))
 function spell(s){return row('spell-'+slug(s.name),s.name,s.access+' · '+s.time+' · '+s.range,s.summary,
  '<div class="info">'+line('School',s.school)+line('Casting time',s.time)+line('Range',s.range)+line('Components',s.components)+line('Target',s.target)+line('Duration',s.duration)+'</div>'+P(s.description)+(s.scaling?P(s.scaling):'')+(s.name==='Drink the Blow'?link(digestionPath(),'Level 2 · Digestion','BookOpenText'):''),'Sparkles')}
 function abilities(view='actions'){
- const tops=title('Abilities','Sin of Gluttony',link('reference','Class book','BookOpenText'))+'<div class="info">'+slotLine()+line('Concentration',pc.concentration||'None')+line('Spell attack',sign(pc.spellAttack))+line('Save DC',pc.dc)+'</div>'
+ const tops=title('Abilities','Sin of Gluttony',link('reference','Class book','BookOpenText'))+'<div class="info">'+slotLine()+line('Concentration',pc.concentration||'None')+line('Adaptations',pc.level===1?'Record only':rules.progress[pc.level-1][5]+' spaces')+line('Spell attack',sign(pc.spellAttack))+line('Save DC',pc.dc)+'</div>'
  return tops+chooser('abilities',[['actions','Actions'],['features','Features'],['spells','Spells']],view)+
  (view==='spells'?H('Cantrips')+pc.spells.filter(s=>!s.level).map(spell).join('')+H('Level 1 spells')+pc.spells.filter(s=>s.level).map(spell).join(''):
  view==='features'?H('Class, race & background')+pc.features.map(([n,s,d])=>row('feature-'+slug(n),n,s,'',P(d))).join(''):
@@ -67,12 +67,13 @@ function worldView(view='people'){
 function ref(view='levels'){
  const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class reference · SSS','<button id="emblem" aria-label="View the Gluttony emblem" aria-haspopup="dialog"><img src="./icons/edras-192.png" alt=""></button>')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
  const blocks=(list,id)=>list.map((x,i)=>row(id+'-'+i,x.name,'','',x.html)).join('')
- if(view==='features')return head+blocks(rules.features,'book')
+ const swaps=row('preparations','Preparing adaptations','Rest choices, swaps and instant manifestation','',rules.preparation)
+ if(view==='features')return head+swaps+blocks(rules.features,'book')
  if(view==='appetites')return head+rules.paths.map((x,i)=>H(x.name)+blocks(x.features,'path'+i)+row('grants-'+i,'Appetite spells','Always prepared once granted','',rules.grants.map(y=>line('Level '+y[0],y[2+i]+' · slot '+y[1])).join(''))).join('')
- if(view==='spells')return head+H('Spell list')+P('Stars mark original spells exclusive to Gluttony. A feature that explicitly steals or reproduces one can cross ranks, subject to its own limits.')+rules.list.map(x=>row('list-'+x[0],+x[0]?'Level '+x[0]:'Cantrips','Fixed · '+x[2],'',P(x[1]))).join('')+H('Original spells')+blocks(rules.originals,'original')
- return head+'<table class="table" aria-label="Class progression"><thead><tr>'+['Level','PB','Jaws','Reflex','Reach','Bite'].map((x,i)=>'<th><button data-sort="'+[0,1,3,4,5,6][i]+'">'+x+'</button></th>').join('')+'</tr></thead><tbody id="values">'+tableRows(rules.progress)+'</tbody></table>'+H('Spells & slots')+rules.progress.map((v,i)=>row('level-'+v[0],'Level '+v[0],v[2],'',line('Cantrips',v[7])+line('Prepared',v[8])+rules.slots[i].slice(1).map((n,s)=>Number(n)?line('Level '+(s+1)+' slots',n):'').join(''))).join('')
+ if(view==='spells')return head+H('Spell list')+P('Stars mark original spells exclusive to Gluttony. A feature that explicitly steals or reproduces one can cross ranks, subject to its own limits.')+rules.list.map(x=>row('list-'+x[0],+x[0]?'Level '+x[0]:'Cantrips','Fixed · '+x[2],'',P(x[1]))).join('')+row('record-spells','Spells from your record','Additional preparations','',rules.recordSpells)+H('Original spells')+blocks(rules.originals,'original')
+ return head+swaps+hint('Adaptations are prepared spaces. Retracting a power keeps its space occupied.')+'<div class="progressGrid"><table class="table" aria-label="Class progression"><thead><tr>'+['Level','Jaws','Reflex','Adaptations','Reach','Bite'].map((x,i)=>'<th><button data-sort="'+[0,3,4,5,6,7][i]+'">'+x+'</button></th>').join('')+'</tr></thead><tbody id="values">'+tableRows(rules.progress)+'</tbody></table></div>'+H('Level details & spell slots')+rules.progress.map((v,i)=>row('level-'+v[0],'Level '+v[0],v[2],'',line('Proficiency',v[1])+line('Adaptation spaces',v[5])+line('Rest',+v[0]===1?'Record only':+v[0]<7?'Long':'Short or Long')+line('On your turn',+v[0]<13?'No swaps':+v[0]<15?'Action · one':+v[0]<18?'Bonus Action · one':'Bonus Action · up to three')+line('Cantrips',v[8])+line('Prepared spells',v[9])+rules.slots[i].slice(1).map((n,s)=>Number(n)?line('Level '+(s+1)+' slots',n):'').join(''))).join('')
 }
-function tableRows(rows){return rows.map(r=>'<tr>'+[0,1,3,4,5,6].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'</tr>').join('')}
+function tableRows(rows){return rows.map(r=>'<tr>'+[0,3,4,5,6,7].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'</tr>').join('')}
 function journal(){
  const v=pc.vision
  return title('Journal','Campaign record')+H('Before the first session')+
@@ -118,6 +119,7 @@ function buildIndex(){
  }
  rules.originals.forEach((x,i)=>push(x.name,'Gluttony · Full reference','reference/spells/original-'+i))
  push('Damage Resistance','Digestion · Gluttony level 2',digestionPath())
+ push('Preparing adaptations','Gluttony · Full reference','reference/levels/preparations',rules.preparation)
  rules.features.forEach((x,i)=>push(x.name,'Gluttony · Full reference','reference/features/book-'+i))
 }
 function results(input,output,scope=''){
@@ -240,7 +242,7 @@ function bind(){
    const dir=s.parentNode.getAttribute('aria-sort')==='ascending'?-1:1
    main.querySelectorAll('th').forEach(c=>c.removeAttribute('aria-sort'))
    s.parentNode.setAttribute('aria-sort',dir===1?'ascending':'descending')
-   const val=r=>col===6?r[6].split('d').map(Number).reduce((a,b)=>a*(b+1)/2):parseInt(r[col],10)
+   const val=r=>col===7?r[7].split('d').map(Number).reduce((a,b)=>a*(b+1)/2):parseInt(r[col],10)
    $('values').innerHTML=tableRows([...rules.progress].sort((a,b)=>dir*(val(a)-val(b))))
   }
  })

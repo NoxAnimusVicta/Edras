@@ -32,7 +32,7 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Native adaptations](https://noxanimusvicta.github.io/Edras/#reference/features/book-4) use the strongest eligible version of the ability in the source’s lineage. Full strength unlocks when Gluttony level reaches the source’s CR, or at Gluttony 20 for any higher CR. An ancient red dragon’s Fire Breath develops at levels 4, 10, 17 and 20. [A Place at the Table](https://noxanimusvicta.github.io/Edras/#reference/spells/original-4) can take a memory from an Incapacitated target. The [Court budget](https://noxanimusvicta.github.io/Edras/#reference/spells/original-12) covers adventurers and other entities together. Each servant keeps its full abilities.
 
-## Companion 1.0.9
+## Companion 1.0.10
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 
@@ -41,3 +41,6 @@ To install on iPhone, open the companion in Safari, choose Share, then Add to Ho
 The public site is a read-only edition. GitHub Pages serves the docs directory on main. Character state lives in character.json, the Gluttony rules in class-reference.json and the public directory in world.json. The release manifest lists the current files and their checksums.
 
 To preview locally, serve docs through a static web server. There are no runtime dependencies. The 2014 Player’s Handbook is the base rules reference. Edras uses its own class rules and components. Spell summaries are written for the campaign. Lucide icons are distributed under the [included licence](docs/LUCIDE-LICENSE.txt).
+
+
+Prepared adaptations manifest instantly. See the [level table and swap rules](https://noxanimusvicta.github.io/Edras/#reference/levels/preparations).

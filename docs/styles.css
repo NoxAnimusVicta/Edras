@@ -181,3 +181,13 @@ dialog:has(#panel>img) #panel{padding:0}
 .awakening svg:last-child{margin-left:auto;width:16px;color:var(--muted)}
 .notice{padding:18px 0 2px}
 .notice h3{margin:6px 0 18px;font-size:clamp(23px,6vw,32px)}
+
+.progressGrid{overflow-x:auto}
+.progressGrid td,.progressGrid th{padding-inline:3px}
+.progressGrid td:nth-child(4){color:var(--lav);font-weight:700}
+.progressGrid th button{font-size:11px;letter-spacing:0;text-transform:none;padding:0}
+#preparations .detail table{table-layout:auto;overflow-wrap:anywhere}
+#preparations .detail th,#preparations .detail td{font-size:12px;letter-spacing:0;white-space:normal;text-transform:none}
+#preparations .detail th:first-child{width:18%}
+.detail h4{color:var(--lav);margin:20px 0 8px}
+@media(max-width:420px){.progressGrid td,.progressGrid th{padding-inline:2px;white-space:nowrap}.progressGrid td{font-size:13px}.progressGrid th button{font-size:10px}}
