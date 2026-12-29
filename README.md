@@ -12,6 +12,8 @@ Nox is a human adventurer who awakened with the Sin of Gluttony. At first level,
 | --- | --- | --- | --- | --- | --- |
 | 13 | 11 | 14 | 16 | 11 | 14 |
 
+Nox speaks, reads and writes Common and Elvish. The System chose Elvish as his additional human language. [The vision between worlds](https://noxanimusvicta.github.io/Edras/#journal/origin/vision) records what Hercules shows people as they cross from Earth.
+
 Nox begins with 10 hit points and unarmoured AC 10, wearing a shirt and tracksuit pants. Gluttony uses Intelligence for spellcasting and grants proficiency in Constitution and Intelligence saving throws.
 
 ## Rules
@@ -22,7 +24,7 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Drink the Blow](https://noxanimusvicta.github.io/Edras/#abilities/spells/spell-drink-the-blow) feeds Nox whenever it prevents damage from an enemy or hazard. From Gluttony level 2, any type of damage consumed can supply a temporary Resistance. Each type takes one adaptation and protects against subsequent damage.
 
-## Companion 1.0.2
+## Companion 1.0.3
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon. The public register and atlas describe Edras independently of the people Nox has met or the places he has visited.
 

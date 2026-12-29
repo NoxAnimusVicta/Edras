@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.2', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.3', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -32,7 +32,7 @@ function character(){
  '<div class="stats">'+stat('Shield','Armour class',pc.ac)+stat('Footprints','Speed',pc.speed+' ft')+stat('Zap','Initiative',sign(pc.initiative))+stat('Dices','Proficiency',sign(pc.pb))+'</div>'+
  '<div class="cols"><section>'+H('Ability scores')+'<table aria-label="Abilities and saving throws"><thead><tr><th>Ability</th><th>Score</th><th>Mod</th><th>Save</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note legend"><span class="prof">Proficient</span></p>'+
  row('skills','Skills',pc.skills.join(' · '),'',skills,'ScrollText')+
- row('proficiency','Training & languages','Human · Gluttony','',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages','Common · one undecided')+line('Background','Unassigned'),'BookOpen')+
+ row('proficiency','Training & languages',pc.languages.join(' · '),'',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages',pc.languages.join(' · '))+line('Background','Unassigned'),'BookOpen')+
  '</section><section>'+H('Gluttony')+line('Tendrils',pc.tendrils+' · '+pc.reach+' ft reach')+line('Feeding Reflex',pc.reflexes+' per turn')+line('Spell attack',sign(pc.spellAttack))+line('Spell save DC',pc.dc)+slotLine()+link('abilities','View actions & spells','Sparkles')+H('Condition')+line('Current state',pc.conditions.join(', ')||'Healthy')+line('Temporary HP',pc.temp)+line('Hit dice',pc.hd+' / 1d8')+line('Passive Perception',pc.passive)+line('Concentration',pc.concentration||'None')+'</section></div>'
 }
 function slotLine(){return '<div class="line"><span>Level 1 slots</span><b>'+[0,1].map(i=>'<i class="'+(pc.slots[0]>i?'on':'')+'"></i>').join('')+' '+pc.slots[0]+' / 2</b></div>'}
@@ -72,6 +72,14 @@ function ref(view='levels'){
  return head+'<table class="table" aria-label="Class progression"><thead><tr>'+['Level','PB','Jaws','Reflex','Reach','Bite'].map((x,i)=>'<th><button data-sort="'+[0,1,3,4,5,6][i]+'">'+x+'</button></th>').join('')+'</tr></thead><tbody id="values">'+tableRows(rules.progress)+'</tbody></table>'+H('Spells & slots')+rules.progress.map((v,i)=>row('level-'+v[0],'Level '+v[0],v[2],'',line('Cantrips',v[7])+line('Prepared',v[8])+rules.slots[i].slice(1).map((n,s)=>Number(n)?line('Level '+(s+1)+' slots',n):'').join(''))).join('')
 }
 function tableRows(rows){return rows.map(r=>'<tr>'+[0,1,3,4,5,6].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'</tr>').join('')}
+function journal(){
+ const v=pc.vision
+ return title('Journal','Campaign record')+H('Before the first session')+
+ row(v.id,v.name,'Divine vision · '+v.source,'',P(v.intro)+
+ v.scenes.map(([topic,body])=>'<h3>'+esc(topic)+'</h3>'+P(body)).join('')+
+ link('world/places','Explore the atlas','Globe'),'BookOpen')+
+ hint('Character creation · No sessions recorded.')
+}
 function render(tab,view){
  switch(tab){
  case 'abilities':return abilities(view)
@@ -79,13 +87,15 @@ function render(tab,view){
  case 'reference':return ref(view)
  case 'world':return worldView(view)
  case 'assets':return title('Assets','Holdings')+empty('Landmark','No holdings recorded','Nox has no property, mounts, vehicles or shared stores at character creation.')+link('inventory','Personal inventory','Backpack')
- case 'journal':return title('Journal','Campaign record')+empty('Feather','Before the first session','Character creation is the latest checkpoint. No story events have been played.')
+ case 'journal':return journal()
  default:return character()
  }
 }
 function buildIndex(){
  const push=(name,context,path)=>searchIndex.push([name,context,path])
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
+ push('Languages',pc.languages.join(' · '),'character/training/proficiency')
+ push(pc.vision.name,'Journal · '+pc.vision.source+' · Crossing from Earth','journal/origin/'+pc.vision.id)
  for(const [v] of pc.actions)push(v,'Actions','abilities/actions/action-'+slug(v))
  for(const [v] of pc.features)push(v,'Features','abilities/features/feature-'+slug(v))
  for(const s of pc.spells)push(s.name,s.access+' · '+s.school,'abilities/spells/spell-'+slug(s.name))

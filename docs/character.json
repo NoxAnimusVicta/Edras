@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -64,6 +64,38 @@
       "cp": 0
     },
     "portrait": "./art/nox.jpg",
+    "languages": [
+      "Common",
+      "Elvish"
+    ],
+    "vision": {
+      "id": "vision",
+      "name": "The vision between worlds",
+      "source": "Hercules",
+      "intro": "Between Earth and Edras, you dream of the War in Heaven. You hear Hercules telling the story as you watch it happen, like the opening cinematic of a game. You can recall almost every image and every word.",
+      "scenes": [
+        [
+          "The War in Heaven",
+          "The fighting threatened Earth. Hercules carried the war away and used its power to create a new universe. It cost him much of his strength. Edras, the Dungeons and the System have existed together for more than a thousand years."
+        ],
+        [
+          "The twelve nations",
+          "Hercules shows you the lands and peoples of Edras. In Rosamund, the Greywater runs through Ravenport. Beyond the eastern road lie the dwarven foundries of Keld. Elves, dwarves and other peoples hold territories of their own. In many human settlements, ancestry affects where you can live and who will hire you."
+        ],
+        [
+          "Gods and worship",
+          "The gods can walk among mortals. Most people worship a pantheon and favour a few of its gods. A god’s power depends on worshippers. Adventurers often honour Hercules as their patron."
+        ],
+        [
+          "Dungeons and guilds",
+          "A Dungeon entrance can look as ordinary as the apple tree at Bellwick. Beyond it lies the Hundred-Mile Stair, with countries of its own. Guilds organise expeditions, take contracts and buy the materials adventurers bring back. A guild badge records your reputation. Class rank measures potential."
+        ],
+        [
+          "The Call",
+          "After you wake, the System offers you a class. You can decline. If you accept, you begin at level 1. Think of the word Status to see your sheet. Open Abilities to check how a power works. Use Party to share information with companions. The Journal records quests and commitments. Combat and System quests earn experience. Use Advance when you gain a level."
+        ]
+      ]
+    },
     "pb": 2,
     "maxHp": 10,
     "ac": 10,
@@ -257,7 +289,7 @@
       [
         "Human",
         "Standard human · Medium",
-        "Your six ability scores already include the human increase of 1 each. Your walking speed is 30 feet. You speak, read and write Common. Your additional language is undecided."
+        "Your six ability scores already include the human increase of 1 each. Your walking speed is 30 feet. You speak, read and write Common and Elvish. The System chose Elvish as your additional human language because of your affinity for elves."
       ]
     ],
     "spells": [
