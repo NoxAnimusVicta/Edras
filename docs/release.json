@@ -1,24 +1,24 @@
 {
-  "version": "1.0.13",
-  "characterVersion": "1.0.13",
+  "version": "1.0.14",
+  "characterVersion": "1.0.14",
   "throughEvent": "Character creation",
-  "rulesRevision": "2014 · Gluttony 16 · The Ravenous Court",
-  "builtUtc": "2026-12-29T13:19:51.143496+00:00",
+  "rulesRevision": "2014 · Gluttony 16 · Soul sense",
+  "builtUtc": "2026-12-29T14:04:01.428957+00:00",
   "publicFiles": {
-    "app.js": "d27e8071188ce3243ef49702366e7252740f85d3c0953a3a1833dd5e905c5a94",
+    "app.js": "d860cc3b5ae5690bb30689e309a5718afe48fb528bded6c653587da83cc9b5b9",
     "art/crest.webp": "d94307bbb11548ea4870c4f78daeafa79ae27a00f4b0eecdb9ea8deac9fc52ab",
     "art/nox.jpg": "df2ac2788bc8cf534d64ca4aab5f93abf6c583fcece244e2efab35559c46694f",
-    "character.json": "74e83ba52cc1d5baa1dda32cc03c59d35025a60a5de95a95409320ae5ac47cf7",
-    "class-reference.json": "7a849061cbee3a8c6972ef8c4d9b5ef9c5d852d3ac3d0f42cee453256f0e8294",
+    "character.json": "6426131d21dc10df784390d70c586c390bdefb8a843f112bffab5e0557313393",
+    "class-reference.json": "db2c8e4a5a85157d5752edf817ae908b44d09b6bdd4457300d683fa196f33c84",
     "icons.js": "091a2caa36f4420b9e964c1c1681c51ef2ae601afed9843a155cd3b76a05f074",
     "icons/edras-180.png": "08bc218dadb5b63eff68349bd096cb1c1cdf34f5e9ead42f4d952a36458d8a1c",
     "icons/edras-192.png": "40e0d962cd1edf3c32f37be96226c345ab3d88a457fcb462a6b95ac42e80649c",
     "icons/edras-512.png": "75c6a15bc1498ae73017349c874e970c302534ff16392f0f20961b861b27fe11",
-    "index.html": "1815ab5fd3d31caac35b4345674ab37797b08b85cfb8414dd3a4f89dc2e08e15",
+    "index.html": "6ee50cd195ee8a35f7b63612a812ae6c5fd78997807cd8df8902bf693820840e",
     "LUCIDE-LICENSE.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "manifest.webmanifest": "6d634c0056278ce65cf412534ee9541786fadb6dffa9fd9d7ecd040a32a23d61",
     "styles.css": "754fda295dcc9a70e1fe049ebafcf59997e9bba713e297a82601a864e767119d",
-    "world.json": "44420a2501a2942c39adc565997946b81197eff304971d043a023d4210ac7be5",
-    "sw.js": "2fef4ad11c4ac21f8bc8ab6329785feb24453f535ee2997408d95e486e566b57"
+    "world.json": "7b84d9bcf3712dce44532e05e4d49dc2588650647a0fb5f4ba0148f491dcfb46",
+    "sw.js": "f0d4b4de59e62a064dcbc616c1092c151396f49b86fd95c6c3bdc2a080c80e73"
   }
 }

@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.13', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.14', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -52,17 +52,19 @@ function inventory(view='carried'){
  return title('Inventory','Personal belongings','<div class="coin">'+ico('Coins')+g.gp+' gp</div>')+chooser('inventory',[['carried','On you'],['storage','Storage']],view)+
  (view==='storage'?empty('Backpack','No stored belongings','Nox has no recorded storage locations.'):H('Clothing')+pc.items.map(o=>row(o.id,o.name,'Worn','× '+o.quantity,P('Worn at character creation. Ordinary clothing provides no armour bonus.'),'Shirt')).join('')+H('Equipment')+line('Armour','Unarmoured · AC 10')+line('Carried weapons','None')+line('Attunement','0 / 3')+line('Purse',g.gp+' gp · '+g.sp+' sp · '+g.cp+' cp'))
 }
-function group(g){
- return row(g.id,g.name,g.info,g.id==='independent'?'':g.nation,P(g.desc)+g.people.map(p=>row(p.id,p.name,p.role,'',P(p.info)+P(p.detail)+(p.bio?P(p.bio):''))).join(''),'Users')
-}
-function nation(n){
- return row(n.id,n.name,n.info.split(' · ')[0],n.places.length+' places',P(n.info)+P(n.desc)+H('Settlements')+n.places.map(p=>row(p.id,p.name,p.kind,'',P(p.info)+(p.desc?P(p.desc):'')+(p.wards||[]).map(w=>row(w.id,w.name,w.site,'',P(w.desc))).join(''))).join('')+H('Dungeons')+n.dungeons.map(x=>row(x.id,x.name,x.kind,'Rank '+x.rank,P('Entrance · '+x.info))).join(''),'MapPin')
+const paragraphs=s=>s.split('\n\n').map(P).join('')
+function encounter(x){
+ const art=x.art?'<img loading="lazy" style="max-width:100%;height:auto" src="'+esc(x.art)+'" alt="'+esc(x.alt||x.name)+'">':''
+ return row(x.id,x.name,x.firstSeen,'',art+paragraphs(x.desc))
 }
 function worldView(view='people'){
- let head=title('World','Edras')+chooser('world',[['people','People'],['places','Places'],['ongoing','Ongoing']],view)
+ const head=title('World','Nox’s record')+chooser('world',[['people','People'],['places','Places'],['ongoing','Ongoing']],view)
  if(view==='ongoing')return head+empty('ScrollText','No active commitments','No contracts, promises or System quests have been recorded.')
- const ppl=view==='people'
- return head+hint(ppl?'Public register · Grouped by affiliation. Nox has no personal contacts recorded yet.':'Public atlas · 12 nations, 249 settlements and 120 Dungeons. Visits have yet to be recorded.')+search('filter',ppl?'Find a person or guild':'Find a settlement, district or Dungeon')+'<div id="results" hidden></div><div id="directory">'+(ppl?world.groups.map(group):world.nations.map(nation)).join('')+'</div>'
+ const people=view==='people'
+ const entries=world.encounters[view].map(encounter)
+ if(!entries.length)return head+empty(people?'Users':'MapPin',people?'No contacts yet':'No visits yet',people?'People Nox meets during play appear here.':'Places Nox visits during play appear here.')
+ const label=people?'Find someone Nox has met':'Find a place Nox has visited'
+ return head+search('filter',label)+'<div id="results" hidden></div><div id="directory">'+entries.join('')+'</div>'
 }
 function ref(view='levels'){
  const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class reference · SSS','<button id="emblem" aria-label="View the Gluttony emblem" aria-haspopup="dialog"><img src="./icons/edras-192.png" alt=""></button>')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
@@ -79,7 +81,7 @@ function journal(){
  return title('Journal','Campaign record')+H('Before the first session')+
  row(v.id,v.name,'Divine vision · '+v.source,'',P(v.intro)+
  v.scenes.map(([topic,body])=>'<h3>'+esc(topic)+'</h3>'+P(body)).join('')+
- link('world/places','Explore the atlas','Globe'),'BookOpen')+
+ link('world/places','Places visited','MapPin'),'BookOpen')+
  '<button type="button" id="awakening" class="awakening" aria-haspopup="dialog">'+ico('Sparkles')+'<span><small>System notice</small>You are an adventurer.</span>'+ico('Maximize2')+'</button>'+
  hint('Character creation · No sessions recorded.')
 }
@@ -95,7 +97,8 @@ function render(tab,view){
  }
 }
 function buildIndex(){
- const push=(name,context,path)=>searchIndex.push([name,context,path])
+ const push=(name,context,path,detail='')=>searchIndex.push([name,context,path,detail])
+ for(const [kind,items] of Object.entries(world.encounters))for(const x of items)push(x.name,'Nox · '+x.firstSeen,'world/'+kind+'/'+x.id,x.desc)
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
  push(pc.background.name,'Background · '+pc.background.feature,'character/training/background')
  for(const skill of pc.skills)push(skill,'Skill · '+(pc.background.skills.includes(skill)?pc.background.name:'Gluttony'),'character/training/skills')
@@ -106,17 +109,6 @@ function buildIndex(){
  for(const [v] of pc.features)push(v,'Features','abilities/features/feature-'+slug(v))
  for(const s of pc.spells)push(s.name,s.access+' · '+s.school,'abilities/spells/spell-'+slug(s.name))
  for(const item of pc.items)push(item.name,'Worn clothing','inventory/carried/'+item.id)
- for(const g of world.groups){
-  push(g.name,'People · '+g.nation,'world/people/'+g.id)
-  for(const p of g.people)push(p.name,g.name+' · '+p.role,'world/people/'+p.id)
- }
- for(const n of world.nations){
-  push(n.name,'Nation','world/places/'+n.id)
-  for(const x of [...n.places,...n.dungeons]){
-   push(x.name,n.name+' · '+x.kind,'world/places/'+x.id)
-   for(const w of x.wards||[])push(w.site,w.name+' · '+x.name,'world/places/'+w.id)
-  }
- }
  rules.originals.forEach((x,i)=>push(x.name,'Gluttony · Full reference','reference/spells/original-'+i))
  push('Damage Resistance','Digestion · Gluttony level 2',digestionPath())
  push('Preparing adaptations','Gluttony · Full reference','reference/levels/preparations',rules.preparation)
@@ -127,7 +119,7 @@ function results(input,output,scope=''){
  const q=norm(input.value)
  if(scope){$('directory').hidden=!!q;output.hidden=!q}
  if(!q){output.innerHTML='';return}
- const rows=searchIndex.filter(([a,b,c])=>c.startsWith(scope)&&norm(a+' '+b).includes(q))
+ const rows=searchIndex.filter(([a,b,c,detail])=>c.startsWith(scope)&&norm(a+' '+b+' '+detail).includes(q))
  rows.sort((a,b)=>Number(norm(b[0]).includes(q))-Number(norm(a[0]).includes(q)))
  output.innerHTML=rows.length?rows.map(([a,b,c])=>'<a class="result" href="#'+c+'"><strong>'+esc(a)+'</strong><small>'+esc(b)+'</small></a>').join(''):hint('No matches found.')
 }
@@ -142,6 +134,7 @@ function jump(back=false){
  remember()
  here=route()
  let [tab,view,id]=here.split('/')
+ if(tab==='world'&&!['people','places','ongoing'].includes(view))view=view==='atlas'?'places':'people'
  if(tab==='main')tab='character'
  let current=tab==='reference'?'abilities':tab
  if(!Object.hasOwn(tabs,current))current='character'
