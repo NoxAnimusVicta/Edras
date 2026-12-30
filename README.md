@@ -18,7 +18,7 @@ Nox begins with 10 hit points and unarmoured AC 10, wearing a shirt and tracksui
 
 ## Rules
 
-First awakening is automatic. The System announces “You are an adventurer.” The class is already active. Choosing a profession, joining a guild and accepting quests remain voluntary.
+First awakening is automatic. The System announces “You are an adventurer.” The class is already active. The System leaves professions, Guild membership and quests to the individual. Private Guilds sometimes coerce recruits.
 
 A class rank measures potential. An adventurer’s badge records recognised deeds. An SSS class grants no automatic claim to a badge.
 
@@ -32,19 +32,20 @@ Combat and System quests award numerical experience. The Second Meal grants a fu
 
 [Native adaptations](https://noxanimusvicta.github.io/Edras/#reference/features/book-4) use the strongest eligible version of the ability in the source’s lineage. Full strength unlocks when Gluttony level reaches the source’s CR, or at Gluttony 20 for any higher CR. An ancient red dragon’s Fire Breath develops at levels 4, 10, 17 and 20. [A Place at the Table](https://noxanimusvicta.github.io/Edras/#reference/spells/original-4) can take a memory from an Incapacitated target. The [Court budget](https://noxanimusvicta.github.io/Edras/#reference/spells/original-12) covers adventurers and other entities together. Each servant keeps its full abilities.
 
-## Companion 1.0.17
+Prepared adaptations manifest instantly. See the [level table and swap rules](https://noxanimusvicta.github.io/Edras/#reference/levels/preparations).
+
+## Companion
 
 The sheet covers character creation, before the first session. Tap Nox’s portrait to view the full illustration. The crowned maw of Gluttony appears in the header and on the Home Screen icon.
 
 World opens the System map. Its 17 charts include world, trade and regional views. Search 4,407 settlements or tap a marker, then pinch or use the zoom controls. The survey reflects observations by adventurers in Edras. The app uses bundled maps and does not collect sensor or location data from your device.
 
-The Public Register appears below the map. Open a nation to read its profile and find guilds, adventurers and Dungeons. Select a settlement to see local industries, supplies and reports. The survey date changes with campaign updates.
+The Public Register appears below the map. Open a nation to find its Guilds, adventurers and Dungeons. Each Dungeon has one entrance. The Register shows the last surveyed route, recorded dangers and materials found on each floor. A cleared Floor Boss chamber offers a one-way teleport back to the entrance hall. Parties entering the Dungeon still start on the first floor.
+
+Select a settlement to see local industries, supplies and reports. Population estimates and other observations describe what adventurers have learnt so far. The app receives new reports when a campaign update is published.
 
 People and Places list only people Nox has met and places he has visited. Both start empty. His introductory vision remains in the Journal. Hearing about a place does not count as visiting it.
 
 The public site is a read-only edition. GitHub Pages serves the docs directory on main. Character state lives in character.json, the Gluttony rules in class-reference.json and the people and places encountered in play in world.json. The release manifest lists the current files and their checksums.
 
 To preview locally, serve docs through a static web server. There are no runtime dependencies. The 2014 Player’s Handbook is the base rules reference. Edras uses its own class rules and components. Spell summaries are written for the campaign. Lucide icons are distributed under the [included licence](docs/LUCIDE-LICENSE.txt).
-
-
-Prepared adaptations manifest instantly. See the [level table and swap rules](https://noxanimusvicta.github.io/Edras/#reference/levels/preparations).
