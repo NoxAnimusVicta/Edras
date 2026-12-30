@@ -1,5 +1,24 @@
 // Cache only published application files in this project. Saves never enter the cache.
 const ASSETS = [
+  "art/insignia-1.webp",
+  "art/insignia-2.webp",
+  "art/insignia-4.webp",
+  "art/insignia-8.webp",
+  "art/insignia-9.webp",
+  "art/insignia-10.webp",
+  "art/insignia-11.webp",
+  "art/insignia-14.webp",
+  "art/insignia-20.webp",
+  "art/insignia-21.webp",
+  "art/insignia-22.webp",
+  "art/insignia-24.webp",
+  "art/insignia-25.webp",
+  "art/insignia-27.webp",
+  "art/insignia-29.webp",
+  "art/insignia-30.webp",
+  "art/insignia-32.webp",
+  "art/insignia-34.webp",
+
   "art/guilds-5.webp",
   "art/guilds-1.webp",
   "art/guilds-2.webp",
@@ -39,7 +58,7 @@ const ASSETS = [
 ]
 const BASE = new URL('./', self.location.href)
 const PREFIX = 'edras-companion-' + BASE.pathname + '-'
-const VERSION = PREFIX + '1.0.20'
+const VERSION = PREFIX + '1.0.21'
 const INDEX = new URL('index.html', BASE).href
 const urls = new Set(ASSETS.map(file => new URL(file, BASE).href))
 self.addEventListener('install', event => {

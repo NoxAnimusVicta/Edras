@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.20', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.21', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -66,7 +66,26 @@ function atlasView(){
  '<div id="atlasReadout" aria-live="polite"></div><section id="publicRecords"></section>'+
  '<details id="atlasGuide"><summary><div><strong>How the System maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
 }
+function mirageDate(input){
+ const months='Harvest Vintage Leafall Frost Longnight Candle Thaw Blossom Hay Highsun Reaping Stubble'.split(' ')
+ const festivals=['Homecoming','Accounts','Remembrance','Gifts','First Light']
+ let m=/^(?:(\d+) )?([A-Za-z ]+) (\d+) CR$/.exec(input)
+ if(!m)return null
+ let day=Number(m[1]),year=Number(m[3]),month=months.indexOf(m[2]),f=festivals.indexOf(m[2])
+ if(f>=0&&!m[1])return [f===4?'1 Harvest':festivals[f+1],(year+(f===4?1:0))+' CR']
+ if(month<0||!(day>=1&&day<=30))return null
+ return [day<30?(day+1)+' '+months[month]:month===11?festivals[0]:'1 '+months[month+1],year+' CR']
+}
+function setMirageDate(input){
+ const next=mirageDate(input)
+ if(!next)return
+ const style=document.documentElement.style
+ style.setProperty('--mirage-date','"'+next.join('\\A ')+'"')
+ style.setProperty('--mirage-size',Math.min(8.8,92/next[0].length)+'cqw')
+}
+
 function mountAtlas(id){
+ setMirageDate(world.atlas.date)
  const a=world.atlas,box=$('viewportMap'),img=$('chart'),pin=$('atlasPin'),pick=$('mapSheet'),query=$('atlasQuery'),list=$('atlasList'),info=$('atlasReadout')
  let selected=a.stops.find(t=>t.id===id),map,zoom=1,cx=.5,cy=.5,w,h,x,y,fit,items=[],coords=[],touch=new Map(),drag,dirty=false
  const key=k=>a.maps.find(m=>m.key===k)

@@ -231,3 +231,41 @@ details[id*="dungeon-"]>div{overflow-wrap:anywhere}
 .guildArt{padding:0!important;border:0!important;background:transparent!important;display:block!important;width:154px!important;max-width:100%;margin:10px auto 22px;cursor:zoom-in}.guildArt .guildShield{width:100%;margin:auto}.fullMedal .guildShield{width:min(100%,382px);margin:15px auto}
 .guildShield{display:block;aspect-ratio:1;border-radius:50%;background-repeat:no-repeat;box-shadow:0 1px 3px #13090495,0 4px 12px #1c0e0429,0 0 0 1px #ad782c;overflow:hidden}.crest1,.crest2,.crest3,.crest4,.crest5,.crest6,.crest7,.crest8,.crest9{background-image:url("art/guilds-1.webp")}.crest10,.crest11,.crest12,.crest13,.crest14,.crest15,.crest16,.crest17,.crest18{background-image:url("art/guilds-2.webp")}.crest19,.crest20,.crest21,.crest22,.crest23,.crest24,.crest25,.crest26,.crest27{background-image:url("art/guilds-3.webp")}.crest28,.crest29,.crest30,.crest31,.crest32,.crest33,.crest34,.crest35,.crest36{background-image:url("art/guilds-4.webp")}.crest1{background-size:333.5106% 331.7460%;background-position:2.2779% 0.5708%}.crest2{background-size:333.5106% 331.7460%;background-position:49.6583% 0.5708%}.crest3{background-size:334.4000% 331.7460%;background-position:96.8714% 0.5708%}.crest4{background-size:330.8707% 327.4151%;background-position:2.0000% 46.9001%}.crest5{background-size:330.8707% 327.4151%;background-position:49.5429% 46.9001%}.crest6{background-size:331.7460% 327.4151%;background-position:96.8037% 46.9001%}.crest7{background-size:332.6260% 324.0310%;background-position:1.7674% 94.2907%}.crest8{background-size:332.6260% 324.0310%;background-position:49.2018% 94.2907%}.crest9{background-size:332.6260% 324.0310%;background-position:96.5222% 94.2907%}.crest10{background-size:333.5106% 331.7460%;background-position:2.2779% 0.5708%}.crest11{background-size:333.5106% 331.7460%;background-position:49.6583% 0.5708%}.crest12{background-size:334.4000% 331.7460%;background-position:96.8714% 0.5708%}.crest13{background-size:330.8707% 327.4151%;background-position:2.0000% 46.9001%}.crest14{background-size:330.8707% 327.4151%;background-position:49.5429% 46.9001%}.crest15{background-size:331.7460% 327.4151%;background-position:96.8037% 46.9001%}.crest16{background-size:332.6260% 324.0310%;background-position:1.7674% 94.2907%}.crest17{background-size:332.6260% 324.0310%;background-position:49.2018% 94.2907%}.crest18{background-size:332.6260% 324.0310%;background-position:96.5222% 94.2907%}.crest19{background-size:333.5106% 331.7460%;background-position:2.2779% 0.5708%}.crest20{background-size:333.5106% 331.7460%;background-position:49.6583% 0.5708%}.crest21{background-size:334.4000% 331.7460%;background-position:96.8714% 0.5708%}.crest22{background-size:330.8707% 327.4151%;background-position:2.0000% 46.9001%}.crest23{background-size:330.8707% 327.4151%;background-position:49.5429% 46.9001%}.crest24{background-size:331.7460% 327.4151%;background-position:96.8037% 46.9001%}.crest25{background-size:332.6260% 324.0310%;background-position:1.7674% 94.2907%}.crest26{background-size:332.6260% 324.0310%;background-position:49.2018% 94.2907%}.crest27{background-size:332.6260% 324.0310%;background-position:96.5222% 94.2907%}.crest28{background-size:333.5106% 331.7460%;background-position:2.2779% 0.5708%}.crest29{background-size:333.5106% 331.7460%;background-position:49.6583% 0.5708%}.crest30{background-size:334.4000% 331.7460%;background-position:96.8714% 0.5708%}.crest31{background-size:330.8707% 327.4151%;background-position:2.0000% 46.9001%}.crest32{background-size:330.8707% 327.4151%;background-position:49.5429% 46.9001%}.crest33{background-size:331.7460% 327.4151%;background-position:96.8037% 46.9001%}.crest34{background-size:332.6260% 324.0310%;background-position:1.7674% 94.2907%}.crest35{background-size:332.6260% 324.0310%;background-position:49.2018% 94.2907%}.crest36{background-size:332.6260% 324.0310%;background-position:96.5222% 94.2907%}
 .crest19,.crest36,.crest34,.crest11{background-image:url("art/guilds-5.webp")}.crest19{background-position:3.728% 1.106%;background-size:220.000% 217.708%}.crest36{background-position:95.168% 1.180%;background-size:219.615% 217.708%}.crest34{background-position:3.774% 90.653%;background-size:221.947% 216.207%}.crest11{background-position:95.000% 90.653%;background-size:218.467% 216.207%}
+
+.crest1{background-image:url("art/insignia-1.webp");background-size:103.29489291598023% 103.29489291598023%;background-position:50% 50%}
+
+.crest2{background-image:url("art/insignia-2.webp");background-size:103.72208436724566% 103.72208436724566%;background-position:51.111111111111114% 51.111111111111114%}
+
+.crest4{background-image:url("art/insignia-4.webp");background-size:104.15282392026577% 103.72208436724566%;background-position:46% 46.666666666666664%}
+
+.crest8{background-image:url("art/insignia-8.webp");background-size:103.46534653465346% 103.63636363636364%;background-position:52.38095238095238% 52.27272727272727%}
+
+.crest9{background-image:url("art/insignia-9.webp");background-size:103.63636363636364% 103.63636363636364%;background-position:50% 50%}
+
+.crest10{background-image:url("art/insignia-10.webp");background-size:103.63636363636364% 103.55078447563997%;background-position:50% 51.16279069767442%}
+
+.crest11{background-image:url("art/insignia-11.webp");background-size:103.89395194697597% 103.55078447563997%;background-position:48.93617021276596% 48.83720930232558%}
+
+.crest14{background-image:url("art/insignia-14.webp");background-size:103.55078447563997% 103.125%;background-position:41.86046511627907% 44.73684210526316%}
+
+.crest20{background-image:url("art/insignia-20.webp");background-size:103.20987654320987% 103.04026294165982%;background-position:43.58974358974359% 43.24324324324324%}
+
+.crest21{background-image:url("art/insignia-21.webp");background-size:104.06639004149378% 103.46534653465346%;background-position:46.93877551020408% 50%}
+
+.crest22{background-image:url("art/insignia-22.webp");background-size:103.80794701986756% 103.80794701986756%;background-position:50% 50%}
+
+.crest24{background-image:url("art/insignia-24.webp");background-size:103.72208436724566% 103.55078447563997%;background-position:46.666666666666664% 46.51162790697674%}
+
+.crest25{background-image:url("art/insignia-25.webp");background-size:103.72208436724566% 103.63636363636364%;background-position:48.888888888888886% 47.72727272727273%}
+
+.crest27{background-image:url("art/insignia-27.webp");background-size:103.55078447563997% 103.80794701986756%;background-position:48.83720930232558% 47.82608695652174%}
+
+.crest29{background-image:url("art/insignia-29.webp");background-size:104.15282392026577% 103.89395194697597%;background-position:48% 51.06382978723404%}
+
+.crest30{background-image:url("art/insignia-30.webp");background-size:102.20048899755501% 102.53475061324612%;background-position:37.03703703703704% 29.032258064516128%}
+.crest30{position:relative;container-type:inline-size}.crest30::after{content:var(--mirage-date,"16 Blossom\A 867 CR");position:absolute;top:30.4%;transform:translateY(-50%);left:0;width:100%;text-align:center;white-space:pre;font:italic bold var(--mirage-size,8.8cqw)/1.12 Georgia,serif;color:#44200c;letter-spacing:0;text-transform:none}
+
+.crest32{background-image:url("art/insignia-32.webp");background-size:103.72208436724566% 103.55078447563997%;background-position:48.888888888888886% 51.16279069767442%}
+
+.crest34{background-image:url("art/insignia-34.webp");background-size:103.55078447563997% 103.63636363636364%;background-position:51.16279069767442% 47.72727272727273%}
+
