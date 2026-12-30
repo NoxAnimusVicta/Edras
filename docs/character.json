@@ -1,5 +1,5 @@
 {
-  "version": "1.0.23",
+  "version": "1.0.24",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -80,7 +80,7 @@
       "scenes": [
         [
           "The War in Heaven",
-          "The fighting threatened Earth. Hercules carried the war away and used its power to create a new universe. It cost him much of his strength. Edras, the Dungeons and the System have existed together for more than a thousand years."
+          "The fighting threatened Earth. Hercules and Heracles carried the war away and used its power to create a new universe. It cost both of them much of their strength. Edras, the Dungeons and the System have existed together for more than a thousand years."
         ],
         [
           "The Twelve Nations",
@@ -92,7 +92,7 @@
         ],
         [
           "Dungeons and guilds",
-          "A Dungeon entrance can look as ordinary as the apple tree at Bellwick. Beyond it lies the Hundred-Mile Stair, with countries of its own. Guilds organise expeditions, take contracts and buy the materials adventurers bring back. A guild badge records your reputation. Class rank measures potential."
+          "A Dungeon entrance can look as ordinary as the apple tree at Bellwick. Beyond it lies the Hundred-Mile Stair, with countries of its own. Adventurers form parties to explore Dungeons. Most private Guilds live on what their parties bring back. The public Adventurers’ Guild awards badges for proven deeds. You can earn one while remaining independent. Class rank measures potential."
         ],
         [
           "Awakening",
