@@ -160,7 +160,7 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   if(selected){
    const t=selected,n=a.countries[ci-1],ds=n.dungeons.filter(d=>d.place===t.id)
    const wrap=document.createElement('div');wrap.className='townEntry'
-   wrap.innerHTML=observations(t.reports)+paragraphs(t.desc)+P(t.access)+(t.residents?line('Residents',t.residents.toLocaleString('en-US')):'')+
+   wrap.innerHTML=observations(t.reports)+paragraphs(t.desc)+P(t.access)+(t.residents?line('Estimated residents',t.residents.toLocaleString('en-US')):'')+
     '<dl><dt>Market area</dt><dd>'+esc(t.district)+'</dd><dt>Local trade</dt><dd>'+esc(t.supply)+'</dd><dt>In demand</dt><dd>'+esc(t.need)+'</dd></dl>'+
     summaries(notes.filter(e=>e.stops.includes(t.id)))+
     (t.near?jump(t.near,'Nearby market',a.stops.find(s=>s.id===t.near).name):'')+
