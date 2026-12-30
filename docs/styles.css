@@ -269,3 +269,5 @@ details[id*="dungeon-"]>div{overflow-wrap:anywhere}
 
 .crest34{background-image:url("art/insignia-34.webp");background-size:103.55078447563997% 103.63636363636364%;background-position:51.16279069767442% 47.72727272727273%}
 
+
+.recordLinks{display:grid;gap:6px;margin:18px 0}.recordLinks button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}.recordLinks button small{display:block;margin-top:3px}
