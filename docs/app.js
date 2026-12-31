@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.24', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.26', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n

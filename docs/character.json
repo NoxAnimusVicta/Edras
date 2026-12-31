@@ -1,5 +1,5 @@
 {
-  "version": "1.0.24",
+  "version": "1.0.26",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -76,31 +76,23 @@
       "id": "vision",
       "name": "The vision between worlds",
       "source": "Hercules",
-      "intro": "Between Earth and Edras, you dream of the War in Heaven. You hear Hercules telling the story as you watch it happen, like the opening cinematic of a game. You can recall almost every image and every word.",
+      "intro": "A fishing boat comes home in the last of the evening light. A boy in the bow throws a coil of rope to the men on the quay. His father lays the finest fish of the catch on a flat stone at the water’s edge. A hand reaches up out of the sea and takes it.",
       "scenes": [
         [
           "The War in Heaven",
-          "The fighting threatened Earth. Hercules and Heracles carried the war away and used its power to create a new universe. It cost both of them much of their strength. Edras, the Dungeons and the System have existed together for more than a thousand years."
+          "“When I was a boy, the gods lived on Earth.”\n\nFire spreads across the horizon. In the harbour, the masts of the fishing boats cast long shadows inland.\n\n“A man might owe his life to a dozen gods. Then a few of us began to demand that he worship one god alone. The quarrel that followed became the War in Heaven. It very nearly cost us the Earth.”"
         ],
         [
-          "The Twelve Nations",
-          "Hercules shows you the lands and peoples of Edras. In Rosamund, the Greywater runs through Ravenport. Beyond the eastern road lie the dwarven foundries of Keld. Elves, dwarves and other peoples hold territories of their own. In many human settlements, ancestry affects where you can live and who will hire you."
+          "Edras",
+          "The fire goes out. In the darkness, the first stars of another sky begin to burn.\n\n“I am Hercules of Rome. Heracles and I carried the war away from Earth. With the power the gods spent trying to destroy one another, we made a new world. We called it Edras.”\n\nA dragon banks over a fleet under full sail. Its shadow sweeps across a harbour, over the city walls and out into the fields.\n\n“Earth’s magic came with us. More than a thousand years have passed since then. Many nations now share this world.”"
         ],
         [
-          "Gods and worship",
-          "The gods can walk among mortals. Most people worship a pantheon and favour a few of its gods. A god’s power depends on worshippers. Adventurers often honour Hercules as their patron."
+          "Dungeons",
+          "Beyond the fields, a tree towers into the clouds. Four travellers climb the steps between its roots. Above them a serpent carved into the living wood coils around a pair of immense bronze doors.\n\n“Woven into Edras are living places we call Dungeons. Each has only one entrance. Inside, they grow their own forests, fill their own seas and breed monsters of every description.”\n\nThe doors swing open. A flight of pale stone steps leads down through a great hall into an orchard bright with spring blossom. Forty-seven floors deeper, the same steps wind along a cliff where one sea rises straight up from the surface of another."
         ],
         [
-          "Dungeons and guilds",
-          "A Dungeon entrance can look as ordinary as the apple tree at Bellwick. Beyond it lies the Hundred-Mile Stair, with countries of its own. Adventurers form parties to explore Dungeons. Most private Guilds live on what their parties bring back. The public Adventurers’ Guild awards badges for proven deeds. You can earn one while remaining independent. Class rank measures potential."
-        ],
-        [
-          "Awakening",
-          "You wake as a level 1 adventurer. The System has already assigned your class. A private window shows you its name, rank and level. You can use your powers immediately. You decide whether to seek work, join a guild or earn a living some other way."
-        ],
-        [
-          "Using the System",
-          "Think of the word Status to see your sheet. Open Abilities to check how a power works. Use Party to share information with companions. The Journal records quests and commitments. Combat and System quests earn experience. Use Advance when you gain a level."
+          "The System",
+          "“I made the System so that mortals could understand the magic of Edras and learn to wield it. Those it chooses are called adventurers. It gives each a class suited to their talents. With every victory and every quest they fulfil, they grow stronger.”\n\nA map unfolds beneath Hercules’ hand. Sunlight glitters on the winding course of a river."
         ]
       ]
     },
