@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.29', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.30', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -217,10 +217,11 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   const bySite=new Map(a.countries.flatMap(n=>n.dungeons.map(d=>[d.id,d])))
   const related=(label,items)=>items.length?'<div class="recordLinks"><strong>'+esc(label)+'</strong>'+items.map(r=>'<button type="button" data-record="'+esc(r.id)+'">'+esc(r.name)+(r.place?'<small>'+esc(r.info)+' · '+esc(r.kind)+' · '+esc(r.rank)+'</small>':'')+'</button>').join('')+'</div>':''
   const guildSites=g=>related('Dungeon records',(g.sites||[]).map(id=>bySite.get(id)).filter(Boolean))
+  const field=(label,text)=>text?'<h3>'+esc(label)+'</h3>'+paragraphs(text):''
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
    const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,f.guard,'',
-    observations(f.reports)+(f.desc?P(f.desc):'')+line('Recorded encounters',f.regular)+line('Elites',f.elite)+line('Floor Boss',f.guard)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
+    observations(f.reports)+(f.desc?P(f.desc):'')+line('Recorded encounters',f.regular)+line('Elites',f.elite)+line('Floor Boss',f.guard)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):'')+field('Recorded secret chamber',f.chamberReport))
    let body=''
    if(d.records.length>12){
     for(let i=0;i<d.records.length;i+=10){
@@ -230,7 +231,11 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
    }else body=d.records.map(floor).join('')
    return row(prefix,d.name,[d.info,d.kind,'Rank '+d.rank,d.floors+' floors'].join(' · '),'',
     (local?jump(d.id,'Show on map',rural[d.id]?'Surveyed approach':'Associated settlement · '+d.info):'')+
-    observations(d.reports)+paragraphs(d.desc)+P('Start in the entrance hall. Each ordinary Floor Boss chamber controls the way onward. While clear, its return teleports you to the hall. A secret chamber offers neither route.')+line('Last recorded Dungeon Boss',d.boss)+(local?'':jump(d.id,'Show on map',d.info))+
+    field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
+    field(d.kind==='Trial'?'Trial objective':d.kind==='Breach'?'Breach':'Route',d.desc)+
+    field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
+    line('Last recorded Dungeon Boss',d.boss)+
+    '<details><summary>Abandoned gear and remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
     related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
   const guild=g=>row('public-'+g.id,g.name,g.info,'',(badges[g.id]||'')+paragraphs(g.desc)+guildSites(g)+g.people.map(p=>row('public-'+p.id,p.name,p.role+' · '+p.info,'',P(p.detail)+(p.bio?P(p.bio):''))).join(''))
