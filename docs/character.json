@@ -1,5 +1,5 @@
 {
-  "version": "1.0.26",
+  "version": "1.0.27",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -88,11 +88,11 @@
         ],
         [
           "Dungeons",
-          "Beyond the fields, a tree towers into the clouds. Four travellers climb the steps between its roots. Above them a serpent carved into the living wood coils around a pair of immense bronze doors.\n\n“Woven into Edras are living places we call Dungeons. Each has only one entrance. Inside, they grow their own forests, fill their own seas and breed monsters of every description.”\n\nThe doors swing open. A flight of pale stone steps leads down through a great hall into an orchard bright with spring blossom. Forty-seven floors deeper, the same steps wind along a cliff where one sea rises straight up from the surface of another."
+          "Beyond the fields, a tree towers into the clouds. Four travellers climb the steps between its roots. Above them a serpent carved into the living wood coils around a pair of immense bronze doors.\n\n“Woven into Edras are living places we call Dungeons. Each has only one entrance. Inside, they grow their own forests, fill their own seas and breed monsters of every description.”\n\nThe doors swing open. Beyond the great hall, the steps end in the grass of an orchard white with blossom.\n\nForty-seven floors deeper, a ship rounds a headland. High above the mast, a second ship sails across the face of a sea that stands upright against the sky."
         ],
         [
           "The System",
-          "“I made the System so that mortals could understand the magic of Edras and learn to wield it. Those it chooses are called adventurers. It gives each a class suited to their talents. With every victory and every quest they fulfil, they grow stronger.”\n\nA map unfolds beneath Hercules’ hand. Sunlight glitters on the winding course of a river."
+          "“The System gives every adventurer a class. Think ‘Status’ and you’ll see yours. Think ‘Abilities’ and it’ll show you how to use your powers.”\n\nOn the quarterdeck, a woman looks up from a page of gold lettering. She speaks a word and the slack sails fill with wind.\n\n“And if you lose your way, think ‘Map’.”\n\nA map unfolds beneath Hercules’ hand. Sunlight glitters on the winding course of a river."
         ]
       ]
     },
