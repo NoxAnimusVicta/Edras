@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.27', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.28', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -416,7 +416,7 @@ function jump(back=false){
   const a=pc.awakening
   show('System notice','<div class="notice"><div class="eyebrow">First awakening</div><h3>You are an adventurer.</h3>'+line('Class',a.cls)+line('Class rank',a.rank)+line('Level',a.level)+'</div>')
  }
- if(target?.id==='awakening'&&!back)target.click()
+ if(target?.id==='awakening'){target.focus({preventScroll:true});target.click()}
  if($('art'))$('art').onclick=()=>show(pc.name,'<img src="'+esc(pc.portrait)+'" alt="Nox standing barefoot on a forest path, wearing a black T-shirt and tracksuit pants">')
  if($('emblem'))$('emblem').onclick=()=>show('Sin of Gluttony','<img src="./art/crest.webp" alt="Crowned maw in violet on a black banner">')
 }

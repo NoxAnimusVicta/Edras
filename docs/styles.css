@@ -175,12 +175,21 @@ dialog:has(#panel>img) #panel{padding:0}
 }
 @media(max-height:500px) and (orientation:landscape){.name img{width:33px;height:33px}}
 
-.awakening{width:100%;display:flex;gap:14px;align-items:center;padding:14px 16px;margin:18px 0;text-align:left;border:1px solid #72578c;border-radius:10px;background:linear-gradient(105deg,#312043,#191420);color:var(--ink);font:20px/1.35 var(--serif)}
-.awakening small{display:block;color:var(--gold);font:600 11px/1.6 system-ui;text-transform:uppercase;letter-spacing:.13em}
-.awakening svg{color:var(--gold)}
+.awakening,dialog:has(.notice){
+ --ink:#f0faff;--muted:#bfe3ff;--line:#398bc396;--gold:#91e9ff;
+ color:var(--ink);border:1px solid #64d6ff;background:linear-gradient(115deg,#0a477fe8,#052d64f5 60%,#081e49f5);
+ box-shadow:inset 0 0 24px #008cff33,0 0 12px #00bfff1c
+}
+.awakening{width:100%;display:flex;gap:14px;align-items:center;padding:14px 16px;margin:18px 0;text-align:left;border-radius:10px;font:20px/1.35 var(--serif)}
+.awakening small{display:block;color:#a9eaff;font:600 11px/1.6 system-ui;text-transform:uppercase;letter-spacing:.13em}
+.awakening svg{color:#88e5ff;flex-shrink:0}
 .awakening svg:last-child{margin-left:auto;width:16px;color:var(--muted)}
+dialog:has(.notice) .modal-top{background:#073568;border-color:#4fbcef}
+dialog:has(.notice) .modal-top h2{color:#ecfaff}
 .notice{padding:18px 0 2px}
-.notice h3{margin:6px 0 18px;font-size:clamp(23px,6vw,32px)}
+.notice .eyebrow{color:#9ce7ff}
+.notice h3{margin:6px 0 18px;font-size:clamp(23px,6vw,32px);color:#fff}
+.notice .line:last-child{border-bottom:none}
 
 .progressGrid{overflow-x:auto}
 .progressGrid td,.progressGrid th{padding-inline:3px}

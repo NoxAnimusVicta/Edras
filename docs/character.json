@@ -1,5 +1,5 @@
 {
-  "version": "1.0.27",
+  "version": "1.0.28",
   "throughEvent": "Character creation",
   "character": {
     "id": "nox",
@@ -92,7 +92,7 @@
         ],
         [
           "The System",
-          "“The System gives every adventurer a class. Think ‘Status’ and you’ll see yours. Think ‘Abilities’ and it’ll show you how to use your powers.”\n\nOn the quarterdeck, a woman looks up from a page of gold lettering. She speaks a word and the slack sails fill with wind.\n\n“And if you lose your way, think ‘Map’.”\n\nA map unfolds beneath Hercules’ hand. Sunlight glitters on the winding course of a river."
+          "On the quarterdeck, a woman draws two fingers down through the air. For a moment you see through her eyes. A blue window opens against the sky, the rigging visible through it.\n\n“The System gives every adventurer a class. As they earn experience in battle and on quests, they gain levels and learn new abilities.”\n\nShe taps Abilities, then touches the name of a spell. A description opens beneath it.\n\nThe window closes. She speaks a word and sweeps her arm towards the bow. The sails snap full of wind.\n\nShe draws the window down again and taps Map.\n\n“The System draws its maps from what adventurers see on their travels.”\n\nThe chart spreads across the sky. Sunlight glitters on the winding course of a river."
         ]
       ]
     },
