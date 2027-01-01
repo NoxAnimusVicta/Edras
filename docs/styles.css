@@ -280,3 +280,27 @@ details[id*="dungeon-"]>div{overflow-wrap:anywhere}
 
 
 .recordLinks{display:grid;gap:6px;margin:18px 0}.recordLinks button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}.recordLinks button small{display:block;margin-top:3px}
+
+/* Public Dungeon survey */
+.gateTools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px}
+.gateTools button{display:flex;align-items:center;gap:7px;padding:0 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+#gateToggle[aria-pressed=true]{background:#30213e;border-color:#a67ac6;color:#ffe0a6}
+#gateDirectory{color:var(--lav);border-color:transparent}
+#gateDirectory svg{width:15px;height:15px}
+#gateLayer{position:absolute;inset:0;pointer-events:none}
+#atlasPin{pointer-events:none}
+.gateMark{position:absolute;top:0;left:0;width:38px;height:38px;min-height:0;pointer-events:auto;touch-action:none;display:grid;place-items:center;color:#ffe5a6;filter:drop-shadow(0 1px 2px #190b26aa)}
+.gateMark[hidden]{display:none}
+.gateMark:before,.gateMark:after,.gateMark>*{grid-area:1/1}
+.gateMark:before{content:"";width:24px;height:24px;background:#301842;border:1.5px solid #ffe5a6;border-radius:50% 50% 50% 10%;transform:rotate(-45deg);box-sizing:border-box}
+.gateMark>*{position:relative}
+.gateMark svg{width:16px;height:16px}
+.gateMark span{font:700 13px/1 system-ui}
+.gateMark:is(:hover,:focus-visible,.chosen):before{background:#713597;box-shadow:0 0 0 2px #fff6d4}
+.gateMark.chosen{z-index:1}
+#gateChoices button{width:100%;text-align:left;display:block;padding:11px 4px;border-bottom:1px solid var(--line)}
+#gateChoices button:hover{background:#352543}
+#gateChoices small{display:block;color:var(--muted);margin-top:2px}
+#atlasReadout details[id^="here-dungeon"]{scroll-margin-top:16px}
+#atlasReadout #local-dungeons{margin-bottom:16px}
+@media(max-height:480px){.atlasExpanded .gateTools{margin:0}.atlasExpanded .gateTools button{min-height:32px}}

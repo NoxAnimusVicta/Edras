@@ -40,6 +40,8 @@ The sheet covers character creation, before the first session. Tap Nox’s portr
 
 World opens the System map. Its 17 charts include world, trade and regional views. Search 4,407 settlements or tap a marker, then pinch or use the zoom controls. The survey reflects observations by adventurers in Edras. The app uses bundled maps and does not collect sensor or location data from your device.
 
+The Dungeons layer shows all 120 surveyed Dungeons on the world charts. Tap a gate to open its record or a number to choose from a group. Zoom in to separate nearby sites. List shows every Dungeon on the selected chart. Markers use the survey position where one is available and otherwise the associated settlement. Hide the layer to select a town under a marker.
+
 The Public Register appears below the map. Open a nation to find its Guilds, adventurers and Dungeons. Each Dungeon has one entrance. The Register shows the last surveyed route, recorded dangers and materials found on each floor. A cleared Floor Boss chamber offers a one-way teleport back to the entrance hall. Parties entering the Dungeon still start on the first floor.
 
 Select a settlement to see local industries, supplies and reports. Population estimates and other observations describe what adventurers have learnt so far. The app receives new reports when a campaign update is published.

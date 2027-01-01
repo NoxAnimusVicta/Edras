@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.28', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.29', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -58,10 +58,12 @@ function encounter(x){
  return row(x.id,x.name,x.firstSeen,'',art+paragraphs(x.desc))
 }
 let atlasCleanup
+const gateIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M3 21V10a9 9 0 1 1 18 0v11h-6V10a3 3 0 1 0-6 0v11H3Zm2-7h3v-1H5zm11 0h3v-1h-3zM11 3v3h2V3zm-5 4 2 2 1-1-2-2zm12 0-2 2-1-1 2-2z"/></svg>'
 function atlasView(){
  const a=world.atlas
  return '<div class="atlasTools"><label for="mapSheet" class="srMap">Chart</label><select id="mapSheet">'+a.maps.map(m=>'<option value="'+m.key+'">'+esc(m.title)+'</option>').join('')+'</select><div class="atlasFind">'+search('atlasQuery','Find a place, trade or Dungeon')+'<div id="atlasList" hidden></div></div></div>'+
- '<div class="atlasFrame" id="viewportMap" tabindex="0" role="group" aria-label="Map of Edras. Use the arrow keys to pan, plus and minus to zoom."><img draggable="false" id="chart"><i id="atlasPin" hidden></i><span id="atlasWait" role="status">Loading chart…</span></div>'+
+ '<div class="gateTools"><button type="button" id="gateToggle" aria-pressed="true" aria-controls="gateLayer">'+gateIcon+'Dungeons</button><button type="button" id="gateDirectory" aria-haspopup="dialog"></button></div>'+
+ '<div class="atlasFrame" id="viewportMap" tabindex="0" role="group" aria-label="Map of Edras. Use the arrow keys to pan, plus and minus to zoom."><img draggable="false" id="chart"><i id="atlasPin" hidden></i><div id="gateLayer"></div><span id="atlasWait" role="status">Loading chart…</span></div>'+
  '<div class="atlasControls"><button id="fitMap">Whole chart</button><span id="atlasZoom"></span><button id="lessMap" aria-label="Zoom out">−</button><button id="moreMap" aria-label="Zoom in">+</button><button id="bigMap" aria-label="Expand map">'+ico('Maximize2')+'</button></div>'+
  '<div id="atlasReadout" aria-live="polite"></div><section id="publicRecords"></section>'+
  '<details id="atlasGuide"><summary><div><strong>How the System maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
@@ -97,6 +99,99 @@ function mountAtlas(id){
   if(map.key==='passages'&&!t.sea)return null
   return [t.x/1800,t.y/1260]
  }
+ // Four rural survey diamonds on The Crown Road. All other markers use the
+ // Register's approach settlement until a more precise survey is available.
+ const rural={
+  'dungeon-3':[480,398,1491,918],
+  'dungeon-5':[501,392,1585,891],
+  'dungeon-6':[466,405,1429,949],
+  'dungeon-8':[408,503,1169,1388]
+ }
+ const layer=$('gateLayer'),toggle=$('gateToggle'),directory=$('gateDirectory')
+ const towns=new Map(a.stops.map(t=>[t.id,t]))
+ const sites=new Map()
+ for(const n of a.countries)for(const dungeon of n.dungeons){
+  const town=towns.get(dungeon.place),survey=rural[dungeon.id]
+  if(!town)continue
+  const mark=survey?{...town,x:survey[0],y:survey[1],u:survey[2],v:survey[3]}:town
+  sites.set(dungeon.id,{dungeon,town,mark})
+ }
+ let activeSite,available=[],markers=[],markerWidth=0
+ const target=()=>activeSite?.mark||selected
+ function listSites(group){
+  const sorted=group.slice().sort((a,b)=>a.town.name.localeCompare(b.town.name)||a.dungeon.name.localeCompare(b.dungeon.name))
+  const same=group.every(s=>s.town===group[0].town)
+  show((same?group[0].town.name+' · ':'')+'Dungeons ('+group.length+')',
+   '<div id="gateChoices">'+sorted.map(({dungeon:b,town})=>
+    '<button type="button" data-site="'+esc(b.id)+'"><strong>'+esc(b.name)+'</strong><small>'+esc(town.name)+' · '+esc(b.kind)+' · Rank '+esc(b.rank)+'</small></button>').join('')+'</div>')
+  $('gateChoices').onclick=e=>{
+   const b=e.target.closest('[data-site]')
+   if(b){modal.close();visitSite(b.dataset.site)}
+  }
+ }
+ function visitSite(rid,floor=0,chartOnly=false){
+  const site=sites.get(rid)
+  if(!site)return
+  if(main.classList.contains('atlasExpanded'))expand()
+  layer.hidden=false;toggle.setAttribute('aria-pressed','true')
+  if(chartOnly&&activeSite===site)focusPin()
+  else locate(site.town,site)
+  if(chartOnly){box.scrollIntoView({block:'center'});return}
+  const el=$('here-'+rid+(floor?'-floor-'+floor:''))
+  if(!el)return
+  for(let p=el;p&&p!==info;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
+  requestAnimationFrame(()=>{
+   el.querySelector('summary')?.focus({preventScroll:true})
+   el.scrollIntoView({block:'start'})
+  })
+ }
+ function buildMarkers(){
+  // Cluster in chart pixels before clipping. Dragging must not reshuffle a group.
+  const groups=[]
+  for(const site of available){
+   const [u,v]=point(site.mark)
+   let group={left:u*w,top:v*h,sites:[site]}
+   for(let i=0;i<groups.length;){
+    const g=groups[i]
+    if(Math.hypot(group.left-g.left,group.top-g.top)>=38){i++;continue}
+    const ratio=g.sites.length/(g.sites.length+group.sites.length)
+    group.left+=(g.left-group.left)*ratio;group.top+=(g.top-group.top)*ratio
+    group.sites.push(...g.sites);groups.splice(i,1);i=0
+   }
+   groups.push(group)
+  }
+  markerWidth=w
+  markers=groups
+  layer.replaceChildren(...markers.map(g=>{
+   const b=document.createElement('button'),count=g.sites.length,first=g.sites[0]
+   b.type='button';b.className='gateMark'
+   b.dataset.sites=g.sites.map(s=>s.dungeon.id).join(' ')
+   const label=count===1?first.dungeon.name+' · '+first.town.name:count+' Dungeons · '+[...new Set(g.sites.map(s=>s.town.name))].join(', ')
+   b.setAttribute('aria-label',label);b.title=label
+   b.innerHTML=count===1?gateIcon:'<span>'+count+'</span>'
+   b.onclick=()=>count===1?visitSite(first.dungeon.id):listSites(g.sites)
+   g.button=b
+   return b
+  }))
+ }
+ function paintMarkers(W,H){
+  if(layer.hidden)return
+  if(w!==markerWidth)buildMarkers()
+  for(const g of markers){
+   const left=x+g.left,top=y+g.top
+   const b=g.button
+   b.hidden=left<0||top<0||left>W||top>H
+   if(b.hidden)continue
+   b.style.transform='translate('+(left-19)+'px,'+(top-29)+'px)'
+   b.classList.toggle('chosen',!!activeSite&&g.sites.includes(activeSite))
+  }
+ }
+ toggle.onclick=()=>{
+  layer.hidden=!layer.hidden
+  toggle.setAttribute('aria-pressed',String(!layer.hidden))
+  paint()
+ }
+ directory.onclick=()=>listSites(available)
  function paint(){
   if(!map||!box.clientWidth)return
   let W=box.clientWidth,H=box.clientHeight
@@ -105,7 +200,8 @@ function mountAtlas(id){
   cx=limit(cx,w,W);cy=limit(cy,h,H)
   x=W/2-cx*w;y=H/2-cy*h
   img.style.width=w+'px';img.style.height=h+'px';img.style.transform='translate('+x+'px,'+y+'px)'
-  const p=point(selected)
+  const p=point(target())
+  paintMarkers(W,H)
   pin.hidden=!p
   if(p){pin.style.left=x+p[0]*w+'px';pin.style.top=y+p[1]*h+'px'}
   $('atlasZoom').textContent=Number(zoom.toFixed(1))+'×'
@@ -133,7 +229,8 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
     }
    }else body=d.records.map(floor).join('')
    return row(prefix,d.name,[d.info,d.kind,'Rank '+d.rank,d.floors+' floors'].join(' · '),'',
-    observations(d.reports)+paragraphs(d.desc)+P('Start in the entrance hall. Each ordinary Floor Boss chamber controls the way onward. While clear, its return teleports you to the hall. A secret chamber offers neither route.')+line('Last recorded Dungeon Boss',d.boss)+(local?'':jump(d.place,'Show on map',d.info))+
+    (local?jump(d.id,'Show on map',rural[d.id]?'Surveyed approach':'Associated settlement · '+d.info):'')+
+    observations(d.reports)+paragraphs(d.desc)+P('Start in the entrance hall. Each ordinary Floor Boss chamber controls the way onward. While clear, its return teleports you to the hall. A secret chamber offers neither route.')+line('Last recorded Dungeon Boss',d.boss)+(local?'':jump(d.id,'Show on map',d.info))+
     related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
   const guild=g=>row('public-'+g.id,g.name,g.info,'',(badges[g.id]||'')+paragraphs(g.desc)+guildSites(g)+g.people.map(p=>row('public-'+p.id,p.name,p.role+' · '+p.info,'',P(p.detail)+(p.bio?P(p.bio):''))).join(''))
@@ -153,8 +250,9 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
    const b=e.target.closest('button');if(!b)return
    if(b.dataset.record)return openRecord(b.dataset.record)
    if(b.dataset.medal){const i=Number(b.dataset.medal);show(a.groups[i-1].name,'<div class="fullMedal">'+b.innerHTML+'</div>');return}
+   if(sites.has(b.dataset.pin))return visitSite(b.dataset.pin,0,true)
    if(b.dataset.pin)locate(a.stops.find(t=>t.id===b.dataset.pin))
-   if(b.dataset.region){selected=null;loadChart(a.maps[Number(b.dataset.region)+4].key)}
+   if(b.dataset.region){selected=null;activeSite=null;loadChart(a.maps[Number(b.dataset.region)+4].key)}
    box.scrollIntoView({block:'center'})
   }
   if(selected){
@@ -167,12 +265,18 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
     (t.wards?row('wards','City wards','Ravenport','',paragraphs(t.extra)+t.wards.map(w=>P(w.name+' · '+w.desc)).join('')):'')+
     (ds.length?row('local-dungeons','Dungeons',ds.length+' recorded','',ds.map(b=>dungeon(b,true)).join('')):'')+
     '<button id="profileNav">'+esc(n.name)+' · Public Register</button>'
+   if(activeSite){
+    const local=wrap.querySelector('#local-dungeons')
+    local.open=true
+    wrap.prepend(local)
+   }
    info.append(wrap)
-   wrap.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.record)return openRecord(b.dataset.record);if(b?.dataset.pin){locate(a.stops.find(s=>s.id===b.dataset.pin));box.scrollIntoView({block:'center'})}}
+   wrap.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.record)return openRecord(b.dataset.record);if(sites.has(b?.dataset.pin))return visitSite(b.dataset.pin,0,true);if(b?.dataset.pin){locate(a.stops.find(s=>s.id===b.dataset.pin));box.scrollIntoView({block:'center'})}}
    $('profileNav').onclick=()=>openRecord(n.id)
   }
  }
  function openRecord(rid){
+  if(sites.has(rid))return visitSite(rid)
   const el=$('public-'+rid)
   if(!el)return
   for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
@@ -181,28 +285,32 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
 
  function readout(){
   if(!selected){
-   info.innerHTML=hint(map.note+' Tap a settlement marker or search by name. Pinch to zoom and drag to move.')
+   info.innerHTML=hint(map.note+' Tap a gate for its Dungeon or a number for a group. Markers use the associated settlement where the entrance hasn’t been charted. Hide Dungeons to select towns underneath.')
    register();return
   }
   const t=selected,r=a.maps.find(m=>m.region===t.region)
   const known=world.encounters.places.find(p=>p.id===t.id||p.mapId===t.id)
-  info.innerHTML='<div class="atlasPlace"><div><div class="eyebrow">'+esc(t.kind)+' · '+esc(r.title)+'</div><h2>'+esc(t.name)+'</h2><p>'+esc(t.trade)+'</p></div><button id="dismissPin" aria-label="Clear selection">×</button></div><div class="atlasLinks"><button id="centrePin">Centre</button><button id="regionPin">'+(map.region?'World chart':'Regional chart')+'</button>'+(known?'<a href="#world/places/'+esc(known.id)+'">Visit notes</a>':'')+'</div>'
+  info.innerHTML='<div class="atlasPlace"><div><div class="eyebrow">'+esc(activeSite?activeSite.dungeon.kind+' · Rank '+activeSite.dungeon.rank:t.kind)+' · '+esc(r.title)+'</div><h2>'+esc(activeSite?.dungeon.name||t.name)+'</h2><p>'+esc(activeSite?(rural[activeSite.dungeon.id]?'Surveyed approach · ':'Associated settlement · ')+t.name:t.trade)+'</p></div><button id="dismissPin" aria-label="Clear selection">×</button></div><div class="atlasLinks"><button id="centrePin">Centre</button><button id="regionPin">'+(map.region?'World chart':'Regional chart')+'</button>'+(known?'<a href="#world/places/'+esc(known.id)+'">Visit notes</a>':'')+'</div>'
   register()
   $('centrePin').onclick=focusPin
   $('regionPin').onclick=()=>loadChart(map.region?'nations':r.key)
-  $('dismissPin').onclick=()=>{selected=null;paint();readout()}
+  $('dismissPin').onclick=()=>{selected=null;activeSite=null;paint();readout()}
  }
  function focusPin(){
-  const p=point(selected)
+  const p=point(target())
   if(!p)return
   cx=p[0];cy=p[1]
-  const scale=map.region?1560:map.key==='rosamund'?2100:4400
+  const scale=activeSite?(map.region?3600:map.key==='rosamund'?3200:6000):map.region?1560:map.key==='rosamund'?2100:4400
   zoom=Math.max(1,Math.min(24,scale/(map.w*Math.min(box.clientWidth/map.w,box.clientHeight/map.h))))
   paint()
  }
  function loadChart(k){
   map=key(k)||a.maps[0];pick.value=map.key;touch.clear()
-  if(!point(selected))selected=null
+  if(!point(target())){selected=null;activeSite=null}
+  available=[...sites.values()].filter(s=>point(s.mark))
+  markerWidth=0
+  directory.textContent='List ('+available.length+')'
+  directory.setAttribute('aria-label','List '+available.length+' Dungeons on this chart')
   items=a.stops.filter(t=>point(t));coords=items.map(point)
   $('atlasWait').hidden=false;$('atlasWait').textContent='Loading chart…'
   img.alt=map.title+' · '+map.note
@@ -212,9 +320,10 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   if(img.complete&&img.naturalWidth)$('atlasWait').hidden=true
   zoom=1;cx=cy=.5;paint();focusPin();readout()
  }
- function locate(t){
+ function locate(t,site){
+  activeSite=site
   selected=t;query.value='';list.hidden=true;query.blur()
-  if(!point(t))loadChart(a.maps.find(m=>m.region===t.region).key)
+  if(!point(target()))loadChart(a.maps.find(m=>m.region===t.region).key)
   else{focusPin();readout()}
  }
  function change(z,ax=box.clientWidth/2,ay=box.clientHeight/2,dx=0,dy=0){
@@ -235,7 +344,7 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   for(const d of matches.slice(0,24)){
    const b=document.createElement('button')
    b.innerHTML=esc(d.name)+'<small>'+esc(d.info+' · '+d.kind+' · '+d.rank)+'</small>'
-   b.onclick=()=>{locate(a.stops.find(t=>t.id===d.place));const j=d.records.findIndex(r=>norm(r.name+' '+r.guard).includes(q));openRecord(d.id+(j<0?'':'-floor-'+(j+1)))}
+   b.onclick=()=>{const j=d.records.findIndex(r=>norm(r.name+' '+r.guard).includes(q));visitSite(d.id,j+1)}
    list.append(b)
   }
   for(const t of found.slice(0,60)){
@@ -276,19 +385,21 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
  }
  box.onpointerdown=e=>{
   if(e.button!==0)return
-  box.setPointerCapture(e.pointerId);touch.set(e.pointerId,loc(e))
+  ;(e.target.closest('.gateMark')||box).setPointerCapture(e.pointerId);touch.set(e.pointerId,loc(e))
   dirty=touch.size>1;drag=gesture()
  }
  box.onpointermove=e=>{
   if(!touch.has(e.pointerId))return
   touch.set(e.pointerId,loc(e));const g=gesture(),dx=g[0]-drag[0],dy=g[1]-drag[1]
   if(!dirty&&Math.hypot(dx,dy)<4)return
+  if(!box.hasPointerCapture(e.pointerId))box.setPointerCapture(e.pointerId)
   dirty=true;change(zoom*g[2]/drag[2],drag[0],drag[1],dx,dy);drag=g
  }
  box.onpointerup=box.onpointercancel=box.onlostpointercapture=e=>{
+  if(e.type==='lostpointercapture'&&e.target!==box)return
   if(!touch.delete(e.pointerId))return
   if(touch.size){dirty=true;drag=gesture();return}
-  if(dirty||e.type!=='pointerup')return
+  if(dirty||e.type!=='pointerup'||e.target.closest('.gateMark'))return
   const [u,v]=loc(e)
   let near,dist=20
   coords.forEach(([tx,ty],i)=>{const d=Math.hypot(tx*w+x-u,ty*h+y-v);if(d<dist){dist=d;near=items[i]}})
@@ -296,6 +407,9 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   else change(zoom*1.8,u,v)
  }
  box.onwheel=e=>{e.preventDefault();change(zoom*Math.exp(-e.deltaY*.002),...loc(e))}
+ layer.addEventListener('click',e=>{
+  if(dirty&&e.detail){e.preventDefault();e.stopPropagation()}
+ },true)
  const observer=new ResizeObserver(paint);observer.observe(box)
  atlasCleanup=()=>{observer.disconnect();document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);main.classList.remove('atlasExpanded');document.body.classList.remove('mapOpen')}
  loadChart(key(id)?id:'nations')
