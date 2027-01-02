@@ -1,5 +1,5 @@
 'use strict'
-const version='1.1.3', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.1.4', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -427,6 +427,112 @@ function worldView(view='atlas'){
  const label=people?'Find someone Nox has met':'Find a place Nox has visited'
  return head+search('filter',label)+'<div id="results" hidden></div><div id="directory">'+entries.join('')+'</div>'
 }
+let formCalculator
+function buildFormCalculator(){
+ const box=document.createElement('div'), root=box.attachShadow({mode:'open'})
+ root.innerHTML="<style>\n*{box-sizing:border-box}:host{display:block;margin:0;background:radial-gradient(ellipse at top,#2f1847,#100b18 82%);color:#f6eefa;font:16px/1.45 system-ui;border-radius:12px}main{max-width:555px;margin:auto;padding:7px 12px}header{display:flex;align-items:center;gap:16px}svg{width:46px;flex:none}h1{font:clamp(23px,5.6vw,34px)/1.14 Georgia;margin:4px 0}small,#mode{color:#edc380;letter-spacing:.14em;text-transform:uppercase;font:600 11px system-ui}section{padding:18px 0;border-bottom:1px solid #604371}#total{font:44px Georgia;margin-top:6px}#precise,#note,p{color:#d5c7e3;font-size:14px;overflow-wrap:anywhere}progress{width:100%;display:block;accent-color:#bd87ee;height:13px;margin:12px 0}label{display:block;color:#ddc5ef;font-size:14px}div.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}label,button{flex:1 1 82px}input,button{width:100%;min-width:0;min-height:44px;border:1px solid #855b9d;border-radius:7px;background:#170f23;color:white;padding:9px;font:16px system-ui}input{margin-top:5px}button{cursor:pointer;background:#613382;font-weight:500}button.alt{background:#2e203c}button:disabled{opacity:.46;cursor:default}#err{color:#ffbdad}button:focus-visible,input:focus-visible{outline:2px solid #efc380}\n</style><main><p>Level 7 onwards · Try a recorded form. Set your natural HP first. Enter damage after reductions and temporary HP. This calculation leaves your sheet and spell slots unchanged.</p><section><div class=\"row\"><label>Current HP<input type=\"number\" id=\"current\" min=\"0\" value=\"50\"></label><label>Normal max<input type=\"number\" id=\"original\" min=\"1\" value=\"100\"></label><button id=\"start\" class=\"alt\">Set HP</button></div></section>\n<section aria-live=\"polite\"><div id=\"mode\"></div><div id=\"total\"></div><progress id=\"pool\" max=\"100\"></progress><div id=\"note\"></div><div id=\"precise\"></div><div id=\"ceiling\"></div><div id=\"cost\"></div></section>\n<section><div class=\"row\"><label>Level<input id=\"gl\" type=\"number\" min=\"7\" max=\"20\" value=\"7\"></label><label>CR<input id=\"cr\" type=\"number\" min=\"0\" step=\"any\" value=\"0\"></label><label>Slot<input id=\"slot\" type=\"number\" min=\"4\" max=\"9\" value=\"4\"></label><label>Form max<input type=\"number\" id=\"target\" min=\"1\" value=\"3\"></label></div><div class=\"row\" style=\"margin-top:10px\"><button id=\"shift\">Transform</button><button class=\"alt\" id=\"back\">Revert</button></div></section>\n<section><div class=\"row\"><label>Amount<input type=\"number\" id=\"amount\" min=\"1\" value=\"2\"></label><button id=\"loss\">Damage</button><button id=\"gain\">Heal</button></div></section>\n<p role=\"alert\" id=\"err\"></p><button class=\"alt\" id=\"undo\">Undo last change</button>\n<p>Switch keeps the same slot and health fraction. Revert ends the spell. Use Cast for a fresh slot. Enter fractional CR as a decimal, e.g. 0.5 for ½.</p></main>"
+const el=id=>root.getElementById(id)
+let state,undo=[]
+function whole(id,min=1){
+ const n=Number(el(id).value)
+ if(!el(id).value.trim()||!Number.isSafeInteger(n)||n<min)throw Error('Enter a whole number of at least '+min+'.')
+ return BigInt(n)
+}
+function fraction(n,d){
+ if(n<=0n)return [0n,1n]
+ if(n>=d)return [1n,1n]
+ let a=n,b=d
+ while(b)[a,b]=[b,a%b]
+ return [n/a,d/a]
+}
+function hp(max){return (state.n*max+state.d-1n)/state.d}
+function shown(){return state.small??hp(state.max)}
+function revert(){
+ const {home}=state
+ ;[state.n,state.d]=fraction(hp(home),home)
+ state.max=home;state.body=false;state.small=null
+}
+function change(amount){
+ const {n,d,max,home}=state
+ if(amount>max-shown())amount=max-shown()
+ if(state.small!=null){
+  state.small+=amount
+  ;[state.n,state.d]=fraction(n*home+d*amount,d*home)
+  if(state.small<=0n||!state.n)revert()
+ }else{
+  ;[state.n,state.d]=fraction(n*max+d*amount,d*max)
+  if(!state.n)revert()
+ }
+}
+function display(){
+ const {home,max,n,d,body}=state
+ el('total').textContent=shown()+' / '+max
+ el('mode').textContent=body?'Assumed form':'Natural form'
+ el('note').textContent=n?'Natural form '+hp(home)+' / '+home+' HP':'Reverted at 0 HP. Resolve death saves on your turns if still dying.'
+ el('pool').value=Number(shown())*100/Number(max)
+ el('precise').textContent=state.small!=null?'Damage and healing count point for point.':n+' / '+d+' of maximum HP'
+ el('back').disabled=!body
+ el('shift').disabled=!n
+ if(body){
+  el('slot').value=String(state.spent.at(-1))
+  el('gl').value=String(state.gl)
+ }
+ el('gl').disabled=el('slot').disabled=body
+ ceiling()
+ el('shift').textContent=body?'Switch':'Cast'
+ el('cost').textContent='Slots spent '+(state.spent.join(', ')||'none')
+ el('undo').disabled=!undo.length
+ el('loss').disabled=!n
+ el('gain').disabled=shown()===max
+ el('err').textContent=''
+}
+function apply(id){
+ if(id==='undo'){if(undo.length)state=undo.pop();return display()}
+ let old=state&&{...state}
+ try{
+  if(id==='start'){
+   let max=whole('original'),cur=whole('current',0)
+   if(cur>max)throw Error('Current HP exceeds maximum HP.')
+   let [n,d]=fraction(cur,max)
+   state={max,home:max,n,d,body:false,spent:[]}
+  }else if(id==='shift'&&state.n){
+   const target=whole('target'),slot=whole('slot',4)
+   if(slot>9n)throw Error('Choose a slot from 4 to 9.')
+   const gl=whole('gl',7),cr=Number(el('cr').value)
+   if(gl>20n||slot>(gl+1n)/2n)throw Error('This slot is unavailable at that Gluttony level.')
+   if(!el('cr').value.trim()||!Number.isFinite(cr)||cr<0)throw Error('Enter a CR of 0 or higher.')
+   if(cr>ceiling())throw Error('This CR exceeds the limit for this casting.')
+   if(target>=1000n&&slot!==9n)throw Error('A form with 1,000 or more HP requires a 9th-level casting.')
+   state.gl=gl
+   state.small=null
+   if(target<state.home){
+    const {n,d}=state
+    state.small=(2n*n*target+d-1n)/(2n*d)||1n
+   }
+   if(!state.body){
+    state.spent=[...state.spent,slot]
+    if(state.small==null)[state.n,state.d]=fraction(hp(target),target)
+   }
+   state.max=target;state.body=true
+  }
+  else if(id==='back')revert()
+  else if(id==='gain'||id==='loss')change(whole('amount')*(id==='gain'?1n:-1n))
+  if(old)undo.push(old)
+  display()
+ }catch(e){el('err').textContent=e.message}
+}
+function ceiling(){
+ const l=+el('gl').value,s=+el('slot').value
+ const cap=l===20&&s===9?Infinity:Math.min(l,2*s)
+ el('ceiling').textContent=l<7||l>20||s<4||s>9||s>Math.ceil(l/2)?'Check level and slot':cap===Infinity?'No CR ceiling':'Maximum CR '+cap
+ return cap
+}
+el('gl').oninput=el('slot').oninput=ceiling
+for(const b of root.querySelectorAll('button'))b.onclick=()=>apply(b.id)
+apply('start')
+
+return box
+}
 function ref(view='levels'){
  const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class reference · SSS','<button id="emblem" aria-label="View the Gluttony emblem" aria-haspopup="dialog"><img src="./icons/edras-192.png" alt=""></button>')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
  const blocks=(list,id)=>list.map((x,i)=>row(id+'-'+i,x.name,'','',x.html)).join('')
@@ -517,6 +623,14 @@ function jump(back=false){
  $('tabs').innerHTML=Object.entries(tabs).map(([key,s])=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+ico(s)+label(key)+'</a>').join('')
  main.innerHTML=tab==='character'?character():'<section class="narrow">'+render(tab,view)+'</section>'
  if(tab==='world'&&view==='atlas')mountAtlas(id)
+ if(tab==='reference'&&view==='spells'){
+  const host=document.getElementById('original-13')
+  if(host){
+   host.querySelector('.detail').insertAdjacentHTML('beforeend',"<details id=\"form-calculator\"><summary style=\"cursor:pointer;line-height:1.5;padding:12px 0;font-weight:bold\">Assume the Consumed · HP calculator</summary><div id=\"form-mount\"></div></details>")
+   formCalculator??=buildFormCalculator()
+   document.getElementById('form-mount').append(formCalculator)
+  }
+ }
  const prev=saved[here]
  prev?.open?.forEach(k=>{if($(k)?.tagName==='DETAILS')$(k).open=true})
  if($('filter')){
