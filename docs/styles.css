@@ -314,3 +314,9 @@ details[id*="dungeon-"]>div{overflow-wrap:anywhere}
 .office p{margin:.4rem 0}
 .office .fight{margin-top:.8rem;padding-left:.75rem;border-left:2px solid var(--purple)}
 .office .fight>strong{font-size:.87rem;color:var(--lav)}
+
+.population{margin:1rem 0}
+.population h4{font:600 1rem/1.4 var(--serif);color:var(--lav);margin:0}
+.population .line{min-height:38px}
+.population .line>span{color:inherit}
+.population .line b{color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
