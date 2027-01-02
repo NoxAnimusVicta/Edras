@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.33', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.34', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -218,10 +218,26 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   const related=(label,items)=>items.length?'<div class="recordLinks"><strong>'+esc(label)+'</strong>'+items.map(r=>'<button type="button" data-record="'+esc(r.id)+'">'+esc(r.name)+(r.place?'<small>'+esc(r.info)+' · '+esc(r.kind)+' · '+esc(r.rank)+'</small>':'')+'</button>').join('')+'</div>':''
   const guildSites=g=>related('Dungeon records',(g.sites||[]).map(id=>bySite.get(id)).filter(Boolean))
   const field=(label,text)=>text?'<h3>'+esc(label)+'</h3>'+paragraphs(text):''
+const shortDate=s=>s?.replace(/:00$/,'')
+  const bossSummary=b=>b.life+' · '+b.name+(b.until?' · '+(b.admission?'Reset':'Passage open')+' until '+shortDate(b.until):'')
+  function bossCard(b,final,detail=true){
+   const mode=b.until?'vacant':'held'
+   const body=final?(b.until?'Reset ends '+shortDate(b.until)+'. The return to the hall is active.':'Entrance '+b.admission.toLowerCase()+'. No reset in progress.')
+    :(b.until?'Passage and return open until '+shortDate(b.until)+'.':'Passage closed. Return inactive.')
+   const badge='<span class="life '+mode+'">'+esc(b.life)+'</span>'
+   const heading='<div class="bossHeading">'+badge+'<strong>'+esc(b.name)+'</strong></div>'
+   const kind=b.name.toLowerCase().includes(b.form.toLowerCase())?'':b.form+' · '
+   return '<section class="office"><div class="eyebrow">'+(final?'Dungeon Boss':'Floor Boss')+' · '+esc(b.grade)+' rank</div>'+heading+hint(kind+'Elevated '+shortDate(b.raised))+P(body)+
+    (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint('Previous guardian · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
+    (detail?'<div class="fight"><strong>Last encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
+  }
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
-   const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,f.reports?.at(-1)?.text||((i+1===d.floors?'Dungeon Boss archive · ':'Earlier encounter · ')+f.guard),'',
-    observations(f.reports)+(f.desc?P(f.desc):'')+line('Recorded encounters',f.regular)+line('Elites',f.elite)+line(i+1===d.floors?'Archived Dungeon Boss encounter':'Archived Floor Boss encounter',f.guard)+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):'')+field('Recorded secret chamber',f.chamberReport))
+   const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,bossSummary(f.office),'',
+    bossCard(f.office,i+1===d.floors)+observations(f.reports)+
+    (f.guard!==f.office.name||f.office.until?hint('Earlier survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former guardian')):'')+
+    (f.desc?P(f.desc):'')+line('Recorded encounters',f.regular)+line('Elites',f.elite)+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
+
    let body=''
    if(d.records.length>12){
     for(let i=0;i<d.records.length;i+=10){
@@ -229,12 +245,12 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
      body+=row(prefix+'-span-'+i,'Floors '+(i+1)+'–'+(i+part.length),part[0].name.split(' · ')[0]+' to '+part.at(-1).name.split(' · ')[0],'',part.map((f,j)=>floor(f,i+j)).join(''))
     }
    }else body=d.records.map(floor).join('')
-   return row(prefix,d.name,[d.info,d.kind,'Rank '+d.rank,d.floors+' floors'].join(' · '),'',
+   return row(prefix,d.name,[d.info,d.kind,'Rank '+d.rank,d.floors+' floors',bossSummary(d.records.at(-1).office)].join(' · '),'',
     (local?jump(d.id,'Show on map',rural[d.id]?'Surveyed approach':'Associated settlement · '+d.info):'')+
-    field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
+    hint('System register · '+shortDate(a.registerAt))+bossCard(d.records.at(-1).office,true,false)+field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
     field(d.kind==='Trial'?'Trial objective':d.kind==='Breach'?'Breach':'Route',d.desc)+
     field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
-    line('Dungeon Boss chamber','Floor '+d.floors+' · '+d.records.at(-1).name)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. Archived encounters identify earlier occupants. Check dated observations for changes.')+
+    line('Dungeon Boss chamber','Floor '+d.floors+' · '+d.records.at(-1).name)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
     '<details><summary>Abandoned gear and remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
     related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
@@ -345,13 +361,13 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   const q=norm(query.value)
   list.hidden=!q
   if(!q)return
-  const matches=a.countries.flatMap(n=>n.dungeons).filter(d=>norm(d.name+' '+d.boss+' '+d.records.map(r=>r.name+' '+r.guard).join(' ')).includes(q))
+  const matches=a.countries.flatMap(n=>n.dungeons).filter(d=>norm(d.name+' '+d.boss+' '+d.records.map(r=>[r.name,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' ')).includes(q))
   const found=a.stops.filter(t=>searchableStops.get(t.id).includes(q)).sort((a,b)=>Number(norm(b.landmark||'').startsWith(q))-Number(norm(a.landmark||'').startsWith(q))||Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name))
   list.replaceChildren()
   for(const d of matches.slice(0,24)){
    const b=document.createElement('button')
    b.innerHTML=esc(d.name)+'<small>'+esc(d.info+' · '+d.kind+' · '+d.rank)+'</small>'
-   b.onclick=()=>{const j=d.records.findIndex(r=>norm(r.name+' '+r.guard).includes(q));visitSite(d.id,j+1)}
+   b.onclick=()=>{const j=d.records.findIndex(r=>norm([r.name,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).includes(q));visitSite(d.id,j+1)}
    list.append(b)
   }
   for(const t of found.slice(0,60)){
@@ -467,8 +483,13 @@ function buildIndex(){
  const push=(name,context,path,detail='')=>searchIndex.push([name,context,path,detail])
  for(const n of world.atlas.countries){
   push(n.name,'Public Register · Nation','world/atlas/'+n.id,n.info)
-  for(const b of n.dungeons)b.records.forEach((r,i)=>push(r.guard,b.name+' · Floor '+(i+1),'world/atlas/'+b.id+'-floor-'+(i+1),r.name))
-  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.boss+' '+b.records.map(r=>r.name+' '+r.guard).join(' '))
+  for(const b of n.dungeons)b.records.forEach((r,i)=>{
+   const path='world/atlas/'+b.id+'-floor-'+(i+1),where=b.name+' · Floor '+(i+1)
+   push(r.office.name,where+' · '+r.office.life,path,r.name+' '+r.office.form)
+   if(r.office.previous)push(r.office.previous,where+' · '+r.office.previousLife,path,r.name)
+   if(r.guard!==r.office.name&&r.guard!==r.office.previous)push(r.guard,where+' · Earlier encounter',path,r.name)
+  })
+  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.boss+' '+b.records.map(r=>[r.name,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' '))
  }
  for(const g of world.atlas.groups){
   push(g.name,'Public Register · '+g.nation,'world/atlas/'+g.id,g.info)

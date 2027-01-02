@@ -44,6 +44,8 @@ The Dungeons layer shows all 120 surveyed Dungeons on the world charts. Tap a ga
 
 The Public Register appears below the map. Open a nation to find its Guilds, adventurers and Dungeons. Each Dungeon has one entrance. The Register shows the last surveyed route, recorded dangers and materials found on each floor. A cleared Floor Boss chamber offers a one-way teleport back to the entrance hall. Parties entering the Dungeon still start on the first floor.
 
+The System registers ordinary Floor Bosses and Dungeon Bosses at elevation. Check the edition time, current name and life status above the last encounter. A previous kill can belong to a different guardian. Opening the register does not count as a visit. The character sheet remains at creation.
+
 Select a settlement to see local industries, supplies and reports. Population estimates and other observations describe what adventurers have learnt so far. The app receives new reports when a campaign update is published.
 
 People and Places list only people Nox has met and places he has visited. Both start empty. His introductory vision remains in the Journal. Hearing about a place does not count as visiting it.
