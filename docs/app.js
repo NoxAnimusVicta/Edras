@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.36', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.1.0', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -232,14 +232,14 @@ const shortDate=s=>s?.replace(/:00$/,'')
     combatLink(record.bossIdentity===b.name?record.bossBlock:null,b.name,'Combat stat block',b.cr,true)+
     (record.surveyBlock?combatLink(record.surveyBlock,record.guard,'Archive · '+record.guard,combat.profiles[record.surveyBlock].cr,true):'')+
     (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint('Previous guardian · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
-    (detail?'<div class="fight"><strong>Last encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
+    (detail&&b.result==='No encounter recorded since elevation.'?hint(b.result):detail?'<div class="fight"><strong>Last encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
   }
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
    const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,bossSummary(f.office),'',
     bossCard(f.office,i+1===d.floors,true,f)+observations(f.reports)+
     (f.guard!==f.office.name||f.office.until?hint('Earlier survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former guardian')):'')+
-    (f.desc?P(f.desc):'')+population('Recorded encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
+    (f.desc?P(f.desc):'')+field('Guardian lineage',f.lineage.join(' → '))+population('Recorded encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
 
    let body=''
    if(d.records.length>12){
@@ -255,7 +255,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
     field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
     line('Dungeon Boss chamber','Floor '+d.floors+' · '+d.records.at(-1).name)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
     '<details><summary>Abandoned gear and remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
-    related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('CR is the Challenge Rating of one entity. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
+    related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('Rank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
   const guild=g=>row('public-'+g.id,g.name,g.info,'',(badges[g.id]||'')+paragraphs(g.desc)+guildSites(g)+g.people.map(p=>row('public-'+p.id,p.name,p.role+' · '+p.info,'',P(p.detail)+(p.bio?P(p.bio):''))).join(''))
   const country=(n,i)=>{
@@ -263,7 +263,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
    return row('public-'+n.id,n.name,n.info,'',
     jump(n.capital,'Locate '+n.info.split(' · ')[0],'Capital')+summaries(notes.filter(e=>e.regions.includes(i+1)).slice(0,8))+
     n.parts.map(([label,s])=>'<h3>'+esc(label)+'</h3>'+P(s)).join('')+H('Guilds & adventurers')+group.map(guild).join('')+
-    H('Dungeons')+n.dungeons.map(b=>dungeon(b)).join('')+
+    H('Dungeons')+n.dungeons.map(b=>jump(b.id,b.name,b.kind+' · '+b.rank+' · '+b.floors+' floors · '+bossSummary(b.records.at(-1).office))).join('')+
     '<button data-region="'+(i+1)+'">Open regional map</button>')
   }
   const order=a.countries.map((n,i)=>i).sort((i,j)=>(j+1===ci)-(i+1===ci))
@@ -271,7 +271,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
     (notes.length?row('dispatches','Recent reports',notes[0].date,'',summaries(notes.slice(0,30))):'')+
     H('The Twelve Nations')+order.map(i=>country(a.countries[i],i)).join('')
   profiles.onclick=e=>{
-   const b=e.target.closest('button');if(!b)return
+   const b=e.target.closest('button');if(!b||b.dataset.combat)return
    if(b.dataset.record)return openRecord(b.dataset.record)
    if(b.dataset.medal){const i=Number(b.dataset.medal);show(a.groups[i-1].name,'<div class="fullMedal">'+b.innerHTML+'</div>');return}
    if(sites.has(b.dataset.pin))return visitSite(b.dataset.pin,0,true)
@@ -359,12 +359,13 @@ const shortDate=s=>s?.replace(/:00$/,'')
   cy=v-(ay+dy-box.clientHeight/2)/(map.h*fit*zoom)
   paint()
  }
+ const searchSites=a.countries.flatMap(n=>n.dungeons).map(d=>({d,label:norm(d.name+' '+d.boss),terms:d.records.map(r=>norm([r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' '))) }))
  const searchableStops=new Map(a.stops.map(t=>[t.id,norm(t.name+' '+t.trade+' '+t.need+' '+t.district+' '+t.desc)]))
  query.oninput=()=>{
   const q=norm(query.value)
   list.hidden=!q
   if(!q)return
-  const matches=a.countries.flatMap(n=>n.dungeons).filter(d=>norm(d.name+' '+d.boss+' '+d.records.map(r=>[r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' ')).includes(q))
+  const matches=searchSites.filter(s=>s.label.includes(q)||s.terms.some(t=>t.includes(q))).map(s=>s.d)
   const found=a.stops.filter(t=>searchableStops.get(t.id).includes(q)).sort((a,b)=>Number(norm(b.landmark||'').startsWith(q))-Number(norm(a.landmark||'').startsWith(q))||Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name))
   list.replaceChildren()
   for(const d of matches.slice(0,24)){

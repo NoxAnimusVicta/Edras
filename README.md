@@ -46,6 +46,8 @@ The Public Register appears below the map. Open a nation to find its Guilds, adv
 
 Open a Dungeon on the World map. Tap a population, an elite or a guardian’s **Combat stat block** to read the complete combat profile. Historical survey profiles are marked Archive. The offline download includes the 2014 rules entries.
 
+The 120 Dungeons have 4,810 floors. Compare the depth of a fight across routes. The rank describes the complete descent. F has 10 floors, E 20, D 30, C 40, B 50, A 60, S 70, SS 80 and SSS 100. A mixed route uses its highest rank for length.
+
 Challenge Rating (CR) is per entity. The map lists a CR for every regular population, elite and registered guardian. Edras playtest ratings are provisional. The floor rank is separate. Search the map by entity name to open a floor.
 
 The System registers ordinary Floor Bosses and Dungeon Bosses at elevation. Check the edition time, current name and life status above the last encounter. A previous kill can belong to a different guardian. Opening the register does not count as a visit. The character sheet remains at creation.
