@@ -1,5 +1,5 @@
 'use strict'
-const version='1.1.4', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.1.5', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -8,13 +8,13 @@ const tabs={character:'UserRound',abilities:'Swords',inventory:'Backpack',world:
 const label=s=>s[0].toUpperCase()+s.slice(1)
 const route=()=>location.hash.slice(1)||'character'
 const P=s=>'<p>'+esc(s)+'</p>'
-const H=s=>'<h2>'+esc(s)+'</h2>'
+const H=s=>'<h2>'+esc(headingCase(s))+'</h2>'
 const hint=s=>'<p class="note">'+esc(s)+'</p>'
-const line=(s,v)=>'<div class="line"><span>'+esc(s)+'</span><b>'+esc(v)+'</b></div>'
+const line=(s,v)=>'<div class="line"><span>'+esc(headingCase(s))+'</span><b>'+esc(v)+'</b></div>'
 const title=(s,tag='',action='')=>'<div class="title"><div><div class="eyebrow">'+esc(tag)+'</div><h1>'+esc(s)+'</h1></div>'+action+'</div>'
 const link=(url,name,i='ChevronRight')=>'<a class="link" href="#'+url+'">'+ico(i)+esc(name)+'</a>'
-const row=(id,name,info,extra,body,i='')=>'<details id="'+id+'"><summary>'+(i?ico(i):'')+'<div><strong>'+esc(name)+'</strong>'+(info?'<small>'+esc(info)+'</small>':'')+'</div>'+(extra?'<span class="tail">'+esc(extra)+'</span>':'')+ico('ChevronRight').replace('<svg','<svg class="chev"')+'</summary><div class="detail">'+body+'</div></details>'
-const empty=(icon,name,body)=>'<div class="empty">'+ico(icon)+'<strong>'+esc(name)+'</strong>'+esc(body)+'</div>'
+const row=(id,name,info,extra,body,i='')=>'<details id="'+id+'"><summary>'+(i?ico(i):'')+'<div><strong>'+esc(headingCase(name))+'</strong>'+(info?'<small>'+esc(info)+'</small>':'')+'</div>'+(extra?'<span class="tail">'+esc(extra)+'</span>':'')+ico('ChevronRight').replace('<svg','<svg class="chev"')+'</summary><div class="detail">'+body+'</div></details>'
+const empty=(icon,name,body)=>'<div class="empty">'+ico(icon)+'<strong>'+esc(headingCase(name))+'</strong>'+esc(body)+'</div>'
 const stat=(icon,name,value)=>'<div class="stat">'+ico(icon)+'<div><div class="label">'+name+'</div><b>'+value+'</b></div></div>'
 const chooser=(base,choices,active)=>'<div class="chooser">'+choices.map(([key,name])=>'<a href="#'+base+'/'+key+'"'+(key===active?' aria-current="page"':'')+'>'+esc(name)+'</a>').join('')+'</div>'
 const search=(id,txt)=>'<label class="search">'+ico('Search')+'<input type="search" autocomplete="off" id="'+id+'" aria-label="'+txt+'" placeholder="'+txt+'"></label>'
@@ -28,28 +28,28 @@ function character(){
  const symbols=['BicepsFlexed','Wind','HeartPulse','Brain','Eye','MessageCircle']
  const rows=names.map((n,i)=>'<tr class="'+(i===3?'best':'')+'"><td>'+ico(symbols[i])+n+'</td><td>'+pc.scores[i]+'</td><td>'+sign(pc.modifiers[i])+'</td><td class="'+([2,3].includes(i)?'prof':'')+'">'+sign(pc.saveBonuses[i])+'</td></tr>').join('')
  const skills=pc.checks.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(o=>line(o.name+' · '+o.ability,sign(o.bonus)+(pc.skills.includes(o.name)?' ◆':''))).join('')
- return '<section class="hero"><button class="art" id="art" aria-label="View full portrait of Nox" aria-haspopup="dialog"><img src="'+esc(pc.portrait)+'" alt="Nox on a sunlit forest path" fetchpriority="high">'+ico('Maximize2')+'</button><div class="copy"><div class="eyebrow">'+pc.race+'　·　Level '+pc.level+'</div><h1>'+esc(pc.name)+'</h1><div class="classline">'+pc.cls+'<span class="rank">'+pc.rank+'</span></div><div class="levels">'+meter('Heart','Hit points',pc.hp,pc.maxHp)+meter('Star','Experience',pc.xp,pc.nextXP)+'</div></div></section>'+
- '<div class="stats">'+stat('Shield','Armour class',pc.ac)+stat('Footprints','Speed',pc.speed+' ft')+stat('Zap','Initiative',sign(pc.initiative))+stat('Dices','Proficiency',sign(pc.pb))+'</div>'+
- '<div class="cols"><section>'+H('Ability scores')+'<table aria-label="Abilities and saving throws"><thead><tr><th>Ability</th><th>Score</th><th>Mod</th><th>Save</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note legend"><span class="prof">Proficient</span></p>'+
+ return '<section class="hero"><button class="art" id="art" aria-label="View full portrait of Nox" aria-haspopup="dialog"><img src="'+esc(pc.portrait)+'" alt="Nox on a sunlit forest path" fetchpriority="high">'+ico('Maximize2')+'</button><div class="copy"><div class="eyebrow">'+pc.race+'　·　Level '+pc.level+'</div><h1>'+esc(pc.name)+'</h1><div class="classline">'+pc.cls+'<span class="rank">'+pc.rank+'</span></div><div class="levels">'+meter('Heart','Hit Points',pc.hp,pc.maxHp)+meter('Star','Experience',pc.xp,pc.nextXP)+'</div></div></section>'+
+ '<div class="stats">'+stat('Shield','Armour Class',pc.ac)+stat('Footprints','Speed',pc.speed+' ft')+stat('Zap','Initiative',sign(pc.initiative))+stat('Dices','Proficiency',sign(pc.pb))+'</div>'+
+ '<div class="cols"><section>'+H('Ability Scores')+'<table aria-label="Abilities and saving throws"><thead><tr><th>Ability</th><th>Score</th><th>Mod</th><th>Save</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note legend"><span class="prof">Proficient</span></p>'+
  row('skills','Skills',pc.skills.join(' · '),'',skills,'ScrollText')+
- row('proficiency','Training & languages',pc.languages.join(' · '),'',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages',pc.languages.join(' · '))+line('Background',pc.background.name),'BookOpen')+
+ row('proficiency','Training & Languages',pc.languages.join(' · '),'',line('Weapons','Simple weapons, tendrils')+line('Armour','Light and medium')+line('Tool',pc.tool)+line('Languages',pc.languages.join(' · '))+line('Background',pc.background.name),'BookOpen')+
  row('background',pc.background.name,'Background · '+pc.background.feature,'',line('Skills',pc.background.skills.join(' · '))+line('Languages',pc.background.languages.join(' · '))+P(pc.background.description),'BookOpen')+
- '</section><section>'+H('Gluttony')+line('Tendrils',pc.tendrils+' · '+pc.reach+' ft reach')+line('Feeding Reflex',pc.reflexes+' per turn')+line('Adaptations',pc.level===1?'Record only':rules.progress[pc.level-1][5]+' spaces')+line('Spell attack',sign(pc.spellAttack))+line('Spell save DC',pc.dc)+slotLine()+link('abilities','View actions & spells','Sparkles')+H('Condition')+line('Current state',pc.conditions.join(', ')||'Healthy')+line('Temporary HP',pc.temp)+line('Hit dice',pc.hd+' / 1d8')+line('Passive Perception',pc.passive)+line('Concentration',pc.concentration||'None')+'</section></div>'
+ '</section><section>'+H('Gluttony')+line('Tendrils',pc.tendrils+' · '+pc.reach+' ft reach')+line('Feeding Reflex',pc.reflexes+' per turn')+line('Adaptations',pc.level===1?'Record only':rules.progress[pc.level-1][5]+' spaces')+line('Spell Attack',sign(pc.spellAttack))+line('Spell Save DC',pc.dc)+slotLine()+link('abilities','View Actions & Spells','Sparkles')+H('Condition')+line('Current State',pc.conditions.join(', ')||'Healthy')+line('Temporary HP',pc.temp)+line('Hit Dice',pc.hd+' / 1d8')+line('Passive Perception',pc.passive)+line('Concentration',pc.concentration||'None')+'</section></div>'
 }
-function slotLine(){return '<div class="line"><span>Level 1 slots</span><b>'+[0,1].map(i=>'<i class="'+(pc.slots[0]>i?'on':'')+'"></i>').join('')+' '+pc.slots[0]+' / 2</b></div>'}
+function slotLine(){return '<div class="line"><span>Level 1 Slots</span><b>'+[0,1].map(i=>'<i class="'+(pc.slots[0]>i?'on':'')+'"></i>').join('')+' '+pc.slots[0]+' / 2</b></div>'}
 const digestionPath=()=> 'reference/features/book-'+rules.features.findIndex(x=>x.name.endsWith('· Digestion'))
 function spell(s){return row('spell-'+slug(s.name),s.name,s.access+' · '+s.time+' · '+s.range,s.summary,
- '<div class="info">'+line('School',s.school)+line('Casting time',s.time)+line('Range',s.range)+line('Components',s.components)+line('Target',s.target)+line('Duration',s.duration)+'</div>'+P(s.description)+(s.scaling?P(s.scaling):'')+(s.name==='Drink the Blow'?link(digestionPath(),'Level 2 · Digestion','BookOpenText'):''),'Sparkles')}
+ '<div class="info">'+line('School',s.school)+line('Casting Time',s.time)+line('Range',s.range)+line('Components',s.components)+line('Target',s.target)+line('Duration',s.duration)+'</div>'+P(s.description)+(s.scaling?P(s.scaling):'')+(s.name==='Drink the Blow'?link(digestionPath(),'Level 2 · Digestion','BookOpenText'):''),'Sparkles')}
 function abilities(view='actions'){
- const tops=title('Abilities','Sin of Gluttony',link('reference','Class book','BookOpenText'))+'<div class="info">'+slotLine()+line('Concentration',pc.concentration||'None')+line('Adaptations',pc.level===1?'Record only':rules.progress[pc.level-1][5]+' spaces')+line('Spell attack',sign(pc.spellAttack))+line('Save DC',pc.dc)+'</div>'
+ const tops=title('Abilities','Sin of Gluttony',link('reference','Class Book','BookOpenText'))+'<div class="info">'+slotLine()+line('Concentration',pc.concentration||'None')+line('Adaptations',pc.level===1?'Record only':rules.progress[pc.level-1][5]+' spaces')+line('Spell Attack',sign(pc.spellAttack))+line('Save DC',pc.dc)+'</div>'
  return tops+chooser('abilities',[['actions','Actions'],['features','Features'],['spells','Spells']],view)+
- (view==='spells'?H('Cantrips')+pc.spells.filter(s=>!s.level).map(spell).join('')+H('Level 1 spells')+pc.spells.filter(s=>s.level).map(spell).join(''):
- view==='features'?H('Class, race & background')+pc.features.map(([n,s,d])=>row('feature-'+slug(n),n,s,'',P(d))).join(''):
- H('Attacks & actions')+hint('Four tendrils · One independent Reflex on your turn')+pc.actions.map(([n,t,b,d,r,e])=>row('action-'+slug(n),n,t+' · '+r,b+' · '+d,P(e),'Swords')).join('')+H('Reactions')+pc.spells.filter(s=>s.time==='Reaction').map(spell).join('')+link('abilities/spells','All nine spells','WandSparkles'))
+ (view==='spells'?H('Cantrips')+pc.spells.filter(s=>!s.level).map(spell).join('')+H('Level 1 Spells')+pc.spells.filter(s=>s.level).map(spell).join(''):
+ view==='features'?H('Class, Race & Background')+pc.features.map(([n,s,d])=>row('feature-'+slug(n),n,s,'',P(d))).join(''):
+ H('Attacks & actions')+hint('Four tendrils · One independent Reflex on your turn')+pc.actions.map(([n,t,b,d,r,e])=>row('action-'+slug(n),n,t+' · '+r,b+' · '+d,P(e),'Swords')).join('')+H('Reactions')+pc.spells.filter(s=>s.time==='Reaction').map(spell).join('')+link('abilities/spells','All Nine Spells','WandSparkles'))
 }
 function inventory(view='carried'){
  const g=pc.coins
- return title('Inventory','Personal belongings','<div class="coin">'+ico('Coins')+g.gp+' gp</div>')+chooser('inventory',[['carried','On you'],['storage','Storage']],view)+
+ return title('Inventory','Personal belongings','<div class="coin">'+ico('Coins')+g.gp+' gp</div>')+chooser('inventory',[['carried','On You'],['storage','Storage']],view)+
  (view==='storage'?empty('Backpack','No stored belongings','Nox has no recorded storage locations.'):H('Clothing')+pc.items.map(o=>row(o.id,o.name,'Worn','× '+o.quantity,P('Worn at character creation. Ordinary clothing provides no armour bonus.'),'Shirt')).join('')+H('Equipment')+line('Armour','Unarmoured · AC 10')+line('Carried weapons','None')+line('Attunement','0 / 3')+line('Purse',g.gp+' gp · '+g.sp+' sp · '+g.cp+' cp'))
 }
 const paragraphs=s=>s.split('\n\n').map(P).join('')
@@ -66,7 +66,7 @@ function atlasView(){
  '<div class="atlasFrame" id="viewportMap" tabindex="0" role="group" aria-label="Map of Edras. Use the arrow keys to pan, plus and minus to zoom."><img draggable="false" id="chart"><i id="atlasPin" hidden></i><div id="gateLayer"></div><span id="atlasWait" role="status">Loading chart…</span></div>'+
  '<div class="atlasControls"><button id="fitMap">Whole chart</button><span id="atlasZoom"></span><button id="lessMap" aria-label="Zoom out">−</button><button id="moreMap" aria-label="Zoom in">+</button><button id="bigMap" aria-label="Expand map">'+ico('Maximize2')+'</button></div>'+
  '<div id="atlasReadout" aria-live="polite"></div><section id="publicRecords"></section>'+
- '<details id="atlasGuide"><summary><div><strong>How the System maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
+ '<details id="atlasGuide"><summary><div><strong>How the System Maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
 }
 function mountAtlas(id){
  const a=world.atlas,box=$('viewportMap'),img=$('chart'),pin=$('atlasPin'),pick=$('mapSheet'),query=$('atlasQuery'),list=$('atlasList'),info=$('atlasReadout')
@@ -194,9 +194,9 @@ function register(){
   const summaries=xs=>xs.map(e=>P(e.date+' · '+e.text)).join('')
   const notes=a.reports.slice().reverse()
 const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e.sense+' · '+e.text)+(e.prior?'<details><summary>Earlier account</summary><div class="detail">'+Object.entries(e.prior).map(([key,v])=>line(key,v)).join('')+'</div></details>':'')).join('')
-  const field=(label,text)=>text?'<h3>'+esc(label)+'</h3>'+paragraphs(text):''
+  const field=(label,text)=>text?'<h3>'+esc(headingCase(label))+'</h3>'+paragraphs(text):''
 const shortDate=s=>s?.replace(/:00$/,'')
-  const population=(heading,f,k)=>'<section class="population"><h4>'+esc(heading)+'</h4>'+f[k].split(', ').map((name,i)=>combatLink(f[k+'Blocks'][i],name.replace(/^\d+ /,''),name,f[k+'CR'][i])).join('')+'</section>'
+  const population=(heading,f,k)=>'<section class="population"><h4>'+esc(headingCase(heading))+'</h4>'+f[k].split(', ').map((name,i)=>combatLink(f[k+'Blocks'][i],name.replace(/^\d+ /,''),name,f[k+'CR'][i],false,f[k+'Views'][i])).join('')+'</section>'
   const bossSummary=b=>b.life+' · '+b.name+' · CR '+b.cr+(b.until?' · '+(b.admission?'Reset':'Passage open')+' until '+shortDate(b.until):'')
   function bossCard(b,final,detail=true,record){
    const mode=b.until?'vacant':'held'
@@ -205,39 +205,39 @@ const shortDate=s=>s?.replace(/:00$/,'')
    const badge='<span class="life '+mode+'">'+esc(b.life)+'</span>'
    const heading='<div class="bossHeading">'+badge+'<strong>'+esc(b.name)+'</strong></div>'
    const kind=b.name.toLowerCase().includes(b.form.toLowerCase())?'':b.form+' · '
-   return '<section class="office"><div class="eyebrow">'+(final?'Dungeon Boss':'Floor Boss')+' · '+esc(b.grade)+' rank · CR '+esc(b.cr)+'</div>'+heading+hint(kind+'Elevated '+shortDate(b.raised))+P(body)+
-    combatLink(record.bossIdentity===b.name?record.bossBlock:null,b.name,'Combat stat block',b.cr,true)+
-    (record.surveyBlock?combatLink(record.surveyBlock,record.guard,'Archive · '+record.guard,combat.profiles[record.surveyBlock].cr,true):'')+
-    (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint('Previous guardian · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
-    (detail&&b.result==='No encounter recorded since elevation.'?hint(b.result):detail?'<div class="fight"><strong>Last encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
+   return '<section class="office"><div class="eyebrow">'+(final?'Dungeon Boss':'Floor Boss')+' · '+esc(b.grade)+' Rank · CR '+esc(b.cr)+'</div>'+heading+hint(kind+'Elevated '+shortDate(b.raised))+P(body)+
+    combatLink(record.bossIdentity===b.name?record.bossBlock:null,b.name,'Combat Stat Block',b.cr,true,record.guardianView)+
+    (record.surveyBlock?combatLink(record.surveyBlock,record.guard,'Archive · '+record.guard,combat.profiles[record.surveyBlock].cr,true,record.archiveView):'')+
+    (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint('Previous Guardian · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
+    (detail&&b.result==='No encounter recorded since elevation.'?hint(b.result):detail?'<div class="fight"><strong>Last Encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
   }
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
-   const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,bossSummary(f.office),'',
+   const floor=(f,i)=>row(prefix+'-floor-'+(i+1),f.name,bossSummary(f.office),'',
     bossCard(f.office,i+1===d.floors,true,f)+observations(f.reports)+
-    (f.guard!==f.office.name||f.office.until?hint('Earlier survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former guardian')):'')+
-    (f.desc?P(f.desc):'')+field('Guardian lineage',f.lineage.join(' → '))+population('Recorded encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
+    (f.guard!==f.office.name||f.office.until?hint('Earlier Survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former guardian')):'')+
+    (f.desc?P(f.desc):'')+field('Guardian Lineage',f.lineage.join(' → '))+population('Recorded Encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier Accounts',f.sighting)+line('Reported Materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
 
    let body=''
-   if(d.records.length>12){
+   if(d.bands){
     for(let i=0;i<d.records.length;i+=10){
      const part=d.records.slice(i,i+10)
-     body+=row(prefix+'-span-'+i,'Floors '+(i+1)+'–'+(i+part.length),part[0].name.split(' · ')[0]+' to '+part.at(-1).name.split(' · ')[0],'',part.map((f,j)=>floor(f,i+j)).join(''))
+     body+=row(prefix+'-span-'+i,'Floors '+(i+1)+'–'+(i+part.length),'','',P(d.bands[i/10])+part.map((f,j)=>floor(f,i+j)).join(''))
     }
    }else body=d.records.map(floor).join('')
    return row(prefix,d.name,[d.info,d.kind,'Rank '+d.rank,d.floors+' floors',bossSummary(d.records.at(-1).office)].join(' · '),'',
     (local?jump(d.id,'Show on map',rural[d.id]?'Surveyed approach':'Associated settlement · '+d.info):'')+
-    hint('System register · '+shortDate(a.registerAt))+bossCard(d.records.at(-1).office,true,false,d.records.at(-1))+field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
+    hint('System Register · '+shortDate(a.registerAt))+bossCard(d.records.at(-1).office,true,false,d.records.at(-1))+field('Entrance',d.entrance)+field('Entrance Hall',d.hall)+observations(d.reports)+
     field(d.kind==='Trial'?'Trial objective':d.kind==='Breach'?'Breach':'Route',d.desc)+
-    field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
-    line('Dungeon Boss chamber','Floor '+d.floors+' · '+d.records.at(-1).name)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
-    '<details><summary>Abandoned gear and remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
-    '<h3>Floor records</h3>'+hint('Rank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
+    field('Route',d.routeNote)+field('Lighting',d.lighting)+field('Inhabitants',d.builders)+field('Survey Notes',d.survey)+field('Previous Expedition',d.history)+
+    line('Dungeon Boss Chamber','Floor '+d.floors)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
+    '<details><summary>Abandoned Gear and Remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
+    '<h3>Floor Records</h3>'+hint('Rank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
   const country=(n,i)=>{
    return row('public-'+n.id,n.name,n.info,'',
     jump(n.capital,'Locate '+n.info.split(' · ')[0],'Capital')+summaries(notes.filter(e=>e.regions.includes(i+1)).slice(0,8))+
-    n.parts.map(([label,s])=>'<h3>'+esc(label)+'</h3>'+P(s)).join('')+
+    n.parts.map(([label,s])=>'<h3>'+esc(headingCase(label))+'</h3>'+P(s)).join('')+
     H('Dungeons')+n.dungeons.map(b=>jump(b.id,b.name,b.kind+' · '+b.rank+' · '+b.floors+' floors · '+bossSummary(b.records.at(-1).office))).join('')+
     '<button data-region="'+(i+1)+'">Open regional map</button>')
   }
@@ -418,7 +418,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
 }
 
 function worldView(view='atlas'){
- const head=title('World',view==='atlas'?'System map · '+world.atlas.date:'Nox’s record')+chooser('world',[['atlas','Map'],['people','People'],['places','Places'],['ongoing','Ongoing']],view)
+ const head=title('World',view==='atlas'?'System Map · '+world.atlas.date:'Nox’s record')+chooser('world',[['atlas','Map'],['people','People'],['places','Places'],['ongoing','Ongoing']],view)
  if(view==='atlas')return head+atlasView()
  if(view==='ongoing')return head+empty('ScrollText','No active commitments','No contracts, promises or System quests have been recorded.')
  const people=view==='people'
@@ -534,13 +534,13 @@ apply('start')
 return box
 }
 function ref(view='levels'){
- const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class reference · SSS','<button id="emblem" aria-label="View the Gluttony emblem" aria-haspopup="dialog"><img src="./icons/edras-192.png" alt=""></button>')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
+ const head=link('abilities','Abilities','ArrowLeft')+title('Gluttony','Class Reference · SSS','<button id="emblem" aria-label="View the Gluttony emblem" aria-haspopup="dialog"><img src="./icons/edras-192.png" alt=""></button>')+hint('Full progression and options. Nox’s current choices are on the Abilities tab.')+chooser('reference',[['levels','Levels'],['features','Features'],['appetites','Appetites'],['spells','Spells']],view)
  const blocks=(list,id)=>list.map((x,i)=>row(id+'-'+i,x.name,'','',x.html)).join('')
- const swaps=row('preparations','Preparing adaptations','Rest choices, swaps and instant manifestation','',rules.preparation)
+ const swaps=row('preparations','Preparing Adaptations','Rest choices, swaps and instant manifestation','',rules.preparation)
  if(view==='features')return head+swaps+blocks(rules.features,'book')
- if(view==='appetites')return head+rules.paths.map((x,i)=>H(x.name)+blocks(x.features,'path'+i)+row('grants-'+i,'Appetite spells','Always prepared once granted','',rules.grants.map(y=>line('Level '+y[0],y[2+i]+' · slot '+y[1])).join(''))).join('')
- if(view==='spells')return head+H('Spell list')+P('Stars mark original spells exclusive to Gluttony. A feature that explicitly steals or reproduces one can cross ranks, subject to its own limits.')+rules.list.map(x=>row('list-'+x[0],+x[0]?'Level '+x[0]:'Cantrips','Fixed · '+x[2],'',P(x[1]))).join('')+row('record-spells','Spells from your record','Additional preparations','',rules.recordSpells)+H('Original spells')+blocks(rules.originals,'original')
- return head+swaps+hint('Adaptations are prepared spaces. Retracting a power keeps its space occupied.')+'<div class="progressGrid"><table class="table" aria-label="Class progression"><thead><tr>'+['Level','Jaws','Reflex','Adaptations','Reach','Bite'].map((x,i)=>'<th><button data-sort="'+[0,3,4,5,6,7][i]+'">'+x+'</button></th>').join('')+'</tr></thead><tbody id="values">'+tableRows(rules.progress)+'</tbody></table></div>'+H('Level details & spell slots')+rules.progress.map((v,i)=>row('level-'+v[0],'Level '+v[0],v[2],'',line('Proficiency',v[1])+line('Adaptation spaces',v[5])+line('Rest',+v[0]===1?'Record only':+v[0]<7?'Long':'Short or Long')+line('On your turn',+v[0]<13?'No swaps':+v[0]<15?'Action · one':+v[0]<18?'Bonus Action · one':'Bonus Action · up to three')+line('Cantrips',v[8])+line('Prepared spells',v[9])+rules.slots[i].slice(1).map((n,s)=>Number(n)?line('Level '+(s+1)+' slots',n):'').join(''))).join('')
+ if(view==='appetites')return head+rules.paths.map((x,i)=>H(x.name)+blocks(x.features,'path'+i)+row('grants-'+i,'Appetite Spells','Always prepared once granted','',rules.grants.map(y=>line('Level '+y[0],y[2+i]+' · slot '+y[1])).join(''))).join('')
+ if(view==='spells')return head+H('Spell List')+P('Stars mark original spells exclusive to Gluttony. A feature that explicitly steals or reproduces one can cross ranks, subject to its own limits.')+rules.list.map(x=>row('list-'+x[0],+x[0]?'Level '+x[0]:'Cantrips','Fixed · '+x[2],'',P(x[1]))).join('')+row('record-spells','Spells from your record','Additional preparations','',rules.recordSpells)+H('Original Spells')+blocks(rules.originals,'original')
+ return head+swaps+hint('Adaptations are prepared spaces. Retracting a power keeps its space occupied.')+'<div class="progressGrid"><table class="table" aria-label="Class progression"><thead><tr>'+['Level','Jaws','Reflex','Adaptations','Reach','Bite'].map((x,i)=>'<th><button data-sort="'+[0,3,4,5,6,7][i]+'">'+x+'</button></th>').join('')+'</tr></thead><tbody id="values">'+tableRows(rules.progress)+'</tbody></table></div>'+H('Level details & spell slots')+rules.progress.map((v,i)=>row('level-'+v[0],'Level '+v[0],v[2],'',line('Proficiency',v[1])+line('Adaptation spaces',v[5])+line('Rest',+v[0]===1?'Record only':+v[0]<7?'Long':'Short or Long')+line('On Your turn',+v[0]<13?'No swaps':+v[0]<15?'Action · one':+v[0]<18?'Bonus Action · one':'Bonus Action · up to three')+line('Cantrips',v[8])+line('Prepared spells',v[9])+rules.slots[i].slice(1).map((n,s)=>Number(n)?line('Level '+(s+1)+' slots',n):'').join(''))).join('')
 }
 function tableRows(rows){return rows.map(r=>'<tr>'+[0,3,4,5,6,7].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'</tr>').join('')}
 function journal(){
@@ -548,9 +548,9 @@ function journal(){
  return title('Journal','Campaign record')+H('Before the first session')+
  row(v.id,v.name,'Divine vision · '+v.source,'',P(v.intro)+
  v.scenes.map(([topic,body])=>'<h3>'+esc(topic)+'</h3>'+P(body)).join('')+
- link('world/atlas','System map','Globe')+link('world/places','Places visited','MapPin'),'BookOpen')+
- '<button type="button" id="awakening" class="awakening" aria-haspopup="dialog">'+ico('Sparkles')+'<span><small>System notice</small>You are an adventurer.</span>'+ico('Maximize2')+'</button>'+
- hint('Character creation · No sessions recorded.')
+ link('world/atlas','System Map','Globe')+link('world/places','Places Visited','MapPin'),'BookOpen')+
+ '<button type="button" id="awakening" class="awakening" aria-haspopup="dialog">'+ico('Sparkles')+'<span><small>System Notice</small>You are an adventurer.</span>'+ico('Maximize2')+'</button>'+
+ hint('Character Creation · No sessions recorded.')
 }
 function render(tab,view){
  switch(tab){
@@ -558,13 +558,13 @@ function render(tab,view){
  case 'inventory':return inventory(view)
  case 'reference':return ref(view)
  case 'world':return worldView(view)
- case 'assets':return title('Assets','Holdings')+empty('Landmark','No holdings recorded','Nox has no property, mounts, vehicles or shared stores at character creation.')+link('inventory','Personal inventory','Backpack')
+ case 'assets':return title('Assets','Holdings')+empty('Landmark','No holdings recorded','Nox has no property, mounts, vehicles or shared stores at character creation.')+link('inventory','Personal Inventory','Backpack')
  case 'journal':return journal()
  default:return character()
  }
 }
 function buildIndex(){
- const push=(name,context,path,detail='')=>searchIndex.push([name,context,path,detail])
+ const push=(name,context,path,detail='')=>searchIndex.push([headingCase(name),context,path,detail])
  for(const n of world.atlas.countries){
   push(n.name,'Public Register · Nation','world/atlas/'+n.id,n.info)
   for(const b of n.dungeons)b.records.forEach((r,i)=>{
@@ -576,14 +576,14 @@ function buildIndex(){
   })
   for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.boss+' '+b.records.map(r=>[r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' '))
  }
- for(const m of world.atlas.maps)push(m.title,'System map · Chart','world/atlas/'+m.key)
- for(const p of world.atlas.stops)push(p.name,'System map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade+' '+p.need+' '+p.district)
+ for(const m of world.atlas.maps)push(m.title,'System Map · Chart','world/atlas/'+m.key)
+ for(const p of world.atlas.stops)push(p.name,'System Map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade+' '+p.need+' '+p.district)
  for(const [kind,items] of Object.entries(world.encounters))for(const x of items)push(x.name,'Nox · '+x.firstSeen,'world/'+kind+'/'+x.id,x.desc)
  for(const key of Object.keys(tabs))push(label(key),'Companion',key)
  push(pc.background.name,'Background · '+pc.background.feature,'character/training/background')
  for(const skill of pc.skills)push(skill,'Skill · '+(pc.background.skills.includes(skill)?pc.background.name:'Gluttony'),'character/training/skills')
  push('Languages',pc.languages.join(' · '),'character/training/proficiency')
- push('First awakening','System notice · You are an adventurer','journal/origin/awakening')
+ push('First Awakening','System Notice · You are an adventurer','journal/origin/awakening')
  push(pc.vision.name,'Journal · '+pc.vision.source+' · Crossing from Earth','journal/origin/'+pc.vision.id)
  for(const [v] of pc.actions)push(v,'Actions','abilities/actions/action-'+slug(v))
  for(const [v] of pc.features)push(v,'Features','abilities/features/feature-'+slug(v))
@@ -591,7 +591,7 @@ function buildIndex(){
  for(const item of pc.items)push(item.name,'Worn clothing','inventory/carried/'+item.id)
  rules.originals.forEach((x,i)=>push(x.name,'Gluttony · Full reference','reference/spells/original-'+i))
  push('Damage Resistance','Digestion · Gluttony level 2',digestionPath())
- push('Preparing adaptations','Gluttony · Full reference','reference/levels/preparations',rules.preparation)
+ push('Preparing Adaptations','Gluttony · Full reference','reference/levels/preparations',rules.preparation)
  rules.features.forEach((x,i)=>push(x.name,'Gluttony · Full reference','reference/features/book-'+i))
 }
 function results(input,output,scope=''){
@@ -646,33 +646,47 @@ function jump(back=false){
  else scrollTo(0,prev?.y||0)
  if($('awakening'))$('awakening').onclick=()=>{
   const a=pc.awakening
-  show('System notice','<div class="notice"><div class="eyebrow">First awakening</div><h3>You are an adventurer.</h3>'+line('Class',a.cls)+line('Class rank',a.rank)+line('Level',a.level)+'</div>')
+  show('System Notice','<div class="notice"><div class="eyebrow">First Awakening</div><h3>You are an adventurer.</h3>'+line('Class',a.cls)+line('Class rank',a.rank)+line('Level',a.level)+'</div>')
  }
  if(target?.id==='awakening'){target.focus({preventScroll:true});target.click()}
  if($('art'))$('art').onclick=()=>show(pc.name,'<img src="'+esc(pc.portrait)+'" alt="Nox standing barefoot on a forest path, wearing a black T-shirt and tracksuit pants">')
  if($('emblem'))$('emblem').onclick=()=>show('Sin of Gluttony','<img src="./art/crest.webp" alt="Crowned maw in violet on a black banner">')
 }
 let combat
-function combatLink(id,name,caption,cr,boss=false){
+function headingCase(value){
+ const small=/^(?:a|an|and|as|at|by|for|from|in|into|of|on|or|the|to|with|beneath|under)$/i
+ return String(value).replace(/[\p{L}]+(?:[’'][\p{L}]+)*/gu,(word,i,s)=>{
+  if(i&&small.test(word)&&!/[·(/]\s*$/.test(s.slice(0,i)))return word
+  return word[0].toUpperCase()+word.slice(1)
+ })
+}
+function appearance(button){
+ const view=combat.appearances[button.dataset.view]
+ if(!view||view.block!==button.dataset.combat||view.identity&&headingCase(view.identity)!==button.dataset.name)return hint('Appearance unavailable for this record.')
+ return '<section class="appearance"><h3>Appearance</h3>'+P(view.description)+(view.variant?hint(view.variant):'')+(view.equipment?P(view.equipment):'')+(view.origin?hint('Evolved from '+headingCase(view.origin)):'')+
+  (view.stages?'<details><summary>Evolution</summary>'+view.stages.map(([n,text])=>'<p><b>'+esc(n)+'</b><br>'+esc(text)+'</p>').join('')+'</details>':'')+'</section>'
+}
+function combatLink(id,name,caption,cr,boss=false,view=''){
+ name=headingCase(name);caption=headingCase(caption);if(!boss&&caption.startsWith('1 '))caption=name+' × 1'
  const z=combat.profiles[id]
  if(!z||z.cr!==cr)return hint('Combat record needs updating.')
- return '<button type="button" class="line combat-link" data-combat="'+esc(id)+'" data-name="'+esc(name)+'"'+(boss?' data-chamber="true"':'')+' aria-label="'+esc(name)+' · CR '+esc(cr)+' · Combat stat block"><span>'+esc(caption)+'</span><b>CR '+esc(cr)+'</b></button>'
+ return '<button type="button" class="line combat-link" data-view="'+esc(view)+'" data-combat="'+esc(id)+'" data-name="'+esc(name)+'"'+(boss?' data-chamber="true"':'')+' aria-label="'+esc(name)+' · CR '+esc(cr)+' · Combat Stat Block"><span>'+esc(caption)+'</span><b>CR '+esc(cr)+'</b></button>'
 }
 function combatBody(z,boss){
  const head='<div class="eyebrow">CR '+esc(z.cr)+' · '+z.xp.toLocaleString('en-US')+' XP'+(z.pb?' · Proficiency '+sign(z.pb):'')+'</div>'
  const chamber=boss?hint('Bound to the boss chamber.'):''
  if(z.ref)return head+chamber+P(z.ref+' · SRD 5.1 · p. '+z.page)+'<div id="plate" aria-live="polite">Loading combat record…</div>'+hint('This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Monster entries excerpted and arranged for mobile display.')
  const scores='<div class="combat-scores">'+['STR','DEX','CON','INT','WIS','CHA'].map((a,i)=>'<div><b>'+a+'</b><strong>'+z.scores[i]+' ('+sign(z.mods[i])+')</strong><small>Save '+sign(z.saves[i])+'</small></div>').join('')+'</div>'
- const facts=[['Armour Class',z.ac],['Hit points',z.hp+' ('+z.hd+')'],['Speed',z.speed],['Skills',z.skills],['Senses',z.senses],['Damage resistances',z.res],['Damage immunities',z.imm],['Condition immunities',z.cond],['Languages',z.lang]]
+ const facts=[['Armour Class',z.ac],['Hit Points',z.hp+' ('+z.hd+')'],['Speed',z.speed],['Skills',z.skills],['Senses',z.senses],['Damage Resistances',z.res],['Damage Immunities',z.imm],['Condition Immunities',z.cond],['Languages',z.lang]]
  const field=([k,v])=>v&&v!=='—'?'<p><b>'+k+'</b> '+esc(v)+'</p>':''
- const sections=[['Traits',z.traits],['Actions',z.actions],['Bonus actions',z.bonus],['Reactions',z.react],['Legendary actions',z.legend]]
+ const sections=[['Traits',z.traits],['Actions',z.actions],['Bonus Actions',z.bonus],['Reactions',z.react],['Legendary Actions',z.legend]]
  return head+P(z.type)+chamber+facts.slice(0,3).map(field).join('')+scores+facts.slice(3).map(field).join('')+
- sections.map(([title,items])=>items.length?'<h3>'+title+'</h3>'+items.map(t=>'<p>'+esc(t).replace(/^([^.]+\.) /,'<strong>$1</strong> ')+'</p>').join(''):'').join('')+
- hint(z.successor?'Provisional Edras profile · Elevated native elite':'Edras playtest profile · Provisional CR')
+ sections.map(([title,items])=>items.length?'<h3>'+title+'</h3>'+items.map(t=>'<p>'+esc(t).replace(/^([^.]+\.) /,(_,lead)=>'<strong>'+(/^[0-9]/.test(lead)?lead:headingCase(lead.split(' (')[0])+lead.slice(lead.split(' (')[0].length))+'</strong> ')+'</p>').join(''):'').join('')+
+ hint(z.manual|| (z.successor?'Provisional Edras profile · Elevated native elite':'Edras playtest profile · Provisional CR'))
 }
 async function openCombat(button){
  const z=combat.profiles[button.dataset.combat]
- show(button.dataset.name,'<article class="combat-sheet">'+combatBody(z,!!button.dataset.chamber)+'</article>')
+ show(button.dataset.name,'<article class="combat-sheet">'+appearance(button)+combatBody(z,!!button.dataset.chamber)+'</article>')
  if(!z.ref)return
  const plate=$('plate')
  async function loadPlate(){
@@ -706,7 +720,7 @@ function show(name,html){
 }
 function notify(s){clearTimeout(statusTimer);$('status').textContent=s;statusTimer=setTimeout(()=>$('status').textContent='',4300)}
 function about(){
- show('Edras Companion','<h3>Install on iPhone</h3>'+P('Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open the installed app online once to download its offline files.')+P('Refresh app checks for a new release. Your sheet follows the published campaign record.')+H('Current release')+line('App',version)+line('Sheet',sheet.version)+line('Through',sheet.throughEvent)+line('Rules','2014 fifth edition')+line('Class','Gluttony · Playtest 10')+'<a href="./LUCIDE-LICENSE.txt" class="link">Lucide icon credits</a>')
+ show('Edras Companion','<h3>Install on iPhone</h3>'+P('Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open the installed app online once to download its offline files.')+P('Refresh App checks for a new release. Your sheet follows the published campaign record.')+H('Current release')+line('App',version)+line('Sheet',sheet.version)+line('Through',sheet.throughEvent)+line('Rules','2014 fifth edition')+line('Class','Gluttony · Playtest 10')+'<a href="./LUCIDE-LICENSE.txt" class="link">Lucide icon credits</a>')
 }
 function exportSheet(){
  const u=URL.createObjectURL(new Blob([JSON.stringify(sheet,null,2)],{type:'application/json'}))
@@ -792,6 +806,13 @@ async function init(){
   if(files.some(x=>x.version!==version))throw Error()
   ;[sheet,world,rules,combat]=files
   pc=sheet.character
+  // Format a display copy. Preserve Council identities and recorded prose in the source.
+  for(const c of world.atlas.countries)for(const d of c.dungeons)for(const f of d.records){
+   for(const k of ['name','guard','bossIdentity'])if(f[k])f[k]=headingCase(f[k])
+   for(const k of ['form','name','previous','who'])if(f.office[k])f.office[k]=headingCase(f.office[k])
+   f.lineage=f.lineage.map(headingCase)
+   for(const k of ['regular','elite'])f[k]=f[k].split(', ').map(headingCase).join(', ')
+  }
   bind();buildIndex();jump(true)
  }catch(err){
   console.error(err)
