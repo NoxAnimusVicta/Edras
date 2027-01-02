@@ -1,5 +1,5 @@
 'use strict'
-const version='1.1.5', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.1.6', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -196,7 +196,7 @@ function register(){
 const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e.sense+' · '+e.text)+(e.prior?'<details><summary>Earlier account</summary><div class="detail">'+Object.entries(e.prior).map(([key,v])=>line(key,v)).join('')+'</div></details>':'')).join('')
   const field=(label,text)=>text?'<h3>'+esc(headingCase(label))+'</h3>'+paragraphs(text):''
 const shortDate=s=>s?.replace(/:00$/,'')
-  const population=(heading,f,k)=>'<section class="population"><h4>'+esc(headingCase(heading))+'</h4>'+f[k].split(', ').map((name,i)=>combatLink(f[k+'Blocks'][i],name.replace(/^\d+ /,''),name,f[k+'CR'][i],false,f[k+'Views'][i])).join('')+'</section>'
+  const population=(heading,f,k)=>'<section class="population"><h4>'+esc(headingCase(heading))+'</h4>'+f[k].split(', ').map(populationLabel).map((name,i)=>combatLink(f[k+'Blocks'][i],name.replace(/^\d+ /,''),name,f[k+'CR'][i],false,f[k+'Views'][i])).join('')+'</section>'
   const bossSummary=b=>b.life+' · '+b.name+' · CR '+b.cr+(b.until?' · '+(b.admission?'Reset':'Passage open')+' until '+shortDate(b.until):'')
   function bossCard(b,final,detail=true,record){
    const mode=b.until?'vacant':'held'
@@ -208,15 +208,15 @@ const shortDate=s=>s?.replace(/:00$/,'')
    return '<section class="office"><div class="eyebrow">'+(final?'Dungeon Boss':'Floor Boss')+' · '+esc(b.grade)+' Rank · CR '+esc(b.cr)+'</div>'+heading+hint(kind+'Elevated '+shortDate(b.raised))+P(body)+
     combatLink(record.bossIdentity===b.name?record.bossBlock:null,b.name,'Combat Stat Block',b.cr,true,record.guardianView)+
     (record.surveyBlock?combatLink(record.surveyBlock,record.guard,'Archive · '+record.guard,combat.profiles[record.surveyBlock].cr,true,record.archiveView):'')+
-    (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint('Previous Guardian · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
-    (detail&&b.result==='No encounter recorded since elevation.'?hint(b.result):detail?'<div class="fight"><strong>Last Encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
+    (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint((final?'Previous Dungeon Boss':'Previous Floor Boss')+' · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
+    (detail&&b.result==='No encounter recorded since elevation.'?hint(b.result):detail?'<div class="fight"><strong>Last Encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result.replace(/\bguardian\b/gi,final?'Dungeon Boss':'Floor Boss'))+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
   }
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
    const floor=(f,i)=>row(prefix+'-floor-'+(i+1),f.name,bossSummary(f.office),'',
     bossCard(f.office,i+1===d.floors,true,f)+observations(f.reports)+
-    (f.guard!==f.office.name||f.office.until?hint('Earlier Survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former guardian')):'')+
-    (f.desc?P(f.desc):'')+field('Guardian Lineage',f.lineage.join(' → '))+population('Recorded Encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier Accounts',f.sighting)+line('Reported Materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
+    (f.guard!==f.office.name||f.office.until?hint('Earlier Survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former boss')):'')+
+    (f.desc?P(f.desc):'')+field('Boss Lineage',f.lineage.join(' → '))+population('Recorded Encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier Accounts',f.sighting)+line('Reported Materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
 
    let body=''
    if(d.bands){
@@ -333,7 +333,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
   cy=v-(ay+dy-box.clientHeight/2)/(map.h*fit*zoom)
   paint()
  }
- const searchSites=a.countries.flatMap(n=>n.dungeons).map(d=>({d,label:norm(d.name+' '+d.boss),terms:d.records.map(r=>norm([r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' '))) }))
+ const searchSites=a.countries.flatMap(n=>n.dungeons).map(d=>({d,label:norm(d.name+' '+(d.alias||'')+' '+d.boss),terms:d.records.map(r=>norm([r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' '))) }))
  const searchableStops=new Map(a.stops.map(t=>[t.id,norm(t.name+' '+t.trade+' '+t.need+' '+t.district+' '+t.desc)]))
  query.oninput=()=>{
   const q=norm(query.value)
@@ -574,7 +574,7 @@ function buildIndex(){
    if(r.office.previous)push(r.office.previous,where+' · '+r.office.previousLife,path,r.name)
    if(r.guard!==r.office.name&&r.guard!==r.office.previous)push(r.guard,where+' · Earlier encounter',path,r.name)
   })
-  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.boss+' '+b.records.map(r=>[r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' '))
+  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+(b.alias||'')+' '+b.boss+' '+b.records.map(r=>[r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' '))
  }
  for(const m of world.atlas.maps)push(m.title,'System Map · Chart','world/atlas/'+m.key)
  for(const p of world.atlas.stops)push(p.name,'System Map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade+' '+p.need+' '+p.district)
@@ -665,6 +665,11 @@ function appearance(button){
  if(!view||view.block!==button.dataset.combat||view.identity&&headingCase(view.identity)!==button.dataset.name)return hint('Appearance unavailable for this record.')
  return '<section class="appearance"><h3>Appearance</h3>'+P(view.description)+(view.variant?hint(view.variant):'')+(view.equipment?P(view.equipment):'')+(view.origin?hint('Evolved from '+headingCase(view.origin)):'')+
   (view.stages?'<details><summary>Evolution</summary>'+view.stages.map(([n,text])=>'<p><b>'+esc(n)+'</b><br>'+esc(text)+'</p>').join('')+'</details>':'')+'</section>'
+}
+function populationLabel(value){
+ const x=value.replace(/helmsmens/gi,'helmsmen')
+ if(!x.startsWith('1 ')||/boss$/i.test(x))return x
+ return /harpies$/i.test(x)?x.slice(0,-3)+'y':x.replace(/s$/,'')
 }
 function combatLink(id,name,caption,cr,boss=false,view=''){
  name=headingCase(name);caption=headingCase(caption);if(!boss&&caption.startsWith('1 '))caption=name+' × 1'
