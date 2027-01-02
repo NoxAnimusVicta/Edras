@@ -1,5 +1,5 @@
 'use strict'
-const version='1.1.0', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.1.1', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -68,26 +68,7 @@ function atlasView(){
  '<div id="atlasReadout" aria-live="polite"></div><section id="publicRecords"></section>'+
  '<details id="atlasGuide"><summary><div><strong>How the System maps Edras</strong><small>'+esc(a.date)+' · Shared survey</small></div>'+ico('ChevronRight')+'</summary><div class="detail">'+a.guide.map(P).join('')+'</div></details>'
 }
-function mirageDate(input){
- const months='Harvest Vintage Leafall Frost Longnight Candle Thaw Blossom Hay Highsun Reaping Stubble'.split(' ')
- const festivals=['Homecoming','Accounts','Remembrance','Gifts','First Light']
- let m=/^(?:(\d+) )?([A-Za-z ]+) (\d+) CR$/.exec(input)
- if(!m)return null
- let day=Number(m[1]),year=Number(m[3]),month=months.indexOf(m[2]),f=festivals.indexOf(m[2])
- if(f>=0&&!m[1])return [f===4?'1 Harvest':festivals[f+1],(year+(f===4?1:0))+' CR']
- if(month<0||!(day>=1&&day<=30))return null
- return [day<30?(day+1)+' '+months[month]:month===11?festivals[0]:'1 '+months[month+1],year+' CR']
-}
-function setMirageDate(input){
- const next=mirageDate(input)
- if(!next)return
- const style=document.documentElement.style
- style.setProperty('--mirage-date','"'+next.join('\\A ')+'"')
- style.setProperty('--mirage-size',Math.min(8.8,92/next[0].length)+'cqw')
-}
-
 function mountAtlas(id){
- setMirageDate(world.atlas.date)
  const a=world.atlas,box=$('viewportMap'),img=$('chart'),pin=$('atlasPin'),pick=$('mapSheet'),query=$('atlasQuery'),list=$('atlasList'),info=$('atlasReadout')
  let selected=a.stops.find(t=>t.id===id),map,zoom=1,cx=.5,cy=.5,w,h,x,y,fit,items=[],coords=[],touch=new Map(),drag,dirty=false
  const key=k=>a.maps.find(m=>m.key===k)
@@ -212,11 +193,7 @@ function register(){
   const jump=(id,name,info='')=>'<button type="button" data-pin="'+id+'"><b>'+esc(name)+'</b><small>'+esc(info)+'</small></button>'
   const summaries=xs=>xs.map(e=>P(e.date+' · '+e.text)).join('')
   const notes=a.reports.slice().reverse()
-  const badges={"guild-1": "<button type=\"button\" aria-label=\"Enlarge The White Hart emblem\" data-medal=\"1\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest1\"></span></button>", "guild-2": "<button type=\"button\" aria-label=\"Enlarge Aureus emblem\" data-medal=\"2\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest2\"></span></button>", "guild-3": "<button type=\"button\" aria-label=\"Enlarge Terra Incognita emblem\" data-medal=\"3\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest3\"></span></button>", "guild-4": "<button type=\"button\" aria-label=\"Enlarge Svalinn emblem\" data-medal=\"4\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest4\"></span></button>", "guild-5": "<button type=\"button\" aria-label=\"Enlarge Draugr emblem\" data-medal=\"5\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest5\"></span></button>", "guild-6": "<button type=\"button\" aria-label=\"Enlarge Gjallarhorn emblem\" data-medal=\"6\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest6\"></span></button>", "guild-7": "<button type=\"button\" aria-label=\"Enlarge Adamant emblem\" data-medal=\"7\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest7\"></span></button>", "guild-8": "<button type=\"button\" aria-label=\"Enlarge The Brass Mole emblem\" data-medal=\"8\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest8\"></span></button>", "guild-9": "<button type=\"button\" aria-label=\"Enlarge Regalia emblem\" data-medal=\"9\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest9\"></span></button>", "guild-10": "<button type=\"button\" aria-label=\"Enlarge The Court of Pearls emblem\" data-medal=\"10\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest10\"></span></button>", "guild-11": "<button type=\"button\" aria-label=\"Enlarge Libertas emblem\" data-medal=\"11\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest11\"></span></button>", "guild-12": "<button type=\"button\" aria-label=\"Enlarge Mnemosyne emblem\" data-medal=\"12\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest12\"></span></button>", "guild-13": "<button type=\"button\" aria-label=\"Enlarge Silver Bough emblem\" data-medal=\"13\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest13\"></span></button>", "guild-14": "<button type=\"button\" aria-label=\"Enlarge The Velvet Antler emblem\" data-medal=\"14\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest14\"></span></button>", "guild-15": "<button type=\"button\" aria-label=\"Enlarge The Wandering Wood emblem\" data-medal=\"15\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest15\"></span></button>", "guild-16": "<button type=\"button\" aria-label=\"Enlarge Iron Crescent emblem\" data-medal=\"16\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest16\"></span></button>", "guild-17": "<button type=\"button\" aria-label=\"Enlarge Red Comet emblem\" data-medal=\"17\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest17\"></span></button>", "guild-18": "<button type=\"button\" aria-label=\"Enlarge Daughters of the Sky emblem\" data-medal=\"18\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest18\"></span></button>", "guild-19": "<button type=\"button\" aria-label=\"Enlarge Jade Dragon emblem\" data-medal=\"19\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest19\"></span></button>", "guild-20": "<button type=\"button\" aria-label=\"Enlarge The Thousand Eyes emblem\" data-medal=\"20\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest20\"></span></button>", "guild-21": "<button type=\"button\" aria-label=\"Enlarge The Hundred Chapters emblem\" data-medal=\"21\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest21\"></span></button>", "guild-22": "<button type=\"button\" aria-label=\"Enlarge Panacea emblem\" data-medal=\"22\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest22\"></span></button>", "guild-23": "<button type=\"button\" aria-label=\"Enlarge Simurgh emblem\" data-medal=\"23\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest23\"></span></button>", "guild-24": "<button type=\"button\" aria-label=\"Enlarge The Obsidian Brood emblem\" data-medal=\"24\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest24\"></span></button>", "guild-25": "<button type=\"button\" aria-label=\"Enlarge Ursa Major emblem\" data-medal=\"25\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest25\"></span></button>", "guild-26": "<button type=\"button\" aria-label=\"Enlarge Carnevale emblem\" data-medal=\"26\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest26\"></span></button>", "guild-27": "<button type=\"button\" aria-label=\"Enlarge Paragon emblem\" data-medal=\"27\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest27\"></span></button>", "guild-28": "<button type=\"button\" aria-label=\"Enlarge Oasis emblem\" data-medal=\"28\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest28\"></span></button>", "guild-29": "<button type=\"button\" aria-label=\"Enlarge Sirocco emblem\" data-medal=\"29\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest29\"></span></button>", "guild-30": "<button type=\"button\" aria-label=\"Enlarge Mirage emblem\" data-medal=\"30\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest30\"></span></button>", "guild-31": "<button type=\"button\" aria-label=\"Enlarge Gemini emblem\" data-medal=\"31\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest31\"></span></button>", "guild-32": "<button type=\"button\" aria-label=\"Enlarge Fangs of Sobek emblem\" data-medal=\"32\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest32\"></span></button>", "guild-33": "<button type=\"button\" aria-label=\"Enlarge Cartouche emblem\" data-medal=\"33\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest33\"></span></button>", "guild-34": "<button type=\"button\" aria-label=\"Enlarge Polaris emblem\" data-medal=\"34\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest34\"></span></button>", "guild-35": "<button type=\"button\" aria-label=\"Enlarge Halcyon emblem\" data-medal=\"35\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest35\"></span></button>", "guild-36": "<button type=\"button\" aria-label=\"Enlarge The Pale Passenger emblem\" data-medal=\"36\" class=\"guildArt\"><span aria-hidden=\"true\" class=\"guildShield crest36\"></span></button>"}
 const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e.sense+' · '+e.text)+(e.prior?'<details><summary>Earlier account</summary><div class="detail">'+Object.entries(e.prior).map(([key,v])=>line(key,v)).join('')+'</div></details>':'')).join('')
-  const bySite=new Map(a.countries.flatMap(n=>n.dungeons.map(d=>[d.id,d])))
-  const related=(label,items)=>items.length?'<div class="recordLinks"><strong>'+esc(label)+'</strong>'+items.map(r=>'<button type="button" data-record="'+esc(r.id)+'">'+esc(r.name)+(r.place?'<small>'+esc(r.info)+' · '+esc(r.kind)+' · '+esc(r.rank)+'</small>':'')+'</button>').join('')+'</div>':''
-  const guildSites=g=>related('Dungeon records',(g.sites||[]).map(id=>bySite.get(id)).filter(Boolean))
   const field=(label,text)=>text?'<h3>'+esc(label)+'</h3>'+paragraphs(text):''
 const shortDate=s=>s?.replace(/:00$/,'')
   const population=(heading,f,k)=>'<section class="population"><h4>'+esc(heading)+'</h4>'+f[k].split(', ').map((name,i)=>combatLink(f[k+'Blocks'][i],name.replace(/^\d+ /,''),name,f[k+'CR'][i])).join('')+'</section>'
@@ -255,14 +232,12 @@ const shortDate=s=>s?.replace(/:00$/,'')
     field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
     line('Dungeon Boss chamber','Floor '+d.floors+' · '+d.records.at(-1).name)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
     '<details><summary>Abandoned gear and remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
-    related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('Rank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
+    '<h3>Floor records</h3>'+hint('Rank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
-  const guild=g=>row('public-'+g.id,g.name,g.info,'',(badges[g.id]||'')+paragraphs(g.desc)+guildSites(g)+g.people.map(p=>row('public-'+p.id,p.name,p.role+' · '+p.info,'',P(p.detail)+(p.bio?P(p.bio):''))).join(''))
   const country=(n,i)=>{
-   const group=a.groups.filter(g=>g.nation===n.short)
    return row('public-'+n.id,n.name,n.info,'',
     jump(n.capital,'Locate '+n.info.split(' · ')[0],'Capital')+summaries(notes.filter(e=>e.regions.includes(i+1)).slice(0,8))+
-    n.parts.map(([label,s])=>'<h3>'+esc(label)+'</h3>'+P(s)).join('')+H('Guilds & adventurers')+group.map(guild).join('')+
+    n.parts.map(([label,s])=>'<h3>'+esc(label)+'</h3>'+P(s)).join('')+
     H('Dungeons')+n.dungeons.map(b=>jump(b.id,b.name,b.kind+' · '+b.rank+' · '+b.floors+' floors · '+bossSummary(b.records.at(-1).office))).join('')+
     '<button data-region="'+(i+1)+'">Open regional map</button>')
   }
@@ -273,7 +248,6 @@ const shortDate=s=>s?.replace(/:00$/,'')
   profiles.onclick=e=>{
    const b=e.target.closest('button');if(!b||b.dataset.combat)return
    if(b.dataset.record)return openRecord(b.dataset.record)
-   if(b.dataset.medal){const i=Number(b.dataset.medal);show(a.groups[i-1].name,'<div class="fullMedal">'+b.innerHTML+'</div>');return}
    if(sites.has(b.dataset.pin))return visitSite(b.dataset.pin,0,true)
    if(b.dataset.pin)locate(a.stops.find(t=>t.id===b.dataset.pin))
    if(b.dataset.region){selected=null;activeSite=null;loadChart(a.maps[Number(b.dataset.region)+4].key)}
@@ -495,10 +469,6 @@ function buildIndex(){
    if(r.guard!==r.office.name&&r.guard!==r.office.previous)push(r.guard,where+' · Earlier encounter',path,r.name)
   })
   for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.boss+' '+b.records.map(r=>[r.name,r.regular,r.elite,r.guard,r.office.name,r.office.form,r.office.previous].join(' ')).join(' '))
- }
- for(const g of world.atlas.groups){
-  push(g.name,'Public Register · '+g.nation,'world/atlas/'+g.id,g.info)
-  for(const p of g.people)push(p.name,p.role+' · '+g.name,'world/atlas/'+p.id)
  }
  for(const m of world.atlas.maps)push(m.title,'System map · Chart','world/atlas/'+m.key)
  for(const p of world.atlas.stops)push(p.name,'System map · '+world.atlas.maps[p.region+4].title+' · '+p.kind,'world/atlas/'+p.id,p.trade+' '+p.need+' '+p.district)

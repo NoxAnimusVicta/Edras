@@ -42,7 +42,7 @@ World opens the System map. Its 17 charts include world, trade and regional view
 
 The Dungeons layer shows all 120 surveyed Dungeons on the world charts. Tap a gate to open its record or a number to choose from a group. Zoom in to separate nearby sites. List shows every Dungeon on the selected chart. Markers use the survey position where one is available and otherwise the associated settlement. Hide the layer to select a town under a marker.
 
-The Public Register appears below the map. Open a nation to find its Guilds, adventurers and Dungeons. Each Dungeon has one entrance. The Register shows the last surveyed route, recorded dangers and materials found on each floor. A cleared Floor Boss chamber offers a one-way teleport back to the entrance hall. Parties entering the Dungeon still start on the first floor.
+The Public Register appears below the map. Open a nation for its regional profile and Dungeons. The Register omits Guilds and their members. Each Dungeon has one entrance. The Register shows the last surveyed route, recorded dangers and materials found on each floor. A cleared Floor Boss chamber offers a one-way teleport back to the entrance hall. Parties entering the Dungeon still start on the first floor.
 
 Open a Dungeon on the World map. Tap a population, an elite or a guardian’s **Combat stat block** to read the complete combat profile. Historical survey profiles are marked Archive. The offline download includes the 2014 rules entries.
 
