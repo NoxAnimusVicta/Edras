@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.30', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.32', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -61,7 +61,7 @@ let atlasCleanup
 const gateIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M3 21V10a9 9 0 1 1 18 0v11h-6V10a3 3 0 1 0-6 0v11H3Zm2-7h3v-1H5zm11 0h3v-1h-3zM11 3v3h2V3zm-5 4 2 2 1-1-2-2zm12 0-2 2-1-1 2-2z"/></svg>'
 function atlasView(){
  const a=world.atlas
- return '<div class="atlasTools"><label for="mapSheet" class="srMap">Chart</label><select id="mapSheet">'+a.maps.map(m=>'<option value="'+m.key+'">'+esc(m.title)+'</option>').join('')+'</select><div class="atlasFind">'+search('atlasQuery','Find a place, trade or Dungeon')+'<div id="atlasList" hidden></div></div></div>'+
+ return '<div class="atlasTools"><label for="mapSheet" class="srMap">Chart</label><select id="mapSheet">'+a.maps.map(m=>'<option value="'+m.key+'">'+esc(m.title)+'</option>').join('')+'</select><div class="atlasFind">'+search('atlasQuery','Find a place, trade, Dungeon or boss')+'<div id="atlasList" hidden></div></div></div>'+
  '<div class="gateTools"><button type="button" id="gateToggle" aria-pressed="true" aria-controls="gateLayer">'+gateIcon+'Dungeons</button><button type="button" id="gateDirectory" aria-haspopup="dialog"></button></div>'+
  '<div class="atlasFrame" id="viewportMap" tabindex="0" role="group" aria-label="Map of Edras. Use the arrow keys to pan, plus and minus to zoom."><img draggable="false" id="chart"><i id="atlasPin" hidden></i><div id="gateLayer"></div><span id="atlasWait" role="status">Loading chart…</span></div>'+
  '<div class="atlasControls"><button id="fitMap">Whole chart</button><span id="atlasZoom"></span><button id="lessMap" aria-label="Zoom out">−</button><button id="moreMap" aria-label="Zoom in">+</button><button id="bigMap" aria-label="Expand map">'+ico('Maximize2')+'</button></div>'+
@@ -221,7 +221,7 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
    const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,f.guard,'',
-    observations(f.reports)+(f.desc?P(f.desc):'')+line('Recorded encounters',f.regular)+line('Elites',f.elite)+line('Floor Boss',f.guard)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):'')+field('Recorded secret chamber',f.chamberReport))
+    observations(f.reports)+(f.desc?P(f.desc):'')+line('Recorded encounters',f.regular)+line('Elites',f.elite)+line('Floor Boss',f.guard)+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):'')+field('Recorded secret chamber',f.chamberReport))
    let body=''
    if(d.records.length>12){
     for(let i=0;i<d.records.length;i+=10){
@@ -234,7 +234,7 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
     field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
     field(d.kind==='Trial'?'Trial objective':d.kind==='Breach'?'Breach':'Route',d.desc)+
     field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
-    line('Last recorded Dungeon Boss',d.boss)+
+    line('Last recorded Dungeon Boss',d.boss)+field('Reported former post',d.previousGuard)+
     '<details><summary>Abandoned gear and remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
     related('Related guilds',a.groups.filter(g=>g.sites?.includes(d.id)))+'<h3>Floor records</h3>'+hint('Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
@@ -281,6 +281,8 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   }
  }
  function openRecord(rid){
+  const targetFloor=/^(dungeon-\d+)-floor-(\d+)$/.exec(rid||'')
+  if(targetFloor&&sites.get(targetFloor[1])?.dungeon.records[Number(targetFloor[2])-1])return visitSite(targetFloor[1],Number(targetFloor[2]))
   if(sites.has(rid))return visitSite(rid)
   const el=$('public-'+rid)
   if(!el)return
@@ -343,7 +345,7 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   const q=norm(query.value)
   list.hidden=!q
   if(!q)return
-  const matches=a.countries.flatMap(n=>n.dungeons).filter(d=>norm(d.name+' '+d.records.map(r=>r.name+' '+r.guard).join(' ')).includes(q))
+  const matches=a.countries.flatMap(n=>n.dungeons).filter(d=>norm(d.name+' '+d.boss+' '+d.records.map(r=>r.name+' '+r.guard).join(' ')).includes(q))
   const found=a.stops.filter(t=>searchableStops.get(t.id).includes(q)).sort((a,b)=>Number(norm(b.landmark||'').startsWith(q))-Number(norm(a.landmark||'').startsWith(q))||Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name))
   list.replaceChildren()
   for(const d of matches.slice(0,24)){
@@ -465,7 +467,8 @@ function buildIndex(){
  const push=(name,context,path,detail='')=>searchIndex.push([name,context,path,detail])
  for(const n of world.atlas.countries){
   push(n.name,'Public Register · Nation','world/atlas/'+n.id,n.info)
-  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.records.map(r=>r.name+' '+r.guard).join(' '))
+  for(const b of n.dungeons)b.records.forEach((r,i)=>push(r.guard,b.name+' · Floor '+(i+1),'world/atlas/'+b.id+'-floor-'+(i+1),r.name))
+  for(const b of n.dungeons)push(b.name,'Dungeon · '+b.info,'world/atlas/'+b.id,b.kind+' '+b.rank+' '+b.boss+' '+b.records.map(r=>r.name+' '+r.guard).join(' '))
  }
  for(const g of world.atlas.groups){
   push(g.name,'Public Register · '+g.nation,'world/atlas/'+g.id,g.info)
