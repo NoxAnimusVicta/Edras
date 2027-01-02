@@ -25,6 +25,8 @@ const ASSETS = [
   "srd-7.json",
   "srd-8.json",
   "srd-9.json",
+  "srd-10.json",
+  "srd-11.json",
 
   "maps/edras.webp",
   "maps/nations.webp",
@@ -46,7 +48,7 @@ const ASSETS = [
 ]
 const BASE = new URL('./', self.location.href)
 const PREFIX = 'edras-companion-' + BASE.pathname + '-'
-const VERSION = PREFIX + '1.1.6-survey'
+const VERSION = PREFIX + '1.1.7-survey'
 const INDEX = new URL('index.html', BASE).href
 const urls = new Set(ASSETS.map(file => new URL(file, BASE).href))
 self.addEventListener('install', event => {

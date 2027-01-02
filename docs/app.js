@@ -1,5 +1,5 @@
 'use strict'
-const version='1.1.6', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.1.7', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -232,7 +232,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
     field('Route',d.routeNote)+field('Lighting',d.lighting)+field('Inhabitants',d.builders)+field('Survey Notes',d.survey)+field('Previous Expedition',d.history)+
     line('Dungeon Boss Chamber','Floor '+d.floors)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
     '<details><summary>Abandoned Gear and Remains</summary><div class="detail">'+P(d.exposure)+'</div></details>'+(local?'':jump(d.id,'Show on map',d.info))+
-    '<h3>Floor Records</h3>'+hint('Rank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
+    '<h3>Floor Records</h3>'+hint('Expeditions commonly last several days or weeks. Plan for water, provisions and a defensible camp. Each cleared chamber has its own deadline. A deeper return mark can still take you to the hall after earlier crossings close.\n\nRank describes the full route. Compare individual threats by depth and CR. Tap an entry for its full combat block. Encounters and finds reflect earlier visits. Conditions can change between descents.')+body)
   }
   const country=(n,i)=>{
    return row('public-'+n.id,n.name,n.info,'',
@@ -668,7 +668,7 @@ function appearance(button){
 }
 function populationLabel(value){
  const x=value.replace(/helmsmens/gi,'helmsmen')
- if(!x.startsWith('1 ')||/boss$/i.test(x))return x
+ if(!x.startsWith('1 ')||/boss$|Erinyes$|Swarm of Insects$/i.test(x))return x
  return /harpies$/i.test(x)?x.slice(0,-3)+'y':x.replace(/s$/,'')
 }
 function combatLink(id,name,caption,cr,boss=false,view=''){
