@@ -1,5 +1,5 @@
 'use strict'
-const version='1.0.35', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
+const version='1.0.36', $=id=>document.getElementById(id), main=$('main'), modal=$('modal')
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign=n=>n<0?'−'+Math.abs(n):'+'+n
@@ -219,9 +219,9 @@ const observations=items=>(items||[]).slice().reverse().map(e=>P(e.date+' · '+e
   const guildSites=g=>related('Dungeon records',(g.sites||[]).map(id=>bySite.get(id)).filter(Boolean))
   const field=(label,text)=>text?'<h3>'+esc(label)+'</h3>'+paragraphs(text):''
 const shortDate=s=>s?.replace(/:00$/,'')
-  const population=(heading,f,k)=>'<section class="population"><h4>'+esc(heading)+'</h4>'+f[k].split(', ').map((name,i)=>line(name,'CR '+f[k+'CR'][i])).join('')+'</section>'
+  const population=(heading,f,k)=>'<section class="population"><h4>'+esc(heading)+'</h4>'+f[k].split(', ').map((name,i)=>combatLink(f[k+'Blocks'][i],name.replace(/^\d+ /,''),name,f[k+'CR'][i])).join('')+'</section>'
   const bossSummary=b=>b.life+' · '+b.name+' · CR '+b.cr+(b.until?' · '+(b.admission?'Reset':'Passage open')+' until '+shortDate(b.until):'')
-  function bossCard(b,final,detail=true){
+  function bossCard(b,final,detail=true,record){
    const mode=b.until?'vacant':'held'
    const body=final?(b.until?'Reset ends '+shortDate(b.until)+'. The return to the hall is active.':'Entrance '+b.admission.toLowerCase()+'. No reset in progress.')
     :(b.until?'Passage and return open until '+shortDate(b.until)+'.':'Passage closed. Return inactive.')
@@ -229,13 +229,15 @@ const shortDate=s=>s?.replace(/:00$/,'')
    const heading='<div class="bossHeading">'+badge+'<strong>'+esc(b.name)+'</strong></div>'
    const kind=b.name.toLowerCase().includes(b.form.toLowerCase())?'':b.form+' · '
    return '<section class="office"><div class="eyebrow">'+(final?'Dungeon Boss':'Floor Boss')+' · '+esc(b.grade)+' rank · CR '+esc(b.cr)+'</div>'+heading+hint(kind+'Elevated '+shortDate(b.raised))+P(body)+
+    combatLink(record.bossIdentity===b.name?record.bossBlock:null,b.name,'Combat stat block',b.cr,true)+
+    (record.surveyBlock?combatLink(record.surveyBlock,record.guard,'Archive · '+record.guard,combat.profiles[record.surveyBlock].cr,true):'')+
     (b.until?hint((b.life==='Dead'?'Killed ':'Surrendered ')+shortDate(b.ended)):b.previous?hint('Previous guardian · '+b.previous+' · '+b.previousLife+' · '+shortDate(b.ended)):'')+
     (detail?'<div class="fight"><strong>Last encounter · '+esc(shortDate(b.when))+'</strong>'+P(b.who+' — '+b.result)+(b.who!==b.name?hint('No recorded encounter with '+b.name+' since elevation.'):'')+'</div>':'')+'</section>'
   }
   const dungeon=(d,local=false)=>{
    const prefix=(local?'here-':'public-')+d.id
    const floor=(f,i)=>row(prefix+'-floor-'+(i+1),(i+1)+' · '+f.name,bossSummary(f.office),'',
-    bossCard(f.office,i+1===d.floors)+observations(f.reports)+
+    bossCard(f.office,i+1===d.floors,true,f)+observations(f.reports)+
     (f.guard!==f.office.name||f.office.until?hint('Earlier survey · '+f.guard+' · '+(f.guard===f.office.name?f.office.life:f.office.previous===f.guard?f.office.previousLife:'Former guardian')):'')+
     (f.desc?P(f.desc):'')+population('Recorded encounters',f,'regular')+population('Elites',f,'elite')+field('Earlier accounts',f.sighting)+line('Reported materials',f.finds)+(f.unusual?line('Other finds from past surveys',f.unusual):''))
 
@@ -248,7 +250,7 @@ const shortDate=s=>s?.replace(/:00$/,'')
    }else body=d.records.map(floor).join('')
    return row(prefix,d.name,[d.info,d.kind,'Rank '+d.rank,d.floors+' floors',bossSummary(d.records.at(-1).office)].join(' · '),'',
     (local?jump(d.id,'Show on map',rural[d.id]?'Surveyed approach':'Associated settlement · '+d.info):'')+
-    hint('System register · '+shortDate(a.registerAt))+bossCard(d.records.at(-1).office,true,false)+field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
+    hint('System register · '+shortDate(a.registerAt))+bossCard(d.records.at(-1).office,true,false,d.records.at(-1))+field('Entrance',d.entrance)+field('Entrance hall',d.hall)+observations(d.reports)+
     field(d.kind==='Trial'?'Trial objective':d.kind==='Breach'?'Breach':'Route',d.desc)+
     field('Route',d.routeNote)+field('Survey notes',d.survey)+field('Previous expedition',d.history)+
     line('Dungeon Boss chamber','Floor '+d.floors+' · '+d.records.at(-1).name)+hint('The Dungeon Boss is the final Floor Boss. Its death closes admission for seven days. An open crossing and its return expire together. Times follow the calendar at the entrance.')+
@@ -565,6 +567,50 @@ function jump(back=false){
  if($('art'))$('art').onclick=()=>show(pc.name,'<img src="'+esc(pc.portrait)+'" alt="Nox standing barefoot on a forest path, wearing a black T-shirt and tracksuit pants">')
  if($('emblem'))$('emblem').onclick=()=>show('Sin of Gluttony','<img src="./art/crest.webp" alt="Crowned maw in violet on a black banner">')
 }
+let combat
+function combatLink(id,name,caption,cr,boss=false){
+ const z=combat.profiles[id]
+ if(!z||z.cr!==cr)return hint('Combat record needs updating.')
+ return '<button type="button" class="line combat-link" data-combat="'+esc(id)+'" data-name="'+esc(name)+'"'+(boss?' data-chamber="true"':'')+' aria-label="'+esc(name)+' · CR '+esc(cr)+' · Combat stat block"><span>'+esc(caption)+'</span><b>CR '+esc(cr)+'</b></button>'
+}
+function combatBody(z,boss){
+ const head='<div class="eyebrow">CR '+esc(z.cr)+' · '+z.xp.toLocaleString('en-US')+' XP'+(z.pb?' · Proficiency '+sign(z.pb):'')+'</div>'
+ const chamber=boss?hint('Bound to the boss chamber.'):''
+ if(z.ref)return head+chamber+P(z.ref+' · SRD 5.1 · p. '+z.page)+'<div id="plate" aria-live="polite">Loading combat record…</div>'+hint('This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Monster entries excerpted and arranged for mobile display.')
+ const scores='<div class="combat-scores">'+['STR','DEX','CON','INT','WIS','CHA'].map((a,i)=>'<div><b>'+a+'</b><strong>'+z.scores[i]+' ('+sign(z.mods[i])+')</strong><small>Save '+sign(z.saves[i])+'</small></div>').join('')+'</div>'
+ const facts=[['Armour Class',z.ac],['Hit points',z.hp+' ('+z.hd+')'],['Speed',z.speed],['Skills',z.skills],['Senses',z.senses],['Damage resistances',z.res],['Damage immunities',z.imm],['Condition immunities',z.cond],['Languages',z.lang]]
+ const field=([k,v])=>v&&v!=='—'?'<p><b>'+k+'</b> '+esc(v)+'</p>':''
+ const sections=[['Traits',z.traits],['Actions',z.actions],['Bonus actions',z.bonus],['Reactions',z.react],['Legendary actions',z.legend]]
+ return head+P(z.type)+chamber+facts.slice(0,3).map(field).join('')+scores+facts.slice(3).map(field).join('')+
+ sections.map(([title,items])=>items.length?'<h3>'+title+'</h3>'+items.map(t=>'<p>'+esc(t).replace(/^([^.]+\.) /,'<strong>$1</strong> ')+'</p>').join(''):'').join('')+
+ hint(z.successor?'Provisional Edras profile · Elevated native elite':'Edras playtest profile · Provisional CR')
+}
+async function openCombat(button){
+ const z=combat.profiles[button.dataset.combat]
+ show(button.dataset.name,'<article class="combat-sheet">'+combatBody(z,!!button.dataset.chamber)+'</article>')
+ if(!z.ref)return
+ const plate=$('plate')
+ async function loadPlate(){
+  try{
+   const r=await fetch('./'+z.file+'?v='+version)
+   if(!r.ok)throw Error()
+   const parts=(await r.json())[z.ref]
+   const imgs=await Promise.all(parts.map(async(src,i)=>{
+    const img=new Image()
+    img.alt=z.ref+' combat stat block · SRD 5.1 · part '+(i+1)
+    img.src='data:image/png;base64,'+src
+    await img.decode()
+    return img
+   }))
+   plate.replaceChildren(...imgs)
+  }catch{
+   plate.innerHTML='<button type="button">Retry loading the stat block</button>'
+   plate.firstChild.onclick=loadPlate
+  }
+ }
+ await loadPlate()
+}
+
 function show(name,html){
  focusBefore=document.activeElement
  $('dialog-title').textContent=name
@@ -616,6 +662,10 @@ async function check(manual=false){
  finally{checkActive=false}
 }
 function bind(){
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-combat]')
+  if(btn)openCombat(btn)
+ })
  $('help').innerHTML=ico('CircleHelp');$('find').innerHTML=ico('Search');$('close').innerHTML=ico('X')
  for(const [key,n]of [['export','Download'],['refresh','RotateCw'],['install','Smartphone']])$(key).insertAdjacentHTML('afterbegin',ico(n))
  $('help').onclick=$('install').onclick=about
@@ -651,11 +701,11 @@ function bind(){
 }
 async function init(){
  try{
-  const files=await Promise.all(['character','world','class-reference'].map(async name=>{
+  const files=await Promise.all(['character','world','class-reference','blocks'].map(async name=>{
    const r=await fetch('./'+name+'.json?v='+version);if(!r.ok)throw Error();return r.json()
   }))
   if(files.some(x=>x.version!==version))throw Error()
-  ;[sheet,world,rules]=files
+  ;[sheet,world,rules,combat]=files
   pc=sheet.character
   bind();buildIndex();jump(true)
  }catch(err){

@@ -320,3 +320,18 @@ details[id*="dungeon-"]>div{overflow-wrap:anywhere}
 .population .line{min-height:38px}
 .population .line>span{color:inherit}
 .population .line b{color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.line.combat-link{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.6rem;padding:.65rem .75rem;min-height:46px;text-align:left;background:#281d36;border:1px solid #513c66;border-radius:9px;margin:.38rem 0;color:var(--ink);font-size:.97rem}
+.line.combat-link:after{content:'›';color:var(--lav);font:1.4rem/1 var(--serif)}
+.line.combat-link:hover,.line.combat-link:focus-visible{border-color:var(--lav);background:#332144}
+.line.combat-link b{color:var(--gold);white-space:nowrap}
+.combat-sheet{overflow-wrap:anywhere}
+.combat-sheet h3{padding-bottom:.2rem;border-bottom:1px solid var(--line);color:var(--gold)}
+.combat-sheet p{margin:.5rem 0;line-height:1.5}
+.combat-sheet p b,.combat-sheet p strong{color:var(--lav);margin-right:.35em}
+.combat-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:.38rem;margin:1rem 0}
+.combat-scores div{display:grid;justify-items:center;background:#271e34;border-radius:8px;padding:.5rem 0}
+.combat-scores b{color:var(--gold);font-size:.8rem;letter-spacing:.05em}
+.combat-scores small{color:var(--muted)}
+#plate img{width:100%;display:block;background:white}
+@media(min-width:630px){.combat-scores{grid-template-columns:repeat(6,1fr)}}

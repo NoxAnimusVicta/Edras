@@ -44,6 +44,8 @@ The Dungeons layer shows all 120 surveyed Dungeons on the world charts. Tap a ga
 
 The Public Register appears below the map. Open a nation to find its Guilds, adventurers and Dungeons. Each Dungeon has one entrance. The Register shows the last surveyed route, recorded dangers and materials found on each floor. A cleared Floor Boss chamber offers a one-way teleport back to the entrance hall. Parties entering the Dungeon still start on the first floor.
 
+Open a Dungeon on the World map. Tap a population, an elite or a guardian’s **Combat stat block** to read the complete combat profile. Historical survey profiles are marked Archive. The offline download includes the 2014 rules entries.
+
 Challenge Rating (CR) is per entity. The map lists a CR for every regular population, elite and registered guardian. Edras playtest ratings are provisional. The floor rank is separate. Search the map by entity name to open a floor.
 
 The System registers ordinary Floor Bosses and Dungeon Bosses at elevation. Check the edition time, current name and life status above the last encounter. A previous kill can belong to a different guardian. Opening the register does not count as a visit. The character sheet remains at creation.
@@ -55,3 +57,7 @@ People and Places list only people Nox has met and places he has visited. Both s
 The public site is a read-only edition. GitHub Pages serves the docs directory on main. Character state lives in character.json, the Gluttony rules in class-reference.json and the people and places encountered in play in world.json. The release manifest lists the current files and their checksums.
 
 To preview locally, serve docs through a static web server. There are no runtime dependencies. The 2014 Player’s Handbook is the base rules reference. Edras uses its own class rules and components. Spell summaries are written for the campaign. Lucide icons are distributed under the [included licence](docs/LUCIDE-LICENSE.txt).
+
+## Combat reference
+
+This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode. Monster entries excerpted and arranged for mobile display.

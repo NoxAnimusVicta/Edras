@@ -38,6 +38,16 @@ const ASSETS = [
   "manifest.webmanifest",
   "styles.css",
   "world.json",
+  "blocks.json",
+  "srd-1.json",
+  "srd-2.json",
+  "srd-3.json",
+  "srd-4.json",
+  "srd-5.json",
+  "srd-6.json",
+  "srd-7.json",
+  "srd-8.json",
+
   "maps/edras.webp",
   "maps/nations.webp",
   "maps/passages.webp",
@@ -58,7 +68,7 @@ const ASSETS = [
 ]
 const BASE = new URL('./', self.location.href)
 const PREFIX = 'edras-companion-' + BASE.pathname + '-'
-const VERSION = PREFIX + '1.0.35-survey'
+const VERSION = PREFIX + '1.0.36-survey'
 const INDEX = new URL('index.html', BASE).href
 const urls = new Set(ASSETS.map(file => new URL(file, BASE).href))
 self.addEventListener('install', event => {
